@@ -1,12 +1,22 @@
 ---
 services:
   umami:
-    image: ghcr.io/umami-software/umami:latest
+    build: .
     ports:
       - "3000:3000"
     environment:
-      DATABASE_URL: postgresql://umami:umami@db:5432/umami
-      APP_SECRET: replace-me-with-a-random-string
+      # 从环境变量读取，如果没有则使用默认值
+      DATABASE_URL: ${DATABASE_URL:-mysql://umami:umami@db:3306/umami}
+      DATABASE_TYPE: ${DATABASE_TYPE:-mysql}
+      APP_SECRET: ${APP_SECRET:-replace-me-with-a-random-string}
+      DEFAULT_ADMIN_USERNAME: ${DEFAULT_ADMIN_USERNAME:-admin}
+      DEFAULT_ADMIN_PASSWORD: ${DEFAULT_ADMIN_PASSWORD:-umami}
+      # 可选配置
+      DATABASE_REPLICA_URL: ${DATABASE_REPLICA_URL:-}
+      CLICKHOUSE_URL: ${CLICKHOUSE_URL:-}
+      REDIS_URL: ${REDIS_URL:-}
+    env_file:
+      - .env  # 支持从 .env 文件读取（如果存在）
     depends_on:
       db:
         condition: service_healthy
@@ -18,16 +28,18 @@ services:
       timeout: 5s
       retries: 5
   db:
-    image: postgres:15-alpine
+    image: mysql:8.0.43
     environment:
-      POSTGRES_DB: umami
-      POSTGRES_USER: umami
-      POSTGRES_PASSWORD: umami
+      # 从环境变量读取，如果没有则使用默认值
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-umami}
+      MYSQL_USER: ${MYSQL_USER:-umami}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-umami}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-umami}
     volumes:
-      - umami-db-data:/var/lib/postgresql/data
+      - umami-db-data:/var/lib/mysql
     restart: always
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$${MYSQL_ROOT_PASSWORD} --silent"]
       interval: 5s
       timeout: 5s
       retries: 5

@@ -8,7 +8,7 @@ export async function createSession(data: Prisma.SessionCreateInput) {
 
   await rawQuery(
     `
-    insert into session (
+    insert ignore into session (
       session_id,
       website_id,
       browser,
@@ -36,7 +36,6 @@ export async function createSession(data: Prisma.SessionCreateInput) {
       {{distinctId}},
       {{createdAt}}
     )
-    on conflict (session_id) do nothing
     `,
     data,
     FUNCTION_NAME,

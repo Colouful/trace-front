@@ -1,26 +1,20 @@
 /* eslint-disable no-console */
 import 'dotenv/config';
 import { execSync } from 'node:child_process';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { randomUUID } from 'node:crypto';
+import bcrypt from 'bcryptjs';
 import chalk from 'chalk';
 import semver from 'semver';
 import { PrismaClient } from '../generated/prisma/client.js';
 
-const MIN_VERSION = '9.4.0';
+const MIN_VERSION = '8.0.0';
 
 if (process.env.SKIP_DB_CHECK) {
   console.log('Skipping database check.');
   process.exit(0);
 }
 
-const url = new URL(process.env.DATABASE_URL);
-
-const adapter = new PrismaPg(
-  { connectionString: url.toString() },
-  { schema: url.searchParams.get('schema') },
-);
-
-const prisma = new PrismaClient({ adapter });
+const prisma = new PrismaClient();
 
 function success(msg) {
   console.log(chalk.greenBright(`✓ ${msg}`));
@@ -67,15 +61,40 @@ async function checkDatabaseVersion() {
 
 async function applyMigration() {
   if (!process.env.SKIP_DB_MIGRATION) {
-    console.log(execSync('prisma migrate deploy').toString());
+    // MySQL-only: use db push (this repo does not ship MySQL prisma migration SQL files)
+    console.log(execSync('prisma db push --accept-data-loss --skip-generate').toString());
 
     success('Database is up to date.');
   }
 }
 
+async function ensureDefaultAdmin() {
+  // Create a default admin user only if the database has no users.
+  // This matches Umami's historical behavior (admin/umami on first install).
+  const userCount = await prisma.user.count();
+
+  if (userCount > 0) {
+    return;
+  }
+
+  const username = process.env.DEFAULT_ADMIN_USERNAME || 'admin';
+  const password = process.env.DEFAULT_ADMIN_PASSWORD || 'umami';
+
+  await prisma.user.create({
+    data: {
+      id: randomUUID(),
+      username,
+      password: await bcrypt.hash(password, 10),
+      role: 'admin',
+    },
+  });
+
+  success(`Default admin created (username: ${username}, password: ${password}).`);
+}
+
 (async () => {
   let err = false;
-  for (const fn of [checkEnv, checkConnection, checkDatabaseVersion, applyMigration]) {
+  for (const fn of [checkEnv, checkConnection, checkDatabaseVersion, applyMigration, ensureDefaultAdmin]) {
     try {
       await fn();
     } catch (e) {

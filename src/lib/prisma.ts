@@ -1,7 +1,8 @@
-import { PrismaPg } from '@prisma/adapter-pg';
 import { readReplicas } from '@prisma/extension-read-replicas';
+import { formatInTimeZone } from 'date-fns-tz';
 import debug from 'debug';
 import { PrismaClient } from '@/generated/prisma/client';
+import { MYSQL, getDatabaseType } from '@/lib/db';
 import { DEFAULT_PAGE_SIZE, FILTER_COLUMNS, OPERATORS, SESSION_COLUMNS } from './constants';
 import { filtersObjectToArray } from './params';
 import type { Operator, QueryFilters, QueryOptions } from './types';
@@ -19,56 +20,60 @@ const PRISMA_LOG_OPTIONS = {
   ],
 };
 
-const DATE_FORMATS = {
-  minute: 'YYYY-MM-DD HH24:MI:00',
-  hour: 'YYYY-MM-DD HH24:00:00',
-  day: 'YYYY-MM-DD HH24:00:00',
-  month: 'YYYY-MM-01 HH24:00:00',
-  year: 'YYYY-01-01 HH24:00:00',
+const MYSQL_DATE_FORMATS_UTC: Record<string, string> = {
+  minute: '%Y-%m-%dT%H:%i:00Z',
+  hour: '%Y-%m-%dT%H:00:00Z',
+  day: '%Y-%m-%dT00:00:00Z',
+  month: '%Y-%m-01T00:00:00Z',
+  year: '%Y-01-01T00:00:00Z',
 };
 
-const DATE_FORMATS_UTC = {
-  minute: 'YYYY-MM-DD"T"HH24:MI:00"Z"',
-  hour: 'YYYY-MM-DD"T"HH24:00:00"Z"',
-  day: 'YYYY-MM-DD"T"HH24:00:00"Z"',
-  month: 'YYYY-MM-01"T"HH24:00:00"Z"',
-  year: 'YYYY-01-01"T"HH24:00:00"Z"',
+const MYSQL_DATE_FORMATS_LOCAL: Record<string, string> = {
+  minute: '%Y-%m-%dT%H:%i:00',
+  hour: '%Y-%m-%dT%H:00:00',
+  day: '%Y-%m-%dT00:00:00',
+  month: '%Y-%m-01T00:00:00',
+  year: '%Y-01-01T00:00:00',
 };
 
 function getAddIntervalQuery(field: string, interval: string): string {
-  return `${field} + interval '${interval}'`;
+  return `DATE_ADD(${field}, interval ${interval})`;
 }
 
 function getDayDiffQuery(field1: string, field2: string): string {
-  return `${field1}::date - ${field2}::date`;
+  return `DATEDIFF(${field1}, ${field2})`;
 }
 
 function getCastColumnQuery(field: string, type: string): string {
-  return `${field}::${type}`;
+  // MySQL: keep the original field; casting is handled by schema/driver.
+  return `${field}`;
 }
 
 function getDateSQL(field: string, unit: string, timezone?: string): string {
   if (timezone && timezone !== 'utc') {
-    return `to_char(date_trunc('${unit}', ${field} at time zone '${timezone}'), '${DATE_FORMATS[unit]}')`;
+    // Use offset (e.g. +08:00) to avoid requiring MySQL timezone tables.
+    const tz = formatInTimeZone(new Date(), timezone, 'xxx');
+    return `date_format(convert_tz(${field}, '+00:00', '${tz}'), '${MYSQL_DATE_FORMATS_LOCAL[unit]}')`;
   }
 
-  return `to_char(date_trunc('${unit}', ${field}), '${DATE_FORMATS_UTC[unit]}')`;
+  return `date_format(${field}, '${MYSQL_DATE_FORMATS_UTC[unit]}')`;
 }
 
 function getDateWeeklySQL(field: string, timezone?: string) {
-  return `concat(extract(dow from (${field} at time zone '${timezone}')), ':', to_char((${field} at time zone '${timezone}'), 'HH24'))`;
+  const tz = timezone && timezone !== 'utc' ? formatInTimeZone(new Date(), timezone, 'xxx') : '+00:00';
+  return `date_format(convert_tz(${field}, '+00:00', '${tz}'), '%w:%H')`;
 }
 
 export function getTimestampSQL(field: string) {
-  return `floor(extract(epoch from ${field}))`;
+  return `UNIX_TIMESTAMP(${field})`;
 }
 
 function getTimestampDiffSQL(field1: string, field2: string): string {
-  return `floor(extract(epoch from (${field2} - ${field1})))`;
+  return `timestampdiff(second, ${field1}, ${field2})`;
 }
 
 function getSearchSQL(column: string, param: string = 'search'): string {
-  return `and ${column} ilike {{${param}}}`;
+  return `and ${column} like {{${param}}}`;
 }
 
 function mapFilter(column: string, operator: string, name: string, type: string = '') {
@@ -80,9 +85,9 @@ function mapFilter(column: string, operator: string, name: string, type: string 
     case OPERATORS.notEquals:
       return `${column} != ${value}`;
     case OPERATORS.contains:
-      return `${column} ilike ${value}`;
+      return `${column} like ${value}`;
     case OPERATORS.doesNotContain:
-      return `${column} not ilike ${value}`;
+      return `${column} not like ${value}`;
     default:
       return '';
   }
@@ -189,21 +194,13 @@ async function rawQuery(sql: string, data: Record<string, any>, name?: string): 
     log('PARAMETERS:\n', data);
     log('NAME:\n', name);
   }
-  const params = [];
-  const schema = getSchema();
+  const params: any[] = [];
 
-  if (schema) {
-    await client.$executeRawUnsafe(`SET search_path TO "${schema}";`);
-  }
-
+  // MySQL uses `?` placeholders. We intentionally ignore `::type` casts like `::uuid`.
   const query = sql?.replaceAll(/\{\{\s*(\w+)(::\w+)?\s*}}/g, (...args) => {
-    const [, name, type] = args;
-
-    const value = data[name];
-
-    params.push(value);
-
-    return `$${params.length}${type ?? ''}`;
+    const [, name] = args;
+    params.push(data[name]);
+    return '?';
   });
 
   if (process.env.DATABASE_REPLICA_URL && '$replica' in client) {
@@ -274,7 +271,6 @@ function getSearchParameters(query: string, filters: Record<string, any>[]) {
         typeof value === 'string'
           ? {
               [value]: query,
-              mode: 'insensitive',
             }
           : parseFilter(value),
     };
@@ -293,22 +289,16 @@ function transaction(input: any, options?: any) {
   return client.$transaction(input, options);
 }
 
-function getSchema() {
-  const connectionUrl = new URL(process.env.DATABASE_URL);
-
-  return connectionUrl.searchParams.get('schema');
-}
-
 function getClient() {
   const url = process.env.DATABASE_URL;
   const replicaUrl = process.env.DATABASE_REPLICA_URL;
   const logQuery = process.env.LOG_QUERY;
-  const schema = getSchema();
 
-  const baseAdapter = new PrismaPg({ connectionString: url }, { schema });
+  if (getDatabaseType() !== MYSQL) {
+    throw new Error('This build is MySQL-only. Please set DATABASE_URL to a mysql:// URL.');
+  }
 
   const baseClient = new PrismaClient({
-    adapter: baseAdapter,
     errorFormat: 'pretty',
     ...(logQuery ? PRISMA_LOG_OPTIONS : {}),
   });
@@ -323,10 +313,7 @@ function getClient() {
     return baseClient;
   }
 
-  const replicaAdapter = new PrismaPg({ connectionString: replicaUrl }, { schema });
-
   const replicaClient = new PrismaClient({
-    adapter: replicaAdapter,
     errorFormat: 'pretty',
     ...(logQuery ? PRISMA_LOG_OPTIONS : {}),
   });

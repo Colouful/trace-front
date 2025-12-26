@@ -28,7 +28,7 @@ A detailed getting started guide can be found at [umami.is/docs](https://umami.i
 ### Requirements
 
 - A server with Node.js version 18.18+.
-- A PostgreSQL database version v12.14+.
+- A MySQL database version v8.0+.
 
 ### Get the source code and install packages
 
@@ -49,7 +49,7 @@ DATABASE_URL=connection-url
 The connection URL format:
 
 ```bash
-postgresql://username:mypassword@localhost:5432/mydb
+mysql://username:mypassword@localhost:3306/mydb
 ```
 
 ### Build the Application
@@ -72,15 +72,7 @@ By default, this will launch the application on `http://localhost:3000`. You wil
 
 ## 🐳 Installing with Docker
 
-Umami provides Docker images as well as a Docker compose file for easy deployment.
-
-Docker image:
-
-```bash
-docker pull docker.umami.is/umami-software/umami:latest
-```
-
-Docker compose (Runs Umami with a PostgreSQL database):
+This fork is MySQL-only. Use the provided Docker compose file to build and run locally with MySQL:
 
 ```bash
 docker compose up -d

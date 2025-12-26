@@ -23,11 +23,11 @@ async function relationalQuery(websiteId: string, filters: QueryFilters) {
   });
 
   const searchQuery = search
-    ? `and (distinct_id ilike {{search}}
-           or city ilike {{search}}
-           or browser ilike {{search}}
-           or os ilike {{search}}
-           or device ilike {{search}})`
+    ? `and (distinct_id like {{search}}
+           or city like {{search}}
+           or browser like {{search}}
+           or os like {{search}}
+           or device like {{search}})`
     : '';
 
   return pagedRawQuery(

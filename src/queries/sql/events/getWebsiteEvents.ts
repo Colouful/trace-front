@@ -21,8 +21,8 @@ async function relationalQuery(websiteId: string, filters: QueryFilters) {
   });
 
   const searchQuery = search
-    ? `and ((event_name ilike {{search}} and event_type = 2)
-           or (url_path ilike {{search}} and event_type = 1))`
+    ? `and ((event_name like {{search}} and event_type = 2)
+           or (url_path like {{search}} and event_type = 1))`
     : '';
 
   return pagedRawQuery(

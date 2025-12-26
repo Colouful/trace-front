@@ -1,6 +1,5 @@
 /* eslint-disable no-console */
 import 'dotenv/config';
-import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient, Prisma } from '../../src/generated/prisma/client.js';
 import { uuid, generateDatesBetween, subDays, formatNumber, progressBar } from './utils.js';
 import { createSessions, type SessionData } from './generators/sessions.js';
@@ -275,26 +274,11 @@ function createPrismaClient(): PrismaClient {
     throw new Error(
       'DATABASE_URL environment variable is not set.\n' +
         'Please set DATABASE_URL in your .env file or environment.\n' +
-        'Example: DATABASE_URL=postgresql://user:password@localhost:5432/umami',
+        'Example: DATABASE_URL=mysql://user:password@localhost:3306/umami',
     );
   }
-
-  let schema: string | undefined;
-  try {
-    const connectionUrl = new URL(url);
-    schema = connectionUrl.searchParams.get('schema') ?? undefined;
-  } catch {
-    throw new Error(
-      'DATABASE_URL is not a valid URL.\n' +
-        'Expected format: postgresql://user:password@host:port/database\n' +
-        `Received: ${url.substring(0, 30)}...`,
-    );
-  }
-
-  const adapter = new PrismaPg({ connectionString: url }, { schema });
 
   return new PrismaClient({
-    adapter,
     errorFormat: 'pretty',
   });
 }
