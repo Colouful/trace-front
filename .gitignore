@@ -21,6 +21,8 @@ package-lock.json
 /dist
 /generated
 /src/generated
+# 允许提交 Prisma 二进制文件（用于 Docker 构建）
+!/docker/prisma-binaries/
 
 # misc
 .DS_Store
