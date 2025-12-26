@@ -33,6 +33,14 @@ if (!fs.existsSync(dest)) {
   fs.mkdirSync(dest);
 }
 
+// 如果文件已存在，跳过下载（适用于 Docker 构建环境）
+const mmdbFile = path.join(dest, `${db}.mmdb`);
+if (fs.existsSync(mmdbFile)) {
+  console.log(`Geo database already exists: ${mmdbFile}`);
+  console.log('Skipping download.');
+  process.exit(0);
+}
+
 // Check if URL points to a direct .mmdb file (already extracted)
 const isDirectMmdb = url.endsWith('.mmdb');
 

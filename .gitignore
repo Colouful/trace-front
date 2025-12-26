@@ -17,7 +17,9 @@ package-lock.json
 # production
 /build
 /public/script.js
-/geo
+# 允许提交 geo 数据库文件（服务器构建时不需要下载）
+!/geo
+!/geo/*.mmdb
 /dist
 /generated
 # 允许提交生成的 Prisma Client 代码（服务器构建时不需要 prisma generate）
