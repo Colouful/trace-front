@@ -20,9 +20,8 @@ package-lock.json
 /geo
 /dist
 /generated
-/src/generated
-# 允许提交 Prisma 二进制文件（用于 Docker 构建）
-!/docker/prisma-binaries/
+# 允许提交生成的 Prisma Client 代码（服务器构建时不需要 prisma generate）
+!/src/generated
 
 # misc
 .DS_Store
