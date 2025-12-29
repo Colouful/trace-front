@@ -37,7 +37,7 @@ docker rm umami-staging 2>/dev/null || true
 echo "🚀 启动新容器..."
 docker run -d \
   --name umami-staging \
-  -p 3000:3000 \
+  -p 80:80 \
   --env-file .env.staging \
   --restart unless-stopped \
   umami:staging
@@ -46,9 +46,9 @@ echo "⏳ 等待应用启动..."
 sleep 5
 
 echo "🔍 检查应用状态..."
-if curl -f http://localhost:3000/api/heartbeat > /dev/null 2>&1; then
+if curl -f http://localhost:80/api/heartbeat > /dev/null 2>&1; then
     echo "✅ 应用启动成功！"
-    echo "📍 访问地址: http://$(hostname -I | awk '{print $1}'):3000"
+    echo "📍 访问地址: http://$(hostname -I | awk '{print $1}'):80"
 else
     echo "❌ 应用启动失败，查看日志："
     docker logs umami-staging

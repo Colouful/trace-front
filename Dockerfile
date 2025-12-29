@@ -14,7 +14,7 @@ RUN pnpm install --registry=http://nodejs.100credit.cn --frozen-lockfile
 RUN pnpm run build-docker
 
 # 暴露端口
-EXPOSE 3000
+EXPOSE 80
 
-# 启动命令
-CMD ["pnpm", "start"]
+# 启动命令（使用 start-env 以支持环境变量配置端口）
+CMD ["pnpm", "start-env"]
