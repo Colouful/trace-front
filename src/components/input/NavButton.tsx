@@ -111,7 +111,7 @@ export function NavButton({ showText = true }: TeamsButtonProps) {
                     <MenuSeparator />
                     <MenuSection title={formatMessage(labels.teams)}>
                       {user?.teams?.map(({ id, name }) => (
-                        <MenuItem key={id} id={id} href={getUrl(`/teams/${id}`)}>
+                        <MenuItem key={id} id={id} href={getUrl(`/teams/${id}/websites`)}>
                           <IconLabel icon={<Users />}>
                             <Text wrap="nowrap">{name}</Text>
                           </IconLabel>

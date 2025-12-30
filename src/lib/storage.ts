@@ -1,17 +1,22 @@
 export function setItem(key: string, data: any, session?: boolean) {
-  if (typeof window !== 'undefined' && data) {
-    return (session ? sessionStorage : localStorage).setItem(key, JSON.stringify(data));
+  if (typeof window !== 'undefined' && data !== null && data !== undefined) {
+    const storage = session ? sessionStorage : localStorage;
+    const value = JSON.stringify(data);
+    storage.setItem(key, value);
   }
 }
 
 export function getItem(key: string, session?: boolean): any {
   if (typeof window !== 'undefined') {
-    const value = (session ? sessionStorage : localStorage).getItem(key);
+    const storage = session ? sessionStorage : localStorage;
+    const value = storage.getItem(key);
 
     if (value !== 'undefined' && value !== null) {
       try {
-        return JSON.parse(value);
+        const parsed = JSON.parse(value);
+        return parsed;
       } catch {
+        console.error(`[storage] 解析失败: ${key}`);
         return null;
       }
     }

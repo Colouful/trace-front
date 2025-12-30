@@ -1,4 +1,4 @@
-import { Routes, Route, useParams, Outlet } from 'react-router-dom';
+import { Routes, Route, useParams, Outlet, Navigate } from 'react-router-dom';
 import { Suspense, lazy } from 'react';
 import { Column, Grid, Loading, Row } from '@umami/react-zen';
 import { useEffect } from 'react';
@@ -13,6 +13,8 @@ import { LoginPage } from '@/app/login/LoginPage';
 import { LogoutPage } from '@/app/logout/LogoutPage';
 import NotFoundPage from '@/app/not-found';
 import { WebsiteLayout } from '@/app/(main)/websites/[websiteId]/WebsiteLayout';
+import { SettingsLayout } from '@/app/(main)/settings/SettingsLayout';
+import { AdminLayout } from '@/app/(main)/admin/AdminLayout';
 import { LinkRedirectPage } from '@/app/(main)/q/[slug]/LinkRedirectPage';
 import { PixelTrackPage } from '@/app/(main)/p/[slug]/PixelTrackPage';
 
@@ -150,6 +152,24 @@ function SharePageWrapper() {
   return <SharePage shareId={shareIdArray[0] || ''} />;
 }
 
+// Settings Layout Wrapper - 为所有 settings 相关路由提供布局
+function SettingsLayoutWrapper() {
+  return (
+    <SettingsLayout>
+      <Outlet />
+    </SettingsLayout>
+  );
+}
+
+// Admin Layout Wrapper - 为所有 admin 相关路由提供布局
+function AdminLayoutWrapper() {
+  return (
+    <AdminLayout>
+      <Outlet />
+    </AdminLayout>
+  );
+}
+
 function MainLayout({ children }) {
   const { user, isLoading: loginLoading, error } = useLoginQuery();
   const config = useConfig();
@@ -168,17 +188,14 @@ function MainLayout({ children }) {
     return <Loading placement="absolute" />;
   }
 
-  // 如果有错误，重定向到登录页
-  if (error) {
+  // 如果有错误或没有用户，重定向到登录页
+  if (error || !user) {
+    const basePath = import.meta.env.VITE_BASE_PATH || '';
     const loginUrl = config?.cloudMode
       ? `${import.meta.env.VITE_CLOUD_URL || ''}/login`
-      : `${import.meta.env.VITE_BASE_PATH || ''}/login`;
+      : `${basePath}/login`;
+    // 使用 navigate 而不是 window.location.href，避免页面刷新
     window.location.href = loginUrl;
-    return null;
-  }
-
-  // 如果没有用户或配置，不渲染任何内容（可能是未登录状态）
-  if (!user || !config) {
     return null;
   }
 
@@ -220,6 +237,11 @@ function RootRedirect() {
   return null;
 }
 
+function TeamRedirect() {
+  const { teamId } = useParams();
+  return <Navigate to={`/teams/${teamId}/websites`} replace />;
+}
+
 export default function App() {
   return (
     <Providers>
@@ -245,21 +267,27 @@ export default function App() {
                 <Route path="/boards/:boardId" element={<BoardPageWrapper />} />
                 <Route path="/teams" element={<TeamsPage />} />
                 
-                {/* Settings */}
-                <Route path="/settings/preferences" element={<PreferencesPage />} />
-                <Route path="/settings/profile" element={<ProfilePage />} />
-                <Route path="/settings/teams" element={<TeamsSettingsPage />} />
-                <Route path="/settings/teams/:teamId" element={<TeamSettingsPageWrapper />} />
-                <Route path="/settings/websites" element={<WebsitesSettingsPage />} />
-                <Route path="/settings/websites/:websiteId" element={<WebsiteSettingsPageWrapper />} />
+                {/* Settings - 使用 SettingsLayout 包装所有 settings 路由 */}
+                <Route path="/settings" element={<SettingsLayoutWrapper />}>
+                  <Route index element={<Navigate to="/settings/preferences" replace />} />
+                  <Route path="preferences" element={<PreferencesPage />} />
+                  <Route path="profile" element={<ProfilePage />} />
+                  <Route path="teams" element={<TeamsSettingsPage />} />
+                  <Route path="teams/:teamId" element={<TeamSettingsPageWrapper />} />
+                  <Route path="websites" element={<WebsitesSettingsPage />} />
+                  <Route path="websites/:websiteId" element={<WebsiteSettingsPageWrapper />} />
+                </Route>
                 
-                {/* Admin */}
-                <Route path="/admin/users" element={<AdminUsersPage />} />
-                <Route path="/admin/users/:userId" element={<AdminUserPageWrapper />} />
-                <Route path="/admin/teams" element={<AdminTeamsPage />} />
-                <Route path="/admin/teams/:teamId" element={<AdminTeamPageWrapper />} />
-                <Route path="/admin/websites" element={<AdminWebsitesPage />} />
-                <Route path="/admin/websites/:websiteId" element={<AdminWebsitePageWrapper />} />
+                {/* Admin - 使用 AdminLayout 包装所有 admin 路由 */}
+                <Route path="/admin" element={<AdminLayoutWrapper />}>
+                  <Route index element={<Navigate to="/admin/users" replace />} />
+                  <Route path="users" element={<AdminUsersPage />} />
+                  <Route path="users/:userId" element={<AdminUserPageWrapper />} />
+                  <Route path="teams" element={<AdminTeamsPage />} />
+                  <Route path="teams/:teamId" element={<AdminTeamPageWrapper />} />
+                  <Route path="websites" element={<AdminWebsitesPage />} />
+                  <Route path="websites/:websiteId" element={<AdminWebsitePageWrapper />} />
+                </Route>
                 
                 {/* Website routes with layout - 所有 website 相关路由都使用 WebsiteLayout */}
                 <Route path="/websites/:websiteId" element={<WebsiteLayoutWrapper />}>
@@ -284,7 +312,13 @@ export default function App() {
                 <Route path="/console/:websiteId" element={<TestConsolePageWrapper />} />
                 
                 {/* Teams routes */}
+                <Route
+                  path="/teams/:teamId"
+                  element={<TeamRedirect />}
+                />
                 <Route path="/teams/:teamId/websites" element={<WebsitesPage />} />
+                <Route path="/teams/:teamId/links" element={<LinksPage />} />
+                <Route path="/teams/:teamId/pixels" element={<PixelsPage />} />
                 <Route path="/teams/:teamId/websites/:websiteId" element={<WebsiteLayoutWrapper />}>
                   <Route index element={<WebsitePageWrapper />} />
                   <Route path="settings" element={<WebsiteSettingsSubPageWrapper />} />

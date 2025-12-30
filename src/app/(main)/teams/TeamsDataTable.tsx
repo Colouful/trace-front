@@ -11,7 +11,7 @@ export function TeamsDataTable() {
 
   const renderLink = (row: any) => {
     return (
-      <Link key={row.id} href={`${isSettings ? '/settings' : ''}/teams/${row.id}`}>
+      <Link key={row.id} to={`${isSettings ? '/settings' : ''}/teams/${row.id}`}>
         {row.name}
       </Link>
     );

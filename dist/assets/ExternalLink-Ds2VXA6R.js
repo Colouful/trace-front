@@ -1,0 +1,1 @@
+import{j as e,R as s,p as o,I as a,E as i}from"./index-D7gI9Rw4.js";function x({href:r,children:t,...n}){return e.jsxs(s,{alignItems:"center",overflow:"hidden",gap:!0,children:[e.jsx(o,{title:r,truncate:!0,children:e.jsx("a",{...n,href:r,target:"_blank",rel:"noopener noreferrer",children:t})}),e.jsx(a,{size:"sm",strokeColor:"muted",children:e.jsx(i,{})})]})}export{x as E};

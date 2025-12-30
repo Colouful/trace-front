@@ -24,10 +24,15 @@ export async function request(
   try {
     const res = await fetch(url, {
       method,
-      cache: 'no-cache',
+      // 使用 'no-store' 而不是 'no-cache'，完全禁用缓存，避免 304 请求
+      cache: 'no-store',
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
+        // 添加 Cache-Control 头，明确告诉浏览器不要缓存
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        Pragma: 'no-cache',
+        Expires: '0',
         ...headers,
       },
       body,

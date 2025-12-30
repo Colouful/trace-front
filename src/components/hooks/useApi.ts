@@ -1,9 +1,9 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useCallback } from 'react';
-import { getClientAuthToken } from '@/lib/client';
+import { getClientAuthToken, removeClientAuthToken } from '@/lib/client';
 import { SHARE_TOKEN_HEADER } from '@/lib/constants';
 import { type FetchResponse, httpDelete, httpGet, httpPost, httpPut } from '@/lib/fetch';
-import { useApp } from '@/store/app';
+import { useApp, setUser } from '@/store/app';
 
 const selector = (state: { shareToken: { websiteId?: string; token?: string } | null }) => state.shareToken;
 
@@ -26,6 +26,19 @@ async function handleResponse(res: FetchResponse): Promise<any> {
       // 格式2: { message, code, timestamp, path }
       message = errorData.message;
       code = errorData.code;
+    }
+
+    // 处理 401 未授权错误：清除 token 并跳转到登录页
+    if (status === 401 || status === 403) {
+      // 清除认证信息
+      removeClientAuthToken();
+      setUser(null);
+      
+      // 跳转到登录页（避免在登录页和分享页跳转）
+      if (!window.location.pathname.includes('/login') && !window.location.pathname.includes('/share/')) {
+        const basePath = import.meta.env.VITE_BASE_PATH || '';
+        window.location.href = `${basePath}/login`;
+      }
     }
 
     const error = Object.assign(new Error(message), { code, status });

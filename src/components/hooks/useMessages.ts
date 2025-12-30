@@ -31,9 +31,23 @@ export function useMessages(): UseMessages {
       return undefined;
     }
 
-    const code = error?.code;
+    // 优先使用 error.message（后端返回的友好错误消息）
+    if (error?.message) {
+      return error.message;
+    }
 
-    return code ? getMessage(code) : error?.message || 'Unknown error';
+    // 如果 code 是字符串，尝试查找对应的消息
+    const code = error?.code;
+    if (code && typeof code === 'string') {
+      const message = getMessage(code);
+      // 如果找到了消息（不是返回 code 本身），则使用它
+      if (message !== code) {
+        return message;
+      }
+    }
+
+    // 默认返回通用错误消息
+    return 'Unknown error';
   };
 
   const formatMessage = (
