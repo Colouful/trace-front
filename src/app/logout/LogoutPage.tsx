@@ -1,4 +1,3 @@
-'use client';
 import { useEffect } from 'react';
 import { useApi } from '@/components/hooks';
 import { removeClientAuthToken } from '@/lib/client';
@@ -22,7 +21,7 @@ export function LogoutPage() {
       setUser(null);
       
       // 跳转到登录页面
-      const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+      const basePath = import.meta.env.VITE_BASE_PATH || '';
       window.location.href = `${basePath}/login`;
     }
 

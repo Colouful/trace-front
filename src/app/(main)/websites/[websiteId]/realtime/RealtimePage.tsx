@@ -1,4 +1,3 @@
-'use client';
 import { Grid } from '@umami/react-zen';
 import { firstBy } from 'thenby';
 import { GridRow } from '@/components/common/GridRow';

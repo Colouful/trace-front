@@ -1,7 +1,8 @@
 import { SharePage } from './SharePage';
 
-export default async function ({ params }: { params: Promise<{ shareId: string[] }> }) {
-  const { shareId } = await params;
+
+
+export default function () {
 
   return <SharePage shareId={shareId[0]} />;
 }

@@ -7,7 +7,7 @@ import {
   SidebarSection,
   ThemeButton,
 } from '@umami/react-zen';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import type { Key } from 'react';
 import { useGlobalState, useMessages, useNavigation } from '@/components/hooks';
 import { Globe, Grid2x2, LinkIcon, PanelLeft } from '@/components/icons';
@@ -15,6 +15,7 @@ import { LanguageButton } from '@/components/input/LanguageButton';
 import { NavButton } from '@/components/input/NavButton';
 import { PanelButton } from '@/components/input/PanelButton';
 import { Logo } from '@/components/svg';
+import { APP_NAME } from '@/lib/constants';
 
 export function SideNav(props: SidebarProps) {
   const { formatMessage, labels } = useMessages();
@@ -52,7 +53,7 @@ export function SideNav(props: SidebarProps) {
     <Sidebar {...props} isCollapsed={isCollapsed || hasNav} backgroundColor>
       <SidebarSection onClick={() => setIsCollapsed(false)}>
         <SidebarHeader
-          label="umami"
+          label={APP_NAME}
           icon={isCollapsed && !hasNav ? <PanelLeft /> : <Logo />}
           style={{ maxHeight: 40 }}
         >
@@ -65,7 +66,7 @@ export function SideNav(props: SidebarProps) {
       <SidebarSection flexGrow={1}>
         {links.map(({ id, path, label, icon }) => {
           return (
-            <Link key={id} href={renderUrl(path, false)} role="button">
+            <Link key={id} to={renderUrl(path, false)} role="button">
               <SidebarItem
                 label={label}
                 icon={icon}

@@ -1,5 +1,4 @@
 import { Icon, Row, Text } from '@umami/react-zen';
-import Link, { type LinkProps } from 'next/link';
 import type { ReactNode } from 'react';
 import { ExternalLink as LinkIcon } from '@/components/icons';
 
@@ -7,13 +6,13 @@ export function ExternalLink({
   href,
   children,
   ...props
-}: LinkProps & { href: string; children: ReactNode }) {
+}: { href: string; children: ReactNode; [key: string]: any }) {
   return (
     <Row alignItems="center" overflow="hidden" gap>
       <Text title={href} truncate>
-        <Link {...props} href={href} target="_blank">
+        <a {...props} href={href} target="_blank" rel="noopener noreferrer">
           {children}
-        </Link>
+        </a>
       </Text>
       <Icon size="sm" strokeColor="muted">
         <LinkIcon />

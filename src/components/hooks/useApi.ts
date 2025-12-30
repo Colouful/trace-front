@@ -39,15 +39,18 @@ async function handleResponse(res: FetchResponse): Promise<any> {
 
 export function useApi() {
   const shareToken = useApp(selector);
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+  const basePath = import.meta.env.VITE_BASE_PATH || '';
+  const apiUrl = import.meta.env.VITE_API_URL || '';
 
   const getUrl = (url: string) => {
     // 如果已经是完整URL，直接返回
     if (url.startsWith('http')) {
       return url;
     }
-    // 使用相对路径，Next.js的rewrites会自动代理到后端
-    return `${basePath}/api${url}`;
+    // 优先使用配置的 API_URL（适用于静态导出和生产环境）
+    // 如果没有配置，默认使用 http://localhost:80（开发环境）
+    const finalApiUrl = apiUrl || 'http://localhost:80';
+    return `${finalApiUrl}/api${url}`;
   };
 
   const getHeaders = (headers: any = {}) => {

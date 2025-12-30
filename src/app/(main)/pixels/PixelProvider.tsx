@@ -1,10 +1,9 @@
-'use client';
 import { Loading } from '@umami/react-zen';
 import { createContext, type ReactNode } from 'react';
 import { usePixelQuery } from '@/components/hooks/queries/usePixelQuery';
 import type { Pixel } from '@/types/models';
 
-export const PixelContext = createContext<Pixel>(null);
+export const PixelContext = createContext<Pixel | null>(null);
 
 export function PixelProvider({ pixelId, children }: { pixelId?: string; children: ReactNode }) {
   const { data: pixel, isLoading, isFetching } = usePixelQuery(pixelId);

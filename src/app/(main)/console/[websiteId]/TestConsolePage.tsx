@@ -1,7 +1,5 @@
-'use client';
 import { Button, Column, Grid, Heading } from '@umami/react-zen';
-import Link from 'next/link';
-import Script from 'next/script';
+import { Link } from 'react-router-dom';
 import { WebsiteChart } from '@/app/(main)/websites/[websiteId]/WebsiteChart';
 import { PageBody } from '@/components/common/PageBody';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -113,7 +111,11 @@ export function TestConsolePage({ websiteId }: { websiteId: string }) {
         <Script
           async
           data-website-id={websiteId}
-          src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/script.js`}
+          src={
+            import.meta.env.VITE_API_URL
+              ? `${import.meta.env.VITE_API_URL}/api/script.js`
+              : `${import.meta.env.VITE_BASE_PATH || ''}/script.js`
+          }
           data-cache="true"
         />
         <Panel>
@@ -121,10 +123,10 @@ export function TestConsolePage({ websiteId }: { websiteId: string }) {
             <Column gap>
               <Heading>Page links</Heading>
               <div>
-                <Link href={`/console/${websiteId}?page=1`}>page one</Link>
+                <Link to={`/console/${websiteId}?page=1`}>page one</Link>
               </div>
               <div>
-                <Link href={`/console/${websiteId}?page=2 `}>page two</Link>
+                <Link to={`/console/${websiteId}?page=2 `}>page two</Link>
               </div>
               <div>
                 <a href="https://www.google.com" data-umami-event="external-link-direct">

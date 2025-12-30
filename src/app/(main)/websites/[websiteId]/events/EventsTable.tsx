@@ -11,7 +11,7 @@ import {
   Row,
   Text,
 } from '@umami/react-zen';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { Avatar } from '@/components/common/Avatar';
 import { DateDistance } from '@/components/common/DateDistance';
 import { TypeIcon } from '@/components/common/TypeIcon';
@@ -53,7 +53,7 @@ export function EventsTable(props: DataTableProps) {
       <DataColumn id="session" label={formatMessage(labels.session)} width="80px">
         {(row: any) => {
           return (
-            <Link href={updateParams({ session: row.sessionId })}>
+            <Link to={updateParams({ session: row.sessionId })}>
               <Avatar seed={row.sessionId} size={32} />
             </Link>
           );

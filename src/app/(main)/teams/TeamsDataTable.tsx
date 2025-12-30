@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { DataGrid } from '@/components/common/DataGrid';
 import { useLoginQuery, useNavigation, useUserTeamsQuery } from '@/components/hooks';
 import { TeamsTable } from './TeamsTable';

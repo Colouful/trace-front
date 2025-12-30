@@ -1,5 +1,5 @@
 import { Icon, LoadingButton, Tooltip, TooltipTrigger } from '@umami/react-zen';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'react-router-dom';
 import { useState } from 'react';
 import { useApi, useMessages } from '@/components/hooks';
 import { useDateParameters } from '@/components/hooks/useDateParameters';
@@ -11,16 +11,21 @@ export function ExportButton({ websiteId }: { websiteId: string }) {
   const [isLoading, setIsLoading] = useState(false);
   const date = useDateParameters();
   const filters = useFilterParameters();
-  const searchParams = useSearchParams();
+  const [searchParams] = useSearchParams();
   const { get } = useApi();
 
   const handleClick = async () => {
     setIsLoading(true);
 
+    const params: Record<string, string> = {};
+    searchParams.forEach((value, key) => {
+      params[key] = value;
+    });
+
     const { zip } = await get(`/websites/${websiteId}/export`, {
       ...date,
       ...filters,
-      ...searchParams,
+      ...params,
       format: 'json',
     });
 

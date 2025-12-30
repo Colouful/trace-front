@@ -13,11 +13,11 @@ export function TypeIcon({
   return (
     <Row gap="3" alignItems="center">
       <img
-        src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/${type}/${
+        src={`${import.meta.env.VITE_BASE_PATH || ''}/images/${type}/${
           value?.replaceAll(' ', '-').toLowerCase() || 'unknown'
         }.png`}
         onError={e => {
-          e.currentTarget.src = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/${type}/unknown.png`;
+          e.currentTarget.src = `${import.meta.env.VITE_BASE_PATH || ''}/images/${type}/unknown.png`;
         }}
         alt={value}
         width={type === 'country' ? undefined : 16}

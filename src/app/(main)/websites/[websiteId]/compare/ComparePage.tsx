@@ -1,4 +1,3 @@
-'use client';
 import { Column } from '@umami/react-zen';
 import { WebsiteChart } from '@/app/(main)/websites/[websiteId]/WebsiteChart';
 import { WebsiteControls } from '@/app/(main)/websites/[websiteId]/WebsiteControls';

@@ -1,4 +1,8 @@
-export const CURRENT_VERSION = process.env.NEXT_PUBLIC_CURRENT_VERSION;
+// 应用名称配置
+export const APP_NAME = import.meta.env.VITE_APP_NAME || 'Trace Pilot';
+export const APP_HOMEPAGE_URL = import.meta.env.VITE_APP_HOMEPAGE_URL || '#';
+
+export const CURRENT_VERSION = import.meta.env.VITE_CURRENT_VERSION;
 export const AUTH_TOKEN = 'umami.auth';
 export const LOCALE_CONFIG = 'umami.locale';
 export const TIMEZONE_CONFIG = 'umami.timezone';
@@ -8,16 +12,17 @@ export const DASHBOARD_CONFIG = 'umami.dashboard';
 export const LAST_TEAM_CONFIG = 'umami.last-team';
 export const VERSION_CHECK = 'umami.version-check';
 export const SHARE_TOKEN_HEADER = 'x-umami-share-token';
-export const HOMEPAGE_URL = 'https://umami.is';
-export const DOCS_URL = 'https://umami.is/docs';
-export const REPO_URL = 'https://github.com/umami-software/umami';
-export const UPDATES_URL = 'https://api.umami.is/v1/updates';
-export const TELEMETRY_PIXEL = 'https://i.umami.is/a.png';
+// 保留这些 URL 用于兼容性，但不再使用
+export const HOMEPAGE_URL = APP_HOMEPAGE_URL;
+export const DOCS_URL = import.meta.env.VITE_DOCS_URL || '#';
+export const REPO_URL = import.meta.env.VITE_REPO_URL || '#';
+export const UPDATES_URL = import.meta.env.VITE_UPDATES_URL || '';
+export const TELEMETRY_PIXEL = import.meta.env.VITE_TELEMETRY_PIXEL || '';
 export const FAVICON_URL = 'https://icons.duckduckgo.com/ip3/{{domain}}.ico';
 export const LINKS_URL = `${globalThis?.location?.origin}/q`;
 export const PIXELS_URL = `${globalThis?.location?.origin}/p`;
 
-export const DEFAULT_LOCALE = process.env.NEXT_PUBLIC_DEFAULT_LOCALE || 'en-US';
+export const DEFAULT_LOCALE = import.meta.env.VITE_DEFAULT_LOCALE || 'zh-CN';
 export const DEFAULT_THEME = 'light';
 export const DEFAULT_ANIMATION_DURATION = 300;
 export const DEFAULT_DATE_RANGE_VALUE = '24hour';

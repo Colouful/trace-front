@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { DataGrid } from '@/components/common/DataGrid';
 import { useLoginQuery, useNavigation, useUserWebsitesQuery } from '@/components/hooks';
 import { Favicon } from '@/components/common/Favicon';
@@ -27,7 +27,7 @@ export function WebsitesDataTable({
       <Icon size="md" color="muted">
         <Favicon domain={row.domain} />
       </Icon>
-      <Link href={renderUrl(`/websites/${row.id}`, false)}>{row.name}</Link>
+      <Link to={renderUrl(`/websites/${row.id}`, false)}>{row.name}</Link>
     </Row>
   );
 

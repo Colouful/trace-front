@@ -1,4 +1,4 @@
-import regions from '../../../public/iso-3166-2.json';
+import regions from '@/assets/iso-3166-2.json';
 import { useCountryNames } from './useCountryNames';
 
 export function useRegionNames(locale: string) {

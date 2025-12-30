@@ -1,18 +1,17 @@
+import postcssFlexbugsFixes from 'postcss-flexbugs-fixes';
+import postcssPresetEnv from 'postcss-preset-env';
+
 export default {
   plugins: [
-    'postcss-flexbugs-fixes',
-    [
-      'postcss-preset-env',
-      {
-        autoprefixer: {
-          flexbox: 'no-2009',
-        },
-        stage: 3,
-        features: {
-          'custom-properties': false,
-        },
+    postcssFlexbugsFixes(),
+    postcssPresetEnv({
+      autoprefixer: {
+        flexbox: 'no-2009',
       },
-    ],
+      stage: 3,
+      features: {
+        'custom-properties': false,
+      },
+    }),
   ],
 };
-

@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { LogoutPage } from './LogoutPage';
 
 export default function () {
@@ -9,6 +8,3 @@ export default function () {
   return <LogoutPage />;
 }
 
-export const metadata: Metadata = {
-  title: 'Logout',
-};

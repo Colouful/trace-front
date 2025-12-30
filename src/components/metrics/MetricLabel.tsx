@@ -50,7 +50,7 @@ export function MetricLabel({ type, data }: MetricLabelProps) {
           icon={
             country && (
               <img
-                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/country/${
+                src={`${import.meta.env.VITE_BASE_PATH || ''}/images/country/${
                   country?.toLowerCase() || 'xx'
                 }.png`}
                 alt={country}

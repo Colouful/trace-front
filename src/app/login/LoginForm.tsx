@@ -9,15 +9,16 @@ import {
   PasswordField,
   TextField,
 } from '@umami/react-zen';
-import { useRouter } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 import { useMessages, useUpdateQuery } from '@/components/hooks';
 import { Logo } from '@/components/svg';
 import { setClientAuthToken } from '@/lib/client';
 import { setUser } from '@/store/app';
+import { APP_NAME } from '@/lib/constants';
 
 export function LoginForm() {
   const { formatMessage, labels, getErrorMessage } = useMessages();
-  const router = useRouter();
+  const navigate = useNavigate();
   const { mutateAsync, error } = useUpdateQuery('/auth/login');
 
   const handleSubmit = async (data: any) => {
@@ -31,7 +32,7 @@ export function LoginForm() {
       
       setClientAuthToken(token);
       setUser(user);
-      router.push('/');
+      navigate('/');
     } catch (error) {
       // 错误已由 Form 组件处理
     }
@@ -42,7 +43,7 @@ export function LoginForm() {
       <Icon size="lg">
         <Logo />
       </Icon>
-      <Heading>umami</Heading>
+      <Heading>{APP_NAME}</Heading>
       <Form onSubmit={handleSubmit} error={getErrorMessage(error)}>
         <FormField
           label={formatMessage(labels.username)}

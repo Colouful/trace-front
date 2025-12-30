@@ -1,5 +1,5 @@
 import { DataColumn, DataTable, type DataTableProps, Row } from '@umami/react-zen';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { DateDistance } from '@/components/common/DateDistance';
 import { ExternalLink } from '@/components/common/ExternalLink';
 import { useMessages, useNavigation, useSlug } from '@/components/hooks';
@@ -15,7 +15,7 @@ export function LinksTable(props: DataTableProps) {
     <DataTable {...props}>
       <DataColumn id="name" label={formatMessage(labels.name)}>
         {({ id, name }: any) => {
-          return <Link href={renderUrl(`/links/${id}`)}>{name}</Link>;
+          return <Link to={renderUrl(`/links/${id}`)}>{name}</Link>;
         }}
       </DataColumn>
       <DataColumn id="slug" label={formatMessage(labels.link)}>

@@ -1,5 +1,5 @@
 import { Grid, IconLabel, NavMenu, NavMenuItem, Row, Text } from '@umami/react-zen';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { WebsiteNav } from '@/app/(main)/websites/[websiteId]/WebsiteNav';
 import { useMessages, useNavigation } from '@/components/hooks';
 import { Globe, Grid2x2, LinkIcon } from '@/components/icons';
@@ -8,6 +8,7 @@ import { NavButton } from '@/components/input/NavButton';
 import { Logo } from '@/components/svg';
 import { AdminNav } from './admin/AdminNav';
 import { SettingsNav } from './settings/SettingsNav';
+import { APP_NAME } from '@/lib/constants';
 
 export function MobileNav() {
   const { formatMessage, labels } = useMessages();
@@ -46,7 +47,7 @@ export function MobileNav() {
                 <NavButton />
                 {links.map(link => {
                   return (
-                    <Link key={link.id} href={renderUrl(link.path)}>
+                    <Link key={link.id} to={renderUrl(link.path)}>
                       <NavMenuItem>
                         <IconLabel icon={link.icon} label={link.label} />
                       </NavMenuItem>
@@ -63,7 +64,7 @@ export function MobileNav() {
       </MobileMenuButton>
       <Row alignItems="center" justifyContent="center" flexGrow={1}>
         <IconLabel icon={<Logo />} style={{ width: 'auto' }}>
-          <Text weight="bold">umami</Text>
+          <Text weight="bold">{APP_NAME}</Text>
         </IconLabel>
       </Row>
     </Grid>

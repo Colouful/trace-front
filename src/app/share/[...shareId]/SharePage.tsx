@@ -1,4 +1,3 @@
-'use client';
 import { Column, useTheme } from '@umami/react-zen';
 import { useEffect } from 'react';
 import { WebsiteHeader } from '@/app/(main)/websites/[websiteId]/WebsiteHeader';
@@ -31,7 +30,7 @@ export function SharePage({ shareId }) {
       <PageBody gap>
         <Header />
         <WebsiteProvider websiteId={shareToken.websiteId}>
-          <WebsiteHeader showActions={false} />
+          <WebsiteHeader showActions={false} disableTitleLink />
           <WebsitePage websiteId={shareToken.websiteId} />
         </WebsiteProvider>
         <Footer />

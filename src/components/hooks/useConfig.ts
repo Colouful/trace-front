@@ -13,14 +13,17 @@ export type Config = {
   updatesDisabled: boolean;
 };
 
-export function useConfig(): Config {
+export function useConfig(): Config | null {
   const { config } = useApp();
   const { get } = useApi();
 
   async function loadConfig() {
-    const data = await get(`/config`);
-
-    setConfig(data);
+    try {
+      const data = await get(`/config`);
+      setConfig(data);
+    } catch (error) {
+      console.error('Failed to load config:', error);
+    }
   }
 
   useEffect(() => {

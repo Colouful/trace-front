@@ -1,5 +1,5 @@
 import { DataColumn, DataTable, type DataTableProps, Row } from '@umami/react-zen';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { CohortDeleteButton } from '@/app/(main)/websites/[websiteId]/cohorts/CohortDeleteButton';
 import { CohortEditButton } from '@/app/(main)/websites/[websiteId]/cohorts/CohortEditButton';
 import { DateDistance } from '@/components/common/DateDistance';
@@ -14,7 +14,7 @@ export function CohortsTable(props: DataTableProps) {
     <DataTable {...props}>
       <DataColumn id="name" label={formatMessage(labels.name)}>
         {(row: any) => (
-          <Link href={renderUrl(`/websites/${websiteId}?cohort=${row.id}`, false)}>{row.name}</Link>
+          <Link to={renderUrl(`/websites/${websiteId}?cohort=${row.id}`, false)}>{row.name}</Link>
         )}
       </DataColumn>
       <DataColumn id="created" label={formatMessage(labels.created)}>

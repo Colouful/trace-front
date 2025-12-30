@@ -1,5 +1,5 @@
 import { DataColumn, DataTable, type DataTableProps } from '@umami/react-zen';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { Avatar } from '@/components/common/Avatar';
 import { DateDistance } from '@/components/common/DateDistance';
 import { TypeIcon } from '@/components/common/TypeIcon';
@@ -14,7 +14,7 @@ export function SessionsTable(props: DataTableProps) {
     <DataTable {...props}>
       <DataColumn id="id" label={formatMessage(labels.session)} width="100px">
         {(row: any) => (
-          <Link href={updateParams({ session: row.id })}>
+          <Link to={updateParams({ session: row.id })}>
             <Avatar seed={row.id} size={32} />
           </Link>
         )}

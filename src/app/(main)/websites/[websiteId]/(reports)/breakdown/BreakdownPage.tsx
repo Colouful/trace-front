@@ -1,4 +1,3 @@
-'use client';
 import { Column, Row } from '@umami/react-zen';
 import { useState } from 'react';
 import { FieldSelectForm } from '@/app/(main)/websites/[websiteId]/(reports)/breakdown/FieldSelectForm';

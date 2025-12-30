@@ -1,8 +1,7 @@
-'use client';
 import { Flexbox } from '@umami/react-zen';
 import { useMessages } from '@/components/hooks';
 
-export default function () {
+export default function NotFoundPage() {
   const { formatMessage, labels } = useMessages();
 
   return (

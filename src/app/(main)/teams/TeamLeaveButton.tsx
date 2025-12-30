@@ -1,18 +1,18 @@
 import { Button, Dialog, DialogTrigger, Icon, Modal, Text } from '@umami/react-zen';
-import { useRouter } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 import { useLoginQuery, useMessages, useModified } from '@/components/hooks';
 import { LogOut } from '@/components/icons';
 import { TeamLeaveForm } from './TeamLeaveForm';
 
 export function TeamLeaveButton({ teamId, teamName }: { teamId: string; teamName: string }) {
   const { formatMessage, labels } = useMessages();
-  const router = useRouter();
+  const navigate = useNavigate();
   const { user } = useLoginQuery();
   const { touch } = useModified();
 
   const handleLeave = async () => {
     touch('teams');
-    router.push('/settings/teams');
+    navigate('/settings/teams');
   };
 
   return (

@@ -1,4 +1,4 @@
-import { Button, Dialog, Grid, Icon, MenuTrigger, Popover, Text } from '@umami/react-zen';
+import { Button, Column, Dialog, Icon, MenuTrigger, Popover, Text } from '@umami/react-zen';
 import { Globe } from 'lucide-react';
 import { useLocale } from '@/components/hooks';
 import { languages } from '@/lib/lang';
@@ -20,10 +20,15 @@ export function LanguageButton() {
       </Button>
       <Popover placement="bottom end">
         <Dialog variant="menu">
-          <Grid columns="repeat(3, minmax(200px, 1fr))" overflow="hidden">
+          <Column minWidth="120px" gap="0">
             {items.map(({ value, label }) => {
               return (
-                <Button key={value} variant="quiet" onPress={() => handleSelect(value)}>
+                <Button
+                  key={value}
+                  variant="quiet"
+                  onPress={() => handleSelect(value)}
+                  style={{ width: '100%', justifyContent: 'flex-start' }}
+                >
                   <Text
                     weight={value === locale ? 'bold' : 'medium'}
                     color={value === locale ? undefined : 'muted'}
@@ -33,7 +38,7 @@ export function LanguageButton() {
                 </Button>
               );
             })}
-          </Grid>
+          </Column>
         </Dialog>
       </Popover>
     </MenuTrigger>

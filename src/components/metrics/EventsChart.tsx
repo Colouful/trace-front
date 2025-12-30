@@ -27,7 +27,18 @@ export function EventsChart({ websiteId, focusLabel }: EventsChartProps) {
   const [label, setLabel] = useState<string>(focusLabel);
 
   const chartData: any = useMemo(() => {
-    if (!data) return;
+    // 即使没有数据也返回空的图表数据结构，确保图表始终显示
+    if (!data || !Array.isArray(data) || data.length === 0) {
+      return {
+        datasets: [
+          {
+            data: generateTimeSeries([], startDate, endDate, unit, dateLocale),
+            lineTension: 0,
+            borderWidth: 1,
+          },
+        ],
+      };
+    }
 
     const map = (data as any[]).reduce((obj, { x, t, y }) => {
       if (!obj[x]) {
@@ -65,7 +76,7 @@ export function EventsChart({ websiteId, focusLabel }: EventsChartProps) {
         focusLabel,
       };
     }
-  }, [data, startDate, endDate, unit, focusLabel]);
+  }, [data, startDate, endDate, unit, dateLocale, focusLabel]);
 
   useEffect(() => {
     if (label !== focusLabel) {
@@ -76,7 +87,7 @@ export function EventsChart({ websiteId, focusLabel }: EventsChartProps) {
   const renderXLabel = useCallback(renderDateLabels(unit, locale), [unit, locale]);
 
   return (
-    <LoadingPanel isLoading={isLoading} error={error} minHeight="400px">
+    <LoadingPanel isLoading={isLoading} error={error} isEmpty={false} minHeight="400px">
       {chartData && (
         <BarChart
           chartData={chartData}

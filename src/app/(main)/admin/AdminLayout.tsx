@@ -1,4 +1,3 @@
-'use client';
 import { Column, Grid } from '@umami/react-zen';
 import type { ReactNode } from 'react';
 import { PageBody } from '@/components/common/PageBody';
@@ -8,7 +7,7 @@ import { AdminNav } from './AdminNav';
 export function AdminLayout({ children }: { children: ReactNode }) {
   const { user } = useLoginQuery();
 
-  if (!user.isAdmin || process.env.NEXT_PUBLIC_CLOUD_MODE) {
+  if (!user.isAdmin || import.meta.env.VITE_CLOUD_MODE) {
     return null;
   }
 

@@ -1,5 +1,5 @@
 import { Button, type ButtonProps } from '@umami/react-zen';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { useLocale } from '@/components/hooks';
 
@@ -32,7 +32,11 @@ export function LinkButton({
           {children}
         </a>
       ) : (
-        <Link href={href} dir={dir} scroll={scroll} target={target} prefetch={prefetch}>
+        <Link
+          to={href}
+          dir={dir}
+          target={target}
+        >
           {children}
         </Link>
       )}

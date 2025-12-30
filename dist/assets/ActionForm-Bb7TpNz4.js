@@ -1,0 +1,1 @@
+import{j as e,R as t,C as i,p as s}from"./index-DKu1EGGI.js";function c({label:n,description:r,children:o}){return e.jsxs(t,{alignItems:"center",justifyContent:"space-between",gap:!0,children:[e.jsxs(i,{gap:"2",children:[e.jsx(s,{weight:"bold",children:n}),e.jsx(s,{color:"muted",children:r})]}),e.jsx(t,{alignItems:"center",gap:!0,children:o})]})}export{c as A};

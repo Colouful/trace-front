@@ -4,17 +4,17 @@ import {
   Form,
   FormButtons,
   FormSubmitButton,
+  Icon,
   IconLabel,
   Label,
   Row,
   Switch,
   TextField,
 } from '@umami/react-zen';
-import { Copy, RefreshCcw } from 'lucide-react';
+import { RefreshCcw } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { useConfig, useMessages, useUpdateQuery } from '@/components/hooks';
 import { getRandomChars } from '@/lib/generate';
-import { copyToClipboard } from '@/lib/utils';
 
 const generateId = () => getRandomChars(16);
 
@@ -36,10 +36,10 @@ export function WebsiteShareForm({ websiteId, shareId, onSave, onClose }: Websit
       return '';
     }
     if (cloudMode) {
-      return `${process.env.NEXT_PUBLIC_CLOUD_URL}/share/${shareId}`;
+      return `${import.meta.env.VITE_CLOUD_URL}/share/${shareId}`;
     }
 
-    return `${window?.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH || ''}/share/${shareId}`;
+    return `${window?.location.origin}${import.meta.env.VITE_BASE_PATH || ''}/share/${shareId}`;
   }, [cloudMode]);
 
   const handleGenerate = () => {
@@ -64,18 +64,6 @@ export function WebsiteShareForm({ websiteId, shareId, onSave, onClose }: Websit
     });
   };
 
-  const handleCopy = useCallback(async () => {
-    const urlToCopy = currentId ? getUrl(currentId) : '';
-    if (urlToCopy) {
-      const success = await copyToClipboard(urlToCopy);
-      if (success) {
-        toast(formatMessage(messages.copied || { id: 'message.copied', defaultMessage: 'Copied' }));
-      } else {
-        toast(formatMessage(messages.copyFailed || { id: 'message.copy-failed', defaultMessage: 'Failed to copy' }));
-      }
-    }
-  }, [currentId, getUrl, toast, formatMessage, messages]);
-
   const url = useMemo(() => {
     return currentId ? getUrl(currentId) : '';
   }, [currentId, getUrl]);
@@ -91,16 +79,18 @@ export function WebsiteShareForm({ websiteId, shareId, onSave, onClose }: Websit
             <Column flexGrow={1}>
               <Label>{formatMessage(labels.shareUrl)}</Label>
               <Row alignItems="center" gap>
-                <TextField value={url} isReadOnly style={{ flex: 1 }} />
-                <Button onPress={handleCopy} variant="quiet">
-                  <IconLabel icon={<Copy />} label={formatMessage(labels.copy || { id: 'label.copy', defaultMessage: 'Copy' })} />
+                <TextField
+                  value={url}
+                  isReadOnly
+                  allowCopy
+                  style={{ width: '100%' }}
+                />
+                <Button onPress={handleGenerate} variant="quiet">
+                  <Icon>
+                    <RefreshCcw />
+                  </Icon>
                 </Button>
               </Row>
-            </Column>
-            <Column>
-              <Button onPress={handleGenerate}>
-                <IconLabel icon={<RefreshCcw />} label={formatMessage(labels.regenerate)} />
-              </Button>
             </Column>
           </Row>
         )}

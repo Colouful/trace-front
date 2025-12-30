@@ -6,11 +6,10 @@ node_modules/
 # Testing
 coverage/
 
-# Next.js
-.next/
-out/
+# Build
 build/
-dist/
+out/
+.next/
 
 # Production
 *.log
@@ -38,5 +37,7 @@ yarn-error.log*
 
 # Typescript
 *.tsbuildinfo
-next-env.d.ts
+
+# Vite
+.vite/
 

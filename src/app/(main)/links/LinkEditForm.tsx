@@ -8,6 +8,7 @@ import {
   Label,
   Loading,
   Row,
+  Text,
   TextField,
 } from '@umami/react-zen';
 import { useEffect, useState } from 'react';
@@ -85,6 +86,25 @@ export function LinkEditForm({
       {({ setValue }) => {
         return (
           <>
+            <Column gap="2" paddingBottom="3">
+              <Text weight="medium" size="lg">短链接功能说明</Text>
+              <Text color="muted" size="sm">
+                短链接可以将长 URL 转换为短链接，方便分享和追踪点击数据。
+              </Text>
+              <Column gap="1" paddingTop="2">
+                <Text size="sm" weight="medium">主要用途：</Text>
+                <Text size="sm" color="muted">• 缩短长链接，方便分享和记忆</Text>
+                <Text size="sm" color="muted">• 追踪链接点击数据（点击次数、来源、时间等）</Text>
+                <Text size="sm" color="muted">• 统一管理多个目标链接</Text>
+                <Text size="sm" color="muted">• 社交媒体和营销活动中的链接追踪</Text>
+              </Column>
+              <Column gap="1" paddingTop="2">
+                <Text size="sm" weight="medium">使用方法：</Text>
+                <Text size="sm" color="muted">访问生成的短链接会自动重定向到目标 URL，并记录点击事件。</Text>
+                <Text size="sm" color="muted">示例：访问 <Text weight="medium" style={{ display: 'inline' }}>{`${hostUrl}/${slug}`}</Text> 会跳转到目标地址</Text>
+              </Column>
+            </Column>
+
             <FormField
               label={formatMessage(labels.name)}
               name="name"

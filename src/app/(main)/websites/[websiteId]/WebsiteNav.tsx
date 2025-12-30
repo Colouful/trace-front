@@ -158,7 +158,12 @@ export function WebsiteNav({
 
   const selectedKey = items
     .flatMap(e => e.items)
-    .find(({ path }) => path && pathname.endsWith(path.split('?')[0]))?.id;
+    .find(({ path }) => {
+      if (!path) return false;
+      const cleanPath = path.split('?')[0];
+      // 匹配完整路径或路径结尾
+      return pathname === cleanPath || pathname.endsWith(cleanPath);
+    })?.id || 'overview';
 
   return (
     <Column padding="3" position="sticky" top="0" gap>

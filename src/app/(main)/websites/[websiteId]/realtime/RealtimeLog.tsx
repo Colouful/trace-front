@@ -1,5 +1,5 @@
 import { Column, Heading, IconLabel, Row, SearchField, Text } from '@umami/react-zen';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import { FixedSizeList } from 'react-window';
 import { SessionModal } from '@/app/(main)/websites/[websiteId]/sessions/SessionModal';
@@ -126,7 +126,7 @@ export function RealtimeLog({ data }: { data: any }) {
     return (
       <Row alignItems="center" style={style} gap>
         <Row minWidth="30px">
-          <Link href={updateParams({ session: row.sessionId })}>
+          <Link to={updateParams({ session: row.sessionId })}>
             <Avatar seed={row.sessionId} size={32} />
           </Link>
         </Row>

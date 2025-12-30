@@ -1,5 +1,5 @@
 import { BROWSERS, OS_NAMES } from '@/lib/constants';
-import regions from '../../../public/iso-3166-2.json';
+import regions from '@/assets/iso-3166-2.json';
 import { useCountryNames } from './useCountryNames';
 import { useLanguageNames } from './useLanguageNames';
 import { useLocale } from './useLocale';

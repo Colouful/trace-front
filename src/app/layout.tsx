@@ -31,6 +31,13 @@ export default function ({ children }) {
         <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#2f2f2f" media="(prefers-color-scheme: dark)" />
         <meta name="robots" content="noindex,nofollow" />
+        {/* CSP 通过 meta 标签设置，支持静态导出 */}
+        {import.meta.env.VITE_API_URL && (
+          <meta
+            httpEquiv="Content-Security-Policy"
+            content={`default-src 'self'; img-src 'self' https: data:; script-src 'self' 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https: ${import.meta.env.VITE_API_URL}; frame-ancestors 'self';`}
+          />
+        )}
       </head>
       <body>
         <Suspense>
@@ -41,10 +48,4 @@ export default function ({ children }) {
   );
 }
 
-export const metadata: Metadata = {
-  title: {
-    template: '%s | Trace Pilot',
-    default: 'Trace Pilot',
-  },
-};
 

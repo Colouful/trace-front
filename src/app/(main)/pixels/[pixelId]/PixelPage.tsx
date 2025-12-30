@@ -1,4 +1,3 @@
-'use client';
 import { Column, Grid } from '@umami/react-zen';
 import { PixelControls } from '@/app/(main)/pixels/[pixelId]/PixelControls';
 import { PixelHeader } from '@/app/(main)/pixels/[pixelId]/PixelHeader';

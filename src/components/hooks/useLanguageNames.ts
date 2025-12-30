@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { httpGet } from '@/lib/fetch';
-import enUS from '../../../public/intl/language/en-US.json';
+import enUS from '@/assets/intl/language/en-US.json';
 
 const languageNames = {
   'en-US': enUS,
@@ -10,7 +10,7 @@ export function useLanguageNames(locale) {
   const [list, setList] = useState(languageNames[locale] || enUS);
 
   async function loadData(locale) {
-    const { data } = await httpGet(`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/intl/language/${locale}.json`);
+    const { data } = await httpGet(`${import.meta.env.VITE_BASE_PATH || ''}/intl/language/${locale}.json`);
 
     if (data) {
       languageNames[locale] = data;

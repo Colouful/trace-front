@@ -1,7 +1,6 @@
-'use client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider, ZenProvider } from '@umami/react-zen';
-import { useRouter } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { IntlProvider } from 'react-intl';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
@@ -34,13 +33,13 @@ function MessagesProvider({ children }) {
 }
 
 export function Providers({ children }) {
-  const router = useRouter();
+  const navigate = useNavigate();
 
-  function navigate(url: string) {
+  function handleNavigate(url: string) {
     if (shouldUseNativeLink(url)) {
       window.location.href = url;
     } else {
-      router.push(url);
+      navigate(url);
     }
   }
 
@@ -50,7 +49,7 @@ export function Providers({ children }) {
 
   return (
     <ZenProvider>
-      <RouterProvider navigate={navigate}>
+      <RouterProvider navigate={handleNavigate}>
         <MessagesProvider>
           <QueryClientProvider client={client}>
             <ErrorBoundary>{children}</ErrorBoundary>

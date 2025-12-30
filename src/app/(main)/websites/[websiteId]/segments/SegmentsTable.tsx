@@ -1,5 +1,5 @@
 import { DataColumn, DataTable, type DataTableProps, Row } from '@umami/react-zen';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { SegmentDeleteButton } from '@/app/(main)/websites/[websiteId]/segments/SegmentDeleteButton';
 import { SegmentEditButton } from '@/app/(main)/websites/[websiteId]/segments/SegmentEditButton';
 import { DateDistance } from '@/components/common/DateDistance';
@@ -13,7 +13,7 @@ export function SegmentsTable(props: DataTableProps) {
     <DataTable {...props}>
       <DataColumn id="name" label={formatMessage(labels.name)}>
         {(row: any) => (
-          <Link href={renderUrl(`/websites/${websiteId}?segment=${row.id}`, false)}>
+          <Link to={renderUrl(`/websites/${websiteId}?segment=${row.id}`, false)}>
             {row.name}
           </Link>
         )}

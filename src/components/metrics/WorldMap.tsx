@@ -73,7 +73,7 @@ export function WorldMap({ websiteId, data, ...props }: WorldMapProps) {
     >
       <ComposableMap projection="geoMercator">
         <ZoomableGroup zoom={0.8} minZoom={0.7} center={[0, 40]}>
-          <Geographies geography={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}${MAP_FILE}`}>
+          <Geographies geography={`${import.meta.env.VITE_BASE_PATH || ''}${MAP_FILE}`}>
             {({ geographies }) => {
               return geographies.map(geo => {
                 const code = ISO_COUNTRIES[geo.id];

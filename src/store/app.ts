@@ -12,7 +12,7 @@ import { getTimezone } from '@/lib/date';
 import { getItem } from '@/lib/storage';
 
 const initialState = {
-  locale: getItem(LOCALE_CONFIG) || process.env.NEXT_PUBLIC_DEFAULT_LOCALE || DEFAULT_LOCALE,
+  locale: getItem(LOCALE_CONFIG) || import.meta.env.VITE_DEFAULT_LOCALE || DEFAULT_LOCALE,
   theme: getItem(THEME_CONFIG) || DEFAULT_THEME,
   timezone: getItem(TIMEZONE_CONFIG) || getTimezone(),
   dateRangeValue: getItem(DATE_RANGE_CONFIG) || DEFAULT_DATE_RANGE_VALUE,

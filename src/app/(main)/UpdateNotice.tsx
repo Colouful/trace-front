@@ -1,5 +1,5 @@
 import { AlertBanner, Button, Column, Row } from '@umami/react-zen';
-import { usePathname } from 'next/navigation';
+import { useLocation } from 'react-router-dom';
 import { useCallback, useEffect, useState } from 'react';
 import { useMessages } from '@/components/hooks';
 import { REPO_URL, VERSION_CHECK } from '@/lib/constants';
@@ -9,7 +9,8 @@ import { checkVersion, useVersion } from '@/store/version';
 export function UpdateNotice({ user, config }) {
   const { formatMessage, labels, messages } = useMessages();
   const { latest, checked, hasUpdate, releaseUrl } = useVersion();
-  const pathname = usePathname();
+  const location = useLocation();
+  const pathname = location.pathname;
   const [dismissed, setDismissed] = useState(checked);
 
   const allowUpdate =
@@ -18,7 +19,7 @@ export function UpdateNotice({ user, config }) {
     !config?.updatesDisabled &&
     !config?.privateMode &&
     !pathname.includes('/share/') &&
-    !process.env.NEXT_PUBLIC_CLOUD_MODE &&
+    !import.meta.env.VITE_CLOUD_MODE &&
     !dismissed;
 
   const updateCheck = useCallback(() => {

@@ -1,4 +1,3 @@
-'use client';
 import { Loading } from '@umami/react-zen';
 import { createContext, type ReactNode } from 'react';
 import { useTeamQuery } from '@/components/hooks/queries/useTeamQuery';

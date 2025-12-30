@@ -8,6 +8,7 @@ import {
   Label,
   Loading,
   Row,
+  Text,
   TextField,
 } from '@umami/react-zen';
 import { useEffect, useState } from 'react';
@@ -77,6 +78,26 @@ export function PixelEditForm({
       {({ setValue }) => {
         return (
           <>
+            <Column gap="2" paddingBottom="3">
+              <Text weight="medium" size="lg">像素追踪功能说明</Text>
+              <Text color="muted" size="sm">
+                像素追踪是一种静默的追踪技术，通过在 HTML 中嵌入 1x1 像素的透明图片来记录访问事件。
+              </Text>
+              <Column gap="1" paddingTop="2">
+                <Text size="sm" weight="medium">主要用途：</Text>
+                <Text size="sm" color="muted">• 邮件打开追踪：在 HTML 邮件中嵌入像素图片，记录邮件被打开</Text>
+                <Text size="sm" color="muted">• 页面访问追踪：追踪网页的访问情况</Text>
+                <Text size="sm" color="muted">• 广告效果追踪：追踪广告的展示和点击</Text>
+              </Column>
+              <Column gap="1" paddingTop="2">
+                <Text size="sm" weight="medium">使用方法：</Text>
+                <Text size="sm" color="muted">将生成的像素 URL 嵌入到 HTML 中：</Text>
+                <Text size="sm" color="muted" style={{ fontFamily: 'monospace', backgroundColor: 'var(--zen-color-background-2)', padding: '0.5rem', borderRadius: '4px' }}>
+                  &lt;img src="{`${hostUrl}/${slug}`}" width="1" height="1" style="display:none;" /&gt;
+                </Text>
+              </Column>
+            </Column>
+
             <FormField
               label={formatMessage(labels.name)}
               name="name"

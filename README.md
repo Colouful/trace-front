@@ -20,22 +20,36 @@ trace-pilot-frontend/
 
 ## 环境变量配置
 
-创建 `.env.local` 文件（参考 `.env.example`）：
+创建 `.env` 文件（参考 `.env.example`）：
 
 ```env
 # API配置 - 指向后端API地址
-NEXT_PUBLIC_API_URL=http://localhost:80
-NEXT_PUBLIC_BASE_PATH=
+VITE_API_URL=http://localhost:80
+VITE_BASE_PATH=
+
+# 应用配置
+VITE_APP_NAME=Trace Pilot
+VITE_APP_HOMEPAGE_URL=#
 
 # 默认配置
-NEXT_PUBLIC_DEFAULT_LOCALE=en-US
-NEXT_PUBLIC_DEFAULT_THEME=light
+VITE_DEFAULT_LOCALE=zh-CN
+VITE_DEFAULT_THEME=light
+
+# 版本信息
+VITE_CURRENT_VERSION=0.0.1
 
 # 可选配置
-NEXT_PUBLIC_CURRENT_VERSION=0.0.1
-NEXT_PUBLIC_CLOUD_MODE=
-NEXT_PUBLIC_CLOUD_URL=
+VITE_CLOUD_MODE=
+VITE_CLOUD_URL=
+VITE_DOCS_URL=#
+VITE_REPO_URL=#
+VITE_UPDATES_URL=
+VITE_TELEMETRY_PIXEL=
 ```
+
+### 应用名称配置
+
+应用名称通过 `VITE_APP_NAME` 环境变量配置，默认值为 "Trace Pilot"。修改此变量可以自定义系统显示的应用名称。
 
 ## 安装依赖
 

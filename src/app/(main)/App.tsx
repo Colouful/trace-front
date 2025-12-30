@@ -1,6 +1,4 @@
-'use client';
 import { Column, Grid, Loading, Row } from '@umami/react-zen';
-import Script from 'next/script';
 import { useEffect } from 'react';
 import { MobileNav } from '@/app/(main)/MobileNav';
 import { SideNav } from '@/app/(main)/SideNav';
@@ -28,8 +26,8 @@ export function App({ children }) {
 
   if (error) {
     window.location.href = config.cloudMode
-      ? `${process.env.NEXT_PUBLIC_CLOUD_URL}/login`
-      : `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/login`;
+      ? `${import.meta.env.VITE_CLOUD_URL}/login`
+      : `${import.meta.env.VITE_BASE_PATH || ''}/login`;
     return null;
   }
 
@@ -55,7 +53,7 @@ export function App({ children }) {
       </Column>
       <UpdateNotice user={user} config={config} />
       {process.env.NODE_ENV === 'production' && !pathname.includes('/share/') && (
-        <Script src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/telemetry.js`} />
+        <Script src={`${import.meta.env.VITE_BASE_PATH || ''}/telemetry.js`} />
       )}
     </Grid>
   );

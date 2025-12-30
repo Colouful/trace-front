@@ -4,7 +4,7 @@ import { httpGet } from '@/lib/fetch';
 import { getDateLocale, getTextDirection } from '@/lib/lang';
 import { setItem } from '@/lib/storage';
 import { setLocale, useApp } from '@/store/app';
-import enUS from '../../../public/intl/country/en-US.json';
+import enUS from '@/assets/intl/country/en-US.json';
 import { useForceUpdate } from './useForceUpdate';
 
 const messages = {
@@ -20,7 +20,7 @@ export function useLocale() {
   const dateLocale = getDateLocale(locale);
 
   async function loadMessages(locale: string) {
-    const { data } = await httpGet(`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/intl/messages/${locale}.json`);
+    const { data } = await httpGet(`${import.meta.env.VITE_BASE_PATH || ''}/intl/messages/${locale}.json`);
 
     messages[locale] = data;
   }

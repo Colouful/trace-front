@@ -1,5 +1,5 @@
 import { DataColumn, DataTable, Dialog, Icon, MenuItem, Modal, Row, Text } from '@umami/react-zen';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { WebsiteDeleteForm } from '@/app/(main)/websites/[websiteId]/settings/WebsiteDeleteForm';
 import { DateDistance } from '@/components/common/DateDistance';
@@ -17,7 +17,7 @@ export function AdminWebsitesTable({ data = [] }: { data: any[] }) {
         <DataColumn id="name" label={formatMessage(labels.name)}>
           {(row: any) => (
             <Text truncate>
-              <Link href={`/admin/websites/${row.id}`}>{row.name}</Link>
+              <Link to={`/admin/websites/${row.id}`}>{row.name}</Link>
             </Text>
           )}
         </DataColumn>
@@ -33,14 +33,14 @@ export function AdminWebsitesTable({ data = [] }: { data: any[] }) {
                     <Users />
                   </Icon>
                   <Text truncate>
-                    <Link href={`/admin/teams/${row?.team?.id}`}>{row?.team?.name}</Link>
+                    <Link to={`/admin/teams/${row?.team?.id}`}>{row?.team?.name}</Link>
                   </Text>
                 </Row>
               );
             }
             return (
               <Text truncate>
-                <Link href={`/admin/users/${row?.user?.id}`}>{row?.user?.username}</Link>
+                <Link to={`/admin/users/${row?.user?.id}`}>{row?.user?.username}</Link>
               </Text>
             );
           }}

@@ -8,7 +8,7 @@ import {
   type NavMenuProps,
   Row,
 } from '@umami/react-zen';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 
 interface SideMenuData {
   id: string;
@@ -27,6 +27,7 @@ export interface SideMenuProps extends NavMenuProps {
   title?: string;
   selectedKey?: string;
   allowMinimize?: boolean;
+  onItemClick?: () => void;
 }
 
 export function SideMenu({
@@ -34,6 +35,7 @@ export function SideMenu({
   title,
   selectedKey,
   allowMinimize,
+  onItemClick,
   ...props
 }: SideMenuProps) {
   const renderItems = (items: SideMenuData[]) => {
@@ -41,7 +43,11 @@ export function SideMenu({
       const isSelected = selectedKey === id;
 
       return (
-        <Link key={id} href={path}>
+        <Link
+          key={id}
+          to={path}
+          onClick={onItemClick}
+        >
           <NavMenuItem isSelected={isSelected}>
             <IconLabel icon={icon}>{label}</IconLabel>
           </NavMenuItem>

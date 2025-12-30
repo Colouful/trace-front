@@ -1,5 +1,5 @@
 import { Icon, Row, Text } from '@umami/react-zen';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { type HTMLAttributes, type ReactNode, useState } from 'react';
 import { useMessages, useNavigation } from '@/components/hooks';
 import { ExternalLink } from '@/components/icons';
@@ -32,7 +32,7 @@ export function FilterLink({ type, value, label, externalUrl, icon }: FilterLink
       {!value && `(${label || formatMessage(labels.unknown)})`}
       {value && (
         <Text title={label || value} truncate>
-          <Link href={updateParams({ [type]: `eq.${value}` })} replace>
+          <Link to={updateParams({ [type]: `eq.${value}` })} replace>
             {label || value}
           </Link>
         </Text>

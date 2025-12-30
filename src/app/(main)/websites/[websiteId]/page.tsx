@@ -1,12 +1,6 @@
-import type { Metadata } from 'next';
 import { WebsitePage } from './WebsitePage';
 
-export default async function ({ params }: { params: Promise<{ websiteId: string }> }) {
-  const { websiteId } = await params;
-
-  return <WebsitePage websiteId={websiteId} />;
+export default function () {
+  // 这个文件不会被使用，实际路由在 App.tsx 中使用 WebsitePageWrapper
+  return null;
 }
-
-export const metadata: Metadata = {
-  title: 'Websites',
-};

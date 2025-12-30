@@ -1,5 +1,5 @@
 import { DataColumn, DataTable, Dialog, Icon, MenuItem, Modal, Row, Text } from '@umami/react-zen';
-import Link from 'next/link';
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { DateDistance } from '@/components/common/DateDistance';
 import { useMessages } from '@/components/hooks';
@@ -21,7 +21,7 @@ export function AdminTeamsTable({
     <>
       <DataTable data={data}>
         <DataColumn id="name" label={formatMessage(labels.name)} width="1fr">
-          {(row: any) => <Link href={`/admin/teams/${row.id}`}>{row.name}</Link>}
+          {(row: any) => <Link to={`/admin/teams/${row.id}`}>{row.name}</Link>}
         </DataColumn>
         <DataColumn id="websites" label={formatMessage(labels.members)} width="140px">
           {(row: any) => row?._count?.members}
@@ -35,7 +35,7 @@ export function AdminTeamsTable({
 
             return (
               <Text title={name} truncate>
-                <Link href={`/admin/users/${row?.members?.[0]?.user?.id}`}>{name}</Link>
+                <Link to={`/admin/users/${row?.members?.[0]?.user?.id}`}>{name}</Link>
               </Text>
             );
           }}

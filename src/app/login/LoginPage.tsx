@@ -1,4 +1,3 @@
-'use client';
 import { Column } from '@umami/react-zen';
 import { LoginForm } from './LoginForm';
 

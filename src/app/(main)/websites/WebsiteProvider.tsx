@@ -1,10 +1,9 @@
-'use client';
 import { Loading } from '@umami/react-zen';
 import { createContext, type ReactNode } from 'react';
 import { useWebsiteQuery } from '@/components/hooks/queries/useWebsiteQuery';
 import type { Website } from '@/types/models';
 
-export const WebsiteContext = createContext<Website>(null);
+export const WebsiteContext = createContext<Website | null>(null);
 
 export function WebsiteProvider({
   websiteId,

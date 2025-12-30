@@ -1,19 +1,20 @@
-'use client';
-import { redirect } from 'next/navigation';
+import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { LAST_TEAM_CONFIG } from '@/lib/constants';
 import { getItem } from '@/lib/storage';
 
 export default function RootPage() {
+  const navigate = useNavigate();
+  
   useEffect(() => {
     const lastTeam = getItem(LAST_TEAM_CONFIG);
 
     if (lastTeam) {
-      redirect(`/teams/${lastTeam}/websites`);
+      navigate(`/teams/${lastTeam}/websites`);
     } else {
-      redirect(`/websites`);
+      navigate(`/websites`);
     }
-  }, []);
+  }, [navigate]);
 
   return null;
 }

@@ -1,12 +1,8 @@
-import type { Metadata } from 'next';
 import { Board } from './Board';
 
-export default async function ({ params }: { params: Promise<{ boardId: string }> }) {
-  const { boardId } = await params;
 
-  return <Board boardId={boardId} />;
+export default function () {
+
+  return null; // 路由在 App.tsx 中处理
 }
 
-export const metadata: Metadata = {
-  title: 'Board',
-};

@@ -1,12 +1,8 @@
-import type { Metadata } from 'next';
 import { RetentionPage } from './RetentionPage';
 
-export default async function ({ params }: { params: Promise<{ websiteId: string }> }) {
-  const { websiteId } = await params;
 
-  return <RetentionPage websiteId={websiteId} />;
+export default function () {
+
+  return null; // 路由在 App.tsx 中处理
 }
 
-export const metadata: Metadata = {
-  title: 'Retention',
-};
