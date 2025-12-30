@@ -33,10 +33,12 @@ export function Goal({ id, name, type, parameters, websiteId, startDate, endDate
   });
   const isPage = parameters?.type === 'path';
 
+  // 确保即使没有数据也显示内容（显示转化率为 0%）
+  const goalData: GoalData = data || { num: 0, total: 0 };
+
   return (
-    <LoadingPanel data={data} isLoading={isLoading} isFetching={isFetching} error={error}>
-      {data && (
-        <Grid gap>
+    <LoadingPanel data={goalData} isLoading={isLoading} isFetching={isFetching} error={error} isEmpty={false}>
+      <Grid gap>
           <Grid columns="1fr auto" gap>
             <Column gap>
               <Row>
@@ -76,24 +78,23 @@ export function Goal({ id, name, type, parameters, websiteId, startDate, endDate
               <Icon>
                 <User />
               </Icon>
-              <Text title={`${data?.num} / ${data?.total}`}>{`${formatLongNumber(
-                data?.num,
-              )} / ${formatLongNumber(data?.total)}`}</Text>
+              <Text title={`${goalData.num} / ${goalData.total}`}>{`${formatLongNumber(
+                goalData.num,
+              )} / ${formatLongNumber(goalData.total)}`}</Text>
             </Row>
           </Row>
           <Row alignItems="center" gap="6">
             <ProgressBar
-              value={data?.num || 0}
+              value={goalData.num || 0}
               minValue={0}
-              maxValue={data?.total || 1}
+              maxValue={goalData.total || 1}
               style={{ width: '100%' }}
             />
             <Text weight="bold" size="7">
-              {data?.total ? Math.round((+data?.num / +data?.total) * 100) : '0'}%
+              {goalData.total ? Math.round((+goalData.num / +goalData.total) * 100) : '0'}%
             </Text>
           </Row>
         </Grid>
-      )}
     </LoadingPanel>
   );
 }

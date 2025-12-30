@@ -21,11 +21,11 @@ export function UTM({ websiteId, startDate, endDate }: UTMProps) {
   });
 
   return (
-    <LoadingPanel data={data} isLoading={isLoading} error={error} minHeight="300px">
+    <LoadingPanel data={data} isLoading={isLoading} error={error} minHeight="300px" isEmpty={false}>
       {data && (
         <Column gap>
           {UTM_PARAMS.map(param => {
-            const items = data?.[param];
+            const items = data?.[param] || [];
 
             const chartData = {
               labels: items.map(({ utm }) => utm),
@@ -53,7 +53,7 @@ export function UTM({ websiteId, startDate, endDate }: UTMProps) {
                       data={items.map(({ utm, views }) => ({
                         label: utm,
                         count: views,
-                        percent: (views / total) * 100,
+                        percent: total > 0 ? (views / total) * 100 : 0,
                       }))}
                     />
                   </Column>

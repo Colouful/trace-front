@@ -113,7 +113,7 @@ export function TestConsolePage({ websiteId }: { websiteId: string }) {
         <Script
           async
           data-website-id={websiteId}
-          src={`${process.env.basePath || ''}/script.js`}
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/script.js`}
           data-cache="true"
         />
         <Panel>

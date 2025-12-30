@@ -46,7 +46,11 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
   );
 
   const chartData: any = useMemo(() => {
-    if (!data) return [];
+    if (!data || !data.chart || !Array.isArray(data.chart)) {
+      return {
+        datasets: [],
+      };
+    }
 
     const map = (data.chart as any[]).reduce((obj, { x, t, y }) => {
       if (!obj[x]) {
@@ -74,7 +78,7 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
   }, [data, startDate, endDate, unit]);
 
   const metrics = useMemo(() => {
-    if (!data) return [];
+    if (!data || !data.total) return [];
 
     const { sum, count, unique_count } = data.total;
 
@@ -135,10 +139,10 @@ export function Revenue({ websiteId, startDate, endDate, unit }: RevenueProps) {
               <ListTable
                 title={formatMessage(labels.country)}
                 metric={formatMessage(labels.revenue)}
-                data={data?.country.map(({ name, value }: { name: string; value: number }) => ({
+                data={(data?.country || []).map(({ name, value }: { name: string; value: number }) => ({
                   label: name,
                   count: Number(value),
-                  percent: (value / data?.total.sum) * 100,
+                  percent: data?.total?.sum ? (value / data.total.sum) * 100 : 0,
                 }))}
                 currency={currency}
                 renderLabel={renderCountryName}

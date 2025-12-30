@@ -1,7 +1,7 @@
 import { setShareToken, useApp } from '@/store/app';
 import { useApi } from '../useApi';
 
-const selector = (state: { shareToken: string }) => state.shareToken;
+const selector = (state: { shareToken: { websiteId?: string; token?: string } | null }) => state.shareToken;
 
 export function useShareTokenQuery(shareId: string): {
   shareToken: any;

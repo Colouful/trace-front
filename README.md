@@ -1,124 +1,88 @@
-<p align="center">
-  <img src="https://content.umami.is/website/images/umami-logo.png" alt="Umami Logo" width="100">
-</p>
+# Trace Pilot Frontend
 
-<h1 align="center">Umami</h1>
+这是从原项目中抽离出来的前端项目，所有前端功能（交互、样式、功能）都已完整移植。
 
-<p align="center">
-  <i>Umami is a simple, fast, privacy-focused alternative to Google Analytics.</i>
-</p>
+## 项目结构
 
-<p align="center">
-  <a href="https://github.com/umami-software/umami/releases"><img src="https://img.shields.io/github/release/umami-software/umami.svg" alt="GitHub Release" /></a>
-  <a href="https://github.com/umami-software/umami/blob/master/LICENSE"><img src="https://img.shields.io/github/license/umami-software/umami.svg" alt="MIT License" /></a>
-  <a href="https://github.com/umami-software/umami/actions"><img src="https://img.shields.io/github/actions/workflow/status/umami-software/umami/ci.yml" alt="Build Status" /></a>
-  <a href="https://analytics.umami.is/share/LGazGOecbDtaIwDr/umami.is" style="text-decoration: none;"><img src="https://img.shields.io/badge/Try%20Demo%20Now-Click%20Here-brightgreen" alt="Umami Demo" /></a>
-</p>
+```
+trace-pilot-frontend/
+├── src/
+│   ├── app/              # Next.js App Router 页面和路由
+│   ├── components/       # React 组件
+│   ├── lib/              # 工具函数和库
+│   ├── hooks/            # React Hooks
+│   ├── store/            # 状态管理（Zustand）
+│   ├── styles/           # 样式文件
+│   └── lang/             # 国际化文件
+├── public/               # 静态资源
+└── package.json          # 依赖配置
+```
 
----
+## 环境变量配置
 
-## 🚀 Getting Started
+创建 `.env.local` 文件（参考 `.env.example`）：
 
-A detailed getting started guide can be found at [umami.is/docs](https://umami.is/docs/).
+```env
+# API配置 - 指向后端API地址
+NEXT_PUBLIC_API_URL=http://localhost:80
+NEXT_PUBLIC_BASE_PATH=
 
----
+# 默认配置
+NEXT_PUBLIC_DEFAULT_LOCALE=en-US
+NEXT_PUBLIC_DEFAULT_THEME=light
 
-## 🛠 Installing from Source
+# 可选配置
+NEXT_PUBLIC_CURRENT_VERSION=0.0.1
+NEXT_PUBLIC_CLOUD_MODE=
+NEXT_PUBLIC_CLOUD_URL=
+```
 
-### Requirements
-
-- A server with Node.js version 18.18+.
-- A MySQL database version v8.0+.
-
-### Get the source code and install packages
+## 安装依赖
 
 ```bash
-git clone https://github.com/umami-software/umami.git
-cd umami
 pnpm install
+# 或
+npm install
+# 或
+yarn install
 ```
 
-### Configure Umami
-
-Create an `.env` file with the following:
+## 开发
 
 ```bash
-DATABASE_URL=connection-url
+pnpm dev
+# 或
+npm run dev
 ```
 
-The connection URL format:
+项目将在 http://localhost:3000 启动
+
+## 构建
 
 ```bash
-mysql://username:mypassword@localhost:3306/mydb
-```
-
-### Build the Application
-
-```bash
-pnpm run build
-```
-
-The build step will create tables in your database if you are installing for the first time. It will also create a login user with username **admin** and password **umami**.
-
-### Start the Application
-
-```bash
-pnpm run start
-```
-
-By default, this will launch the application on `http://localhost:3000`. You will need to either [proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/) requests from your web server or change the [port](https://nextjs.org/docs/api-reference/cli#production) to serve the application directly.
-
----
-
-## 🐳 Installing with Docker
-
-This fork is MySQL-only. Use the provided Docker compose file to build and run locally with MySQL:
-
-```bash
-docker compose up -d
-```
-
----
-
-## 🔄 Getting Updates
-
-To get the latest features, simply do a pull, install any new dependencies, and rebuild:
-
-```bash
-git pull
-pnpm install
 pnpm build
+pnpm start
 ```
 
-To update the Docker image, simply pull the new images and rebuild:
+## 主要变更
 
-```bash
-docker compose pull
-docker compose up --force-recreate -d
-```
+1. **API调用**: 前端代码使用相对路径 `/api/*`，Next.js通过 `rewrites` 配置自动代理到后端服务器
+2. **反向代理**: 在 `next.config.ts` 中配置了 `rewrites`，将 `/api/*` 请求代理到 `NEXT_PUBLIC_API_URL`
+3. **环境变量**: 所有环境变量已更新为 `NEXT_PUBLIC_` 前缀，以便在客户端使用
+4. **前后端分离**: 前端项目完全独立，不包含任何后端代码（API路由、数据库操作等）
 
----
+## 功能完整性
 
-## 🛟 Support
+✅ 所有前端组件已迁移
+✅ 所有页面和路由已迁移
+✅ 所有样式文件已迁移
+✅ 所有国际化文件已迁移
+✅ 所有静态资源已迁移
+✅ API调用已更新为外部API地址
 
-<p align="center">
-  <a href="https://github.com/umami-software/umami"><img src="https://img.shields.io/badge/GitHub--blue?style=social&logo=github" alt="GitHub" /></a>
-  <a href="https://twitter.com/umami_software"><img src="https://img.shields.io/badge/Twitter--blue?style=social&logo=twitter" alt="Twitter" /></a>
-  <a href="https://linkedin.com/company/umami-software"><img src="https://img.shields.io/badge/LinkedIn--blue?style=social&logo=linkedin" alt="LinkedIn" /></a>
-  <a href="https://umami.is/discord"><img src="https://img.shields.io/badge/Discord--blue?style=social&logo=discord" alt="Discord" /></a>
-</p>
+## 注意事项
 
-[release-shield]: https://img.shields.io/github/release/umami-software/umami.svg
-[releases-url]: https://github.com/umami-software/umami/releases
-[license-shield]: https://img.shields.io/github/license/umami-software/umami.svg
-[license-url]: https://github.com/umami-software/umami/blob/master/LICENSE
-[build-shield]: https://img.shields.io/github/actions/workflow/status/umami-software/umami/ci.yml
-[build-url]: https://github.com/umami-software/umami/actions
-[github-shield]: https://img.shields.io/badge/GitHub--blue?style=social&logo=github
-[github-url]: https://github.com/umami-software/umami
-[twitter-shield]: https://img.shields.io/badge/Twitter--blue?style=social&logo=twitter
-[twitter-url]: https://twitter.com/umami_software
-[linkedin-shield]: https://img.shields.io/badge/LinkedIn--blue?style=social&logo=linkedin
-[linkedin-url]: https://linkedin.com/company/umami-software
-[discord-shield]: https://img.shields.io/badge/Discord--blue?style=social&logo=discord
-[discord-url]: https://discord.com/invite/4dz4zcXYrQ
+1. 确保后端API服务已启动并可访问
+2. 配置正确的 `NEXT_PUBLIC_API_URL` 环境变量
+3. 确保后端API支持CORS，允许前端域名访问
+

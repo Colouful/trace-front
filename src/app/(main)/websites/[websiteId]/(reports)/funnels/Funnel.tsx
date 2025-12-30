@@ -25,8 +25,18 @@ export function Funnel({ id, name, type, parameters, websiteId }) {
     ...parameters,
   });
 
+  // 确保即使没有数据也显示漏斗步骤（使用默认值）
+  const funnelData: FunnelResult[] = data || (parameters?.steps || []).map((step: any, index: number) => ({
+    ...step,
+    visitors: 0,
+    previous: index > 0 ? 0 : 0,
+    dropped: 0,
+    dropoff: 0,
+    remaining: 0,
+  }));
+
   return (
-    <LoadingPanel data={data} isLoading={isLoading} error={error}>
+    <LoadingPanel data={funnelData} isLoading={isLoading} error={error} isEmpty={false}>
       <Grid gap>
         <Grid columns="1fr auto" gap>
           <Column gap>
@@ -52,7 +62,7 @@ export function Funnel({ id, name, type, parameters, websiteId }) {
             </ReportEditButton>
           </Column>
         </Grid>
-        {data?.map(
+        {funnelData.map(
           (
             { type, value, visitors, previous, dropped, dropoff, remaining }: FunnelResult,
             index: number,

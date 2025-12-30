@@ -57,9 +57,11 @@ export function LoadingPanel({
 }
 
 function checkEmpty(data: any) {
-  if (!data) return false;
+  if (data === null || data === undefined) return true;
 
   if (Array.isArray(data)) {
+    // 对于 weekly traffic，即使数组为空也应该显示（因为它是7x24的固定结构）
+    // 但如果是空数组，仍然认为是空的
     return data.length <= 0;
   }
 
@@ -67,5 +69,5 @@ function checkEmpty(data: any) {
     return Object.keys(data).length <= 0;
   }
 
-  return !!data;
+  return !data;
 }

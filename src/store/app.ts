@@ -12,11 +12,11 @@ import { getTimezone } from '@/lib/date';
 import { getItem } from '@/lib/storage';
 
 const initialState = {
-  locale: getItem(LOCALE_CONFIG) || process.env.defaultLocale || DEFAULT_LOCALE,
+  locale: getItem(LOCALE_CONFIG) || process.env.NEXT_PUBLIC_DEFAULT_LOCALE || DEFAULT_LOCALE,
   theme: getItem(THEME_CONFIG) || DEFAULT_THEME,
   timezone: getItem(TIMEZONE_CONFIG) || getTimezone(),
   dateRangeValue: getItem(DATE_RANGE_CONFIG) || DEFAULT_DATE_RANGE_VALUE,
-  shareToken: null,
+  shareToken: null as { websiteId?: string; token?: string } | null,
   user: null,
   config: null,
 };
@@ -31,7 +31,7 @@ export function setLocale(locale: string) {
   store.setState({ locale });
 }
 
-export function setShareToken(shareToken: string) {
+export function setShareToken(shareToken: { websiteId?: string; token?: string } | null) {
   store.setState({ shareToken });
 }
 

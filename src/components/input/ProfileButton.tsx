@@ -27,7 +27,7 @@ export function ProfileButton() {
       icon: <UserCircle />,
     },
     user.isAdmin &&
-      !process.env.cloudMode && {
+      !process.env.NEXT_PUBLIC_CLOUD_MODE && {
         id: 'admin',
         label: formatMessage(labels.admin),
         path: '/admin',

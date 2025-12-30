@@ -28,8 +28,8 @@ export function App({ children }) {
 
   if (error) {
     window.location.href = config.cloudMode
-      ? `${process.env.cloudUrl}/login`
-      : `${process.env.basePath || ''}/login`;
+      ? `${process.env.NEXT_PUBLIC_CLOUD_URL}/login`
+      : `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/login`;
     return null;
   }
 
@@ -55,7 +55,7 @@ export function App({ children }) {
       </Column>
       <UpdateNotice user={user} config={config} />
       {process.env.NODE_ENV === 'production' && !pathname.includes('/share/') && (
-        <Script src={`${process.env.basePath || ''}/telemetry.js`} />
+        <Script src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/telemetry.js`} />
       )}
     </Grid>
   );

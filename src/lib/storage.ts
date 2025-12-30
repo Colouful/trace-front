@@ -16,6 +16,7 @@ export function getItem(key: string, session?: boolean): any {
       }
     }
   }
+  return null;
 }
 
 export function removeItem(key: string, session?: boolean) {

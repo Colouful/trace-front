@@ -21,13 +21,20 @@ export function LoginForm() {
   const { mutateAsync, error } = useUpdateQuery('/auth/login');
 
   const handleSubmit = async (data: any) => {
-    await mutateAsync(data, {
-      onSuccess: async ({ token, user }) => {
-        setClientAuthToken(token);
-        setUser(user);
-        router.push('/');
-      },
-    });
+    try {
+      const response = await mutateAsync(data);
+      const { token, user } = response || {};
+      
+      if (!token) {
+        return;
+      }
+      
+      setClientAuthToken(token);
+      setUser(user);
+      router.push('/');
+    } catch (error) {
+      // 错误已由 Form 组件处理
+    }
   };
 
   return (

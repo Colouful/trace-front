@@ -53,7 +53,7 @@ export function NavButton({ showText = true }: TeamsButtonProps) {
   const label = teamId ? team?.name : user.username;
 
   const getUrl = (url: string) => {
-    return cloudMode ? `${process.env.cloudUrl}${url}` : url;
+    return cloudMode ? `${process.env.NEXT_PUBLIC_CLOUD_URL}${url}` : url;
   };
 
   const handleAction = async (key: Key) => {

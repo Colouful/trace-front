@@ -18,11 +18,11 @@ export function WebsiteTrackingCode({
 
   const getUrl = () => {
     if (config?.cloudMode) {
-      return `${process.env.cloudUrl}/${trackerScriptName}`;
+      return `${process.env.NEXT_PUBLIC_CLOUD_URL}/${trackerScriptName}`;
     }
 
     return `${hostUrl || window?.location?.origin || ''}${
-      process.env.basePath || ''
+      process.env.NEXT_PUBLIC_BASE_PATH || ''
     }/${trackerScriptName}`;
   };
 

@@ -10,10 +10,11 @@ import {
   Switch,
   TextField,
 } from '@umami/react-zen';
-import { RefreshCcw } from 'lucide-react';
-import { useState } from 'react';
+import { Copy, RefreshCcw } from 'lucide-react';
+import { useCallback, useMemo, useState } from 'react';
 import { useConfig, useMessages, useUpdateQuery } from '@/components/hooks';
 import { getRandomChars } from '@/lib/generate';
+import { copyToClipboard } from '@/lib/utils';
 
 const generateId = () => getRandomChars(16);
 
@@ -30,15 +31,16 @@ export function WebsiteShareForm({ websiteId, shareId, onSave, onClose }: Websit
   const { mutateAsync, error, touch, toast } = useUpdateQuery(`/websites/${websiteId}`);
   const { cloudMode } = useConfig();
 
-  const getUrl = (shareId: string) => {
+  const getUrl = useCallback((shareId: string | null | undefined) => {
+    if (!shareId) {
+      return '';
+    }
     if (cloudMode) {
-      return `${process.env.cloudUrl}/share/${shareId}`;
+      return `${process.env.NEXT_PUBLIC_CLOUD_URL}/share/${shareId}`;
     }
 
-    return `${window?.location.origin}${process.env.basePath || ''}/share/${shareId}`;
-  };
-
-  const url = getUrl(currentId);
+    return `${window?.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH || ''}/share/${shareId}`;
+  }, [cloudMode]);
 
   const handleGenerate = () => {
     setCurrentId(generateId());
@@ -62,17 +64,38 @@ export function WebsiteShareForm({ websiteId, shareId, onSave, onClose }: Websit
     });
   };
 
+  const handleCopy = useCallback(async () => {
+    const urlToCopy = currentId ? getUrl(currentId) : '';
+    if (urlToCopy) {
+      const success = await copyToClipboard(urlToCopy);
+      if (success) {
+        toast(formatMessage(messages.copied || { id: 'message.copied', defaultMessage: 'Copied' }));
+      } else {
+        toast(formatMessage(messages.copyFailed || { id: 'message.copy-failed', defaultMessage: 'Failed to copy' }));
+      }
+    }
+  }, [currentId, getUrl, toast, formatMessage, messages]);
+
+  const url = useMemo(() => {
+    return currentId ? getUrl(currentId) : '';
+  }, [currentId, getUrl]);
+
   return (
     <Form onSubmit={handleSave} error={getErrorMessage(error)} values={{ url }}>
       <Column gap>
         <Switch isSelected={!!currentId} onChange={handleSwitch}>
           {formatMessage(labels.enableShareUrl)}
         </Switch>
-        {currentId && (
+        {currentId && url && (
           <Row alignItems="flex-end" gap>
             <Column flexGrow={1}>
               <Label>{formatMessage(labels.shareUrl)}</Label>
-              <TextField value={url} isReadOnly allowCopy />
+              <Row alignItems="center" gap>
+                <TextField value={url} isReadOnly style={{ flex: 1 }} />
+                <Button onPress={handleCopy} variant="quiet">
+                  <IconLabel icon={<Copy />} label={formatMessage(labels.copy || { id: 'label.copy', defaultMessage: 'Copy' })} />
+                </Button>
+              </Row>
             </Column>
             <Column>
               <Button onPress={handleGenerate}>

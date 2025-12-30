@@ -5,31 +5,62 @@ import { SHARE_TOKEN_HEADER } from '@/lib/constants';
 import { type FetchResponse, httpDelete, httpGet, httpPost, httpPut } from '@/lib/fetch';
 import { useApp } from '@/store/app';
 
-const selector = (state: { shareToken: { token?: string } }) => state.shareToken;
+const selector = (state: { shareToken: { websiteId?: string; token?: string } | null }) => state.shareToken;
 
 async function handleResponse(res: FetchResponse): Promise<any> {
   if (!res.ok) {
-    const { message, code, status } = res?.data?.error || {};
+    const errorData = res?.data || {};
+    // 后端可能返回两种格式的错误：
+    // 1. { error: { message, code, status } }
+    // 2. { message, code, timestamp, path } (NestJS统一错误格式)
+    let message = 'Request failed';
+    let code: string | number | undefined;
+    let status = res.status;
 
-    return Promise.reject(Object.assign(new Error(message), { code, status }));
+    if (errorData?.error) {
+      // 格式1: { error: { message, code, status } }
+      message = errorData.error.message || message;
+      code = errorData.error.code;
+      status = errorData.error.status || status;
+    } else if (errorData?.message) {
+      // 格式2: { message, code, timestamp, path }
+      message = errorData.message;
+      code = errorData.code;
+    }
+
+    const error = Object.assign(new Error(message), { code, status });
+    return Promise.reject(error);
   }
-  return Promise.resolve(res.data);
+  
+  // 后端响应格式：{ data: ..., code: 0, message: '请求成功' }
+  // 需要返回 data 字段
+  return Promise.resolve(res.data?.data ?? res.data);
 }
 
 export function useApi() {
   const shareToken = useApp(selector);
-
-  const defaultHeaders = {
-    authorization: `Bearer ${getClientAuthToken()}`,
-    [SHARE_TOKEN_HEADER]: shareToken?.token,
-  };
-  const basePath = process.env.basePath;
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
   const getUrl = (url: string) => {
-    return url.startsWith('http') ? url : `${basePath || ''}/api${url}`;
+    // 如果已经是完整URL，直接返回
+    if (url.startsWith('http')) {
+      return url;
+    }
+    // 使用相对路径，Next.js的rewrites会自动代理到后端
+    return `${basePath}/api${url}`;
   };
 
   const getHeaders = (headers: any = {}) => {
+    const token = getClientAuthToken();
+    const defaultHeaders: Record<string, string> = {
+      [SHARE_TOKEN_HEADER]: shareToken?.token || '',
+    };
+    
+    // 只有在token存在且是字符串时才添加Authorization头
+    if (token && typeof token === 'string') {
+      defaultHeaders.authorization = `Bearer ${token}`;
+    }
+    
     return { ...defaultHeaders, ...headers };
   };
 
@@ -38,28 +69,28 @@ export function useApi() {
       async (url: string, params: object = {}, headers: object = {}) => {
         return httpGet(getUrl(url), params, getHeaders(headers)).then(handleResponse);
       },
-      [httpGet],
+      [shareToken?.token],
     ),
 
     post: useCallback(
       async (url: string, params: object = {}, headers: object = {}) => {
         return httpPost(getUrl(url), params, getHeaders(headers)).then(handleResponse);
       },
-      [httpPost],
+      [shareToken?.token],
     ),
 
     put: useCallback(
       async (url: string, params: object = {}, headers: object = {}) => {
         return httpPut(getUrl(url), params, getHeaders(headers)).then(handleResponse);
       },
-      [httpPut],
+      [shareToken?.token],
     ),
 
     del: useCallback(
       async (url: string, params: object = {}, headers: object = {}) => {
         return httpDelete(getUrl(url), params, getHeaders(headers)).then(handleResponse);
       },
-      [httpDelete],
+      [shareToken?.token],
     ),
     useQuery,
     useMutation,

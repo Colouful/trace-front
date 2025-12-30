@@ -21,6 +21,7 @@ export function FilterButtons({ items, value, onChange }: FilterButtonsProps) {
         value={[selected]}
         onChange={e => handleChange(e[0])}
         disallowEmptySelection={true}
+        aria-label="筛选选项"
       >
         {items.map(({ id, label }) => (
           <ToggleGroupItem key={id} id={id}>

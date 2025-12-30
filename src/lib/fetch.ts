@@ -21,24 +21,44 @@ export async function request(
   body?: string,
   headers: object = {},
 ): Promise<FetchResponse> {
-  return fetch(url, {
-    method,
-    cache: 'no-cache',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-      ...headers,
-    },
-    body,
-  }).then(async res => {
-    const data = await res.json();
+  try {
+    const res = await fetch(url, {
+      method,
+      cache: 'no-cache',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        ...headers,
+      },
+      body,
+    });
+
+    let data;
+    try {
+      data = await res.json();
+    } catch {
+      // 如果响应不是JSON，返回空对象
+      data = {};
+    }
 
     return {
       ok: res.ok,
       status: res.status,
       data,
     };
-  });
+  } catch (error) {
+    // 网络错误或其他错误
+    return {
+      ok: false,
+      status: 0,
+      error: {
+        error: {
+          status: 0,
+          message: error instanceof Error ? error.message : 'Network error',
+        },
+      },
+    };
+  }
 }
 
 export async function httpGet(path: string, params: object = {}, headers: object = {}) {

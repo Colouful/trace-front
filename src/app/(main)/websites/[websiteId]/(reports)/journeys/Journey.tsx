@@ -36,9 +36,17 @@ export function Journey({ websiteId, steps, startStep, endStep }: JourneyProps) 
 
   useEscapeKey(() => setSelectedNode(null));
 
+  // 确保即使没有数据也显示列结构
+  const journeyData = data || [];
+
   const columns = useMemo(() => {
-    if (!data) {
-      return [];
+    if (!journeyData || journeyData.length === 0) {
+      // 即使没有数据，也返回空的列结构，这样前端可以显示步骤编号
+      return Array.from({ length: steps }, (_, i) => ({
+        nodes: [],
+        visitorCount: 0,
+        dropOff: 0,
+      }));
     }
 
     const selectedPaths = selectedNode?.paths ?? [];
@@ -48,7 +56,7 @@ export function Journey({ websiteId, steps, startStep, endStep }: JourneyProps) 
     for (let columnIndex = 0; columnIndex < +steps; columnIndex++) {
       const nodes = {};
 
-      data.forEach(({ items, count }: any, nodeIndex: any) => {
+      journeyData.forEach(({ items, count }: any, nodeIndex: any) => {
         const name = items[columnIndex];
 
         if (name) {
@@ -56,7 +64,7 @@ export function Journey({ websiteId, steps, startStep, endStep }: JourneyProps) 
           const active = selected && !!activePaths.find(({ items }) => items[columnIndex] === name);
 
           if (!nodes[name]) {
-            const paths = data.filter(({ items }) => items[columnIndex] === name);
+            const paths = journeyData.filter(({ items }) => items[columnIndex] === name);
 
             nodes[name] = {
               name,
@@ -142,7 +150,7 @@ export function Journey({ websiteId, steps, startStep, endStep }: JourneyProps) 
     });
 
     return columns;
-  }, [data, selectedNode, activeNode]);
+  }, [journeyData, selectedNode, activeNode, steps]);
 
   const handleClick = (name: string, columnIndex: number, paths: any[]) => {
     if (name !== selectedNode?.name || columnIndex !== selectedNode?.columnIndex) {
@@ -154,7 +162,7 @@ export function Journey({ websiteId, steps, startStep, endStep }: JourneyProps) 
   };
 
   return (
-    <LoadingPanel data={data} isLoading={isLoading} error={error} height="100%">
+    <LoadingPanel data={journeyData} isLoading={isLoading} error={error} height="100%" isEmpty={false}>
       <div className={styles.container}>
         <div className={styles.view}>
           {columns.map(({ visitorCount, nodes }, columnIndex) => {

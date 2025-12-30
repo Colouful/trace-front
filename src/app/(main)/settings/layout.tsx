@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { SettingsLayout } from './SettingsLayout';
 
 export default function ({ children }) {
-  if (process.env.cloudMode) {
+  if (process.env.NEXT_PUBLIC_CLOUD_MODE) {
     return null;
   }
 

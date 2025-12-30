@@ -13,8 +13,11 @@ export function WeeklyTraffic({ websiteId }: { websiteId: string }) {
     .fill(weekStartsOn)
     .map((d, i) => (d + i) % 7);
 
-  const [, max = 1] = data
-    ? data.reduce((arr: number[], hours: number[], index: number) => {
+  // 确保 data 是数组格式
+  const weeklyData = Array.isArray(data) ? data : [];
+
+  const [, max = 1] = weeklyData.length > 0
+    ? weeklyData.reduce((arr: number[], hours: number[], index: number) => {
         const min = Math.min(...hours);
         const max = Math.max(...hours);
 
@@ -35,9 +38,9 @@ export function WeeklyTraffic({ websiteId }: { websiteId: string }) {
     : [];
 
   return (
-    <LoadingPanel data={data} isLoading={isLoading} error={error}>
+    <LoadingPanel data={weeklyData} isLoading={isLoading} error={error}>
       <Grid columns="repeat(8, 1fr)" gap>
-        {data && (
+        {weeklyData.length > 0 && (
           <>
             <Grid rows="repeat(25, 16px)" gap="1">
               <Row>&nbsp;</Row>
@@ -57,7 +60,7 @@ export function WeeklyTraffic({ websiteId }: { websiteId: string }) {
                 })}
             </Grid>
             {daysOfWeek.map((index: number) => {
-              const day = data[index];
+              const day = weeklyData[index];
               return (
                 <Grid
                   rows="repeat(24, 16px)"

@@ -8,7 +8,7 @@ import { AdminNav } from './AdminNav';
 export function AdminLayout({ children }: { children: ReactNode }) {
   const { user } = useLoginQuery();
 
-  if (!user.isAdmin || process.env.cloudMode) {
+  if (!user.isAdmin || process.env.NEXT_PUBLIC_CLOUD_MODE) {
     return null;
   }
 
