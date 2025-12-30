@@ -9,9 +9,9 @@ export function PixelTrackPage() {
       return;
     }
 
-    // 直接请求后端 API，后端会返回 1x1 透明 GIF 图片
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:80';
-    const pixelUrl = `${apiUrl}/api/pixels/p/${slug}`;
+        // 直接请求后端 API，后端会返回 1x1 透明 GIF 图片
+        const apiUrl = import.meta.env.VITE_API_URL || '';
+        const pixelUrl = apiUrl ? `${apiUrl}/api/pixels/p/${slug}` : `/api/pixels/p/${slug}`;
     
     // 创建一个隐藏的 img 标签来加载像素图片
     const img = new Image();

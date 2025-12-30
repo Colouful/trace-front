@@ -1,0 +1,1 @@
+import{u as r,j as s,P as o,C as t,a as n}from"./index-DoWmD5xa.js";function i(){const{formatMessage:a,labels:e}=r();return s.jsx(o,{children:s.jsx(t,{margin:"2",children:s.jsx(n,{title:a(e.dashboard)})})})}export{i as DashboardPage};

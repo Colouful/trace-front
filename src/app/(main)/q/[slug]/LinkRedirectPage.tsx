@@ -16,8 +16,8 @@ export function LinkRedirectPage() {
 
     // 直接重定向到后端 API，后端会返回 302 重定向到目标 URL
     // 使用 window.location.href 让浏览器跟随重定向
-    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:80';
-    const redirectUrl = `${apiUrl}/api/links/q/${slug}`;
+    const apiUrl = import.meta.env.VITE_API_URL || '';
+    const redirectUrl = apiUrl ? `${apiUrl}/api/links/q/${slug}` : `/api/links/q/${slug}`;
     
     // 使用 window.location.href 进行重定向，这样会触发完整的 HTTP 请求
     // 后端会返回 302 重定向到目标 URL，浏览器会自动跟随

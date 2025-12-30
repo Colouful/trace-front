@@ -24,7 +24,9 @@ trace-pilot-frontend/
 
 ```env
 # API配置 - 指向后端API地址
-VITE_API_URL=http://localhost:80
+# 如果前后端在同一域名下，可以不配置（使用相对路径 /api）
+# 如果前后端在不同域名，配置后端完整地址，例如：https://api.example.com
+VITE_API_URL=
 VITE_BASE_PATH=
 
 # 应用配置

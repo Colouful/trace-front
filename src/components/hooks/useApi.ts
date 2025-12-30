@@ -47,10 +47,13 @@ export function useApi() {
     if (url.startsWith('http')) {
       return url;
     }
-    // 优先使用配置的 API_URL（适用于静态导出和生产环境）
-    // 如果没有配置，默认使用 http://localhost:80（开发环境）
-    const finalApiUrl = apiUrl || 'http://localhost:80';
-    return `${finalApiUrl}/api${url}`;
+    // 如果配置了 API_URL，使用配置的地址（适用于跨域或指定后端地址）
+    if (apiUrl) {
+      return `${apiUrl}/api${url}`;
+    }
+    // 如果没有配置 API_URL，使用相对路径（自动使用当前域名）
+    // 这样在生产环境中会自动使用当前域名，不需要配置
+    return `/api${url}`;
   };
 
   const getHeaders = (headers: any = {}) => {

@@ -114,7 +114,7 @@ export function TestConsolePage({ websiteId }: { websiteId: string }) {
           src={
             import.meta.env.VITE_API_URL
               ? `${import.meta.env.VITE_API_URL}/api/script.js`
-              : `${import.meta.env.VITE_BASE_PATH || ''}/script.js`
+              : `/api/script.js`
           }
           data-cache="true"
         />
