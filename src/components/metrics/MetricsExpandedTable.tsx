@@ -1,12 +1,24 @@
-import { Button, Column, DataColumn, DataTable, Icon, Row, SearchField } from '@umami/react-zen';
-import { type ReactNode, useState } from 'react';
-import { LoadingPanel } from '@/components/common/LoadingPanel';
-import { useMessages, useWebsiteExpandedMetricsQuery } from '@/components/hooks';
-import { X } from '@/components/icons';
-import { DownloadButton } from '@/components/input/DownloadButton';
-import { MetricLabel } from '@/components/metrics/MetricLabel';
-import { SESSION_COLUMNS } from '@/lib/constants';
-import { formatShortTime } from '@/lib/format';
+import {
+  Button,
+  Column,
+  DataColumn,
+  DataTable,
+  Icon,
+  Row,
+  SearchField,
+} from "@umami/react-zen";
+import { type ReactNode, useState } from "react";
+import { LoadingPanel } from "@/components/common/LoadingPanel";
+import {
+  useMessages,
+  useWebsiteExpandedMetricsQuery,
+} from "@/components/hooks";
+import { X } from "@/components/icons";
+import { DownloadButton } from "@/components/input/DownloadButton";
+import { MetricLabel } from "@/components/metrics/MetricLabel";
+import { SESSION_COLUMNS } from "@/lib/constants";
+import { formatShortTime } from "@/lib/format";
+import { log } from "console";
 
 export interface MetricsExpandedTableProps {
   websiteId: string;
@@ -32,23 +44,30 @@ export function MetricsExpandedTable({
   onClose,
   children,
 }: MetricsExpandedTableProps) {
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const { formatMessage, labels } = useMessages();
-  const isType = ['browser', 'country', 'device', 'os'].includes(type);
+  const isType = ["browser", "country", "device", "os"].includes(type);
   const showBounceDuration = SESSION_COLUMNS.includes(type);
 
-  const { data, isLoading, isFetching, error } = useWebsiteExpandedMetricsQuery(websiteId, {
-    type,
-    search: isType ? undefined : search,
-    ...params,
-  });
+  const { data, isLoading, isFetching, error } = useWebsiteExpandedMetricsQuery(
+    websiteId,
+    {
+      type,
+      search: isType ? undefined : search,
+      ...params,
+    }
+  );
+
+  console.log("onClose", onClose);
 
   const items = data?.map(({ name, ...props }) => ({ label: name, ...props }));
 
   return (
     <>
       <Row alignItems="center" paddingBottom="3">
-        {allowSearch && <SearchField value={search} onSearch={setSearch} delay={300} />}
+        {allowSearch && (
+          <SearchField value={search} onSearch={setSearch} delay={300} />
+        )}
         <Row justifyContent="flex-end" flexGrow={1} gap>
           {children}
           {allowDownload && <DownloadButton filename={type} data={data} />}
@@ -72,8 +91,13 @@ export function MetricsExpandedTable({
         <Column overflow="auto" minHeight="0" height="100%" paddingRight="3">
           {items && (
             <DataTable data={items}>
-              <DataColumn id="label" label={title} width="minmax(200px, 2fr)" align="start">
-                {row => (
+              <DataColumn
+                id="label"
+                label={title}
+                width="minmax(200px, 2fr)"
+                align="start"
+              >
+                {(row) => (
                   <Row overflow="hidden">
                     <MetricLabel type={type} data={row} />
                   </Row>
@@ -85,7 +109,7 @@ export function MetricsExpandedTable({
                 align="end"
                 width="120px"
               >
-                {row => row?.visitors?.toLocaleString()}
+                {(row) => row?.visitors?.toLocaleString()}
               </DataColumn>
               <DataColumn
                 id="visits"
@@ -93,7 +117,7 @@ export function MetricsExpandedTable({
                 align="end"
                 width="120px"
               >
-                {row => row?.visits?.toLocaleString()}
+                {(row) => row?.visits?.toLocaleString()}
               </DataColumn>
               <DataColumn
                 id="pageviews"
@@ -101,7 +125,7 @@ export function MetricsExpandedTable({
                 align="end"
                 width="120px"
               >
-                {row => row?.pageviews?.toLocaleString()}
+                {(row) => row?.pageviews?.toLocaleString()}
               </DataColumn>
               {showBounceDuration && [
                 <DataColumn
@@ -111,8 +135,9 @@ export function MetricsExpandedTable({
                   align="end"
                   width="120px"
                 >
-                  {row => {
-                    const n = (Math.min(row?.visits, row?.bounces) / row?.visits) * 100;
+                  {(row) => {
+                    const n =
+                      (Math.min(row?.visits, row?.bounces) / row?.visits) * 100;
                     return `${Math.round(+n)}%`;
                   }}
                 </DataColumn>,
@@ -124,9 +149,13 @@ export function MetricsExpandedTable({
                   align="end"
                   width="120px"
                 >
-                  {row => {
+                  {(row) => {
                     const n = row?.totaltime / row?.visits;
-                    return `${+n < 0 ? '-' : ''}${formatShortTime(Math.abs(~~n), ['m', 's'], ' ')}`;
+                    return `${+n < 0 ? "-" : ""}${formatShortTime(
+                      Math.abs(~~n),
+                      ["m", "s"],
+                      " "
+                    )}`;
                   }}
                 </DataColumn>,
               ]}

@@ -5,6 +5,12 @@
       "value": "访问代码"
     }
   ],
+  "label.account": [
+    {
+      "type": 0,
+      "value": "账户"
+    }
+  ],
   "label.actions": [
     {
       "type": 0,
@@ -95,6 +101,12 @@
       "value": "应用"
     }
   ],
+  "label.application": [
+    {
+      "type": 0,
+      "value": "应用程序"
+    }
+  ],
   "label.attribution": [
     {
       "type": 0,
@@ -105,6 +117,12 @@
     {
       "type": 0,
       "value": "查看用户如何与您的营销互动，以及是什么促成了转化。"
+    }
+  ],
+  "label.audience": [
+    {
+      "type": 0,
+      "value": "受众人群"
     }
   ],
   "label.average": [
@@ -137,6 +155,12 @@
       "value": "跳出率"
     }
   ],
+  "label.behavior": [
+    {
+      "type": 0,
+      "value": "行为"
+    }
+  ],
   "label.breakdown": [
     {
       "type": 0,
@@ -158,7 +182,7 @@
   "label.campaigns": [
     {
       "type": 0,
-      "value": "活动"
+      "value": "营销活动"
     }
   ],
   "label.cancel": [
@@ -171,6 +195,12 @@
     {
       "type": 0,
       "value": "修改密码"
+    }
+  ],
+  "label.channel": [
+    {
+      "type": 0,
+      "value": "渠道"
     }
   ],
   "label.channels": [
@@ -201,6 +231,12 @@
     {
       "type": 0,
       "value": "队列"
+    }
+  ],
+  "label.cohorts": [
+    {
+      "type": 0,
+      "value": "同期群"
     }
   ],
   "label.compare": [
@@ -236,7 +272,7 @@
   "label.content": [
     {
       "type": 0,
-      "value": "内容"
+      "value": "创意版本"
     }
   ],
   "label.continue": [
@@ -479,6 +515,12 @@
       "value": "域名"
     }
   ],
+  "label.download": [
+    {
+      "type": 0,
+      "value": "下载"
+    }
+  ],
   "label.dropoff": [
     {
       "type": 0,
@@ -525,6 +567,12 @@
     {
       "type": 0,
       "value": "入口 URL"
+    }
+  ],
+  "label.environment": [
+    {
+      "type": 0,
+      "value": "环境"
     }
   ],
   "label.event": [
@@ -669,6 +717,12 @@
     {
       "type": 0,
       "value": "分组"
+    }
+  ],
+  "label.growth": [
+    {
+      "type": 0,
+      "value": "增长场景"
     }
   ],
   "label.hostname": [
@@ -869,6 +923,12 @@
       "value": "链接"
     }
   ],
+  "label.location": [
+    {
+      "type": 0,
+      "value": "位置"
+    }
+  ],
   "label.login": [
     {
       "type": 0,
@@ -908,7 +968,7 @@
   "label.medium": [
     {
       "type": 0,
-      "value": "中等"
+      "value": "投放媒介"
     }
   ],
   "label.member": [
@@ -1185,6 +1245,12 @@
       "value": " 提供支持"
     }
   ],
+  "label.preferences": [
+    {
+      "type": 0,
+      "value": "偏好设置"
+    }
+  ],
   "label.previous": [
     {
       "type": 0,
@@ -1383,6 +1449,12 @@
       "value": "搜索"
     }
   ],
+  "label.segments": [
+    {
+      "type": 0,
+      "value": "细分标签"
+    }
+  ],
   "label.select": [
     {
       "type": 0,
@@ -1464,7 +1536,7 @@
   "label.sources": [
     {
       "type": 0,
-      "value": "来源"
+      "value": "流量来源"
     }
   ],
   "label.start-step": [
@@ -1477,6 +1549,18 @@
     {
       "type": 0,
       "value": "步骤"
+    }
+  ],
+  "label.support": [
+    {
+      "type": 0,
+      "value": "支持"
+    }
+  ],
+  "label.switch-account": [
+    {
+      "type": 0,
+      "value": "切换账户"
     }
   ],
   "label.sum": [
@@ -1566,7 +1650,7 @@
   "label.terms": [
     {
       "type": 0,
-      "value": "条款"
+      "value": "关键词"
     }
   ],
   "label.theme": [
@@ -1639,6 +1723,12 @@
     {
       "type": 0,
       "value": "交易"
+    }
+  ],
+  "label.traffic": [
+    {
+      "type": 0,
+      "value": "流量概览"
     }
   ],
   "label.transfer": [
