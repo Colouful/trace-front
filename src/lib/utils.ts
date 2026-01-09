@@ -1,7 +1,7 @@
 export function hook(
   _this: { [x: string]: any },
   method: string | number,
-  callback: (arg0: any) => void,
+  callback: (arg0: any) => void
 ) {
   const orig = _this[method];
 
@@ -13,7 +13,7 @@ export function hook(
 }
 
 export function sleep(ms: number | undefined) {
-  return new Promise(resolve => setTimeout(resolve, ms));
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export function shuffleArray(a) {
@@ -58,25 +58,25 @@ export async function copyToClipboard(text: string): Promise<boolean> {
       return true;
     } catch (err) {
       // Clipboard API 失败，使用降级方案
-      console.warn('Clipboard API failed, using fallback:', err);
+      console.warn("Clipboard API failed, using fallback:", err);
     }
   }
 
   // 降级方案：使用传统的 document.execCommand
   try {
-    const textArea = document.createElement('textarea');
+    const textArea = document.createElement("textarea");
     textArea.value = text;
-    textArea.style.position = 'fixed';
-    textArea.style.left = '-999999px';
-    textArea.style.top = '-999999px';
+    textArea.style.position = "fixed";
+    textArea.style.left = "-999999px";
+    textArea.style.top = "-999999px";
     document.body.appendChild(textArea);
     textArea.focus();
     textArea.select();
-    const successful = document.execCommand('copy');
+    const successful = document.execCommand("copy");
     document.body.removeChild(textArea);
     return successful;
   } catch (err) {
-    console.error('Fallback copy failed:', err);
+    console.error("Fallback copy failed:", err);
     return false;
   }
 }

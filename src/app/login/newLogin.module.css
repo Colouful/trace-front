@@ -1,0 +1,605 @@
+/* 主容器 */
+.container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0a0e27;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* 背景图片 */
+.backgroundImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+/* 装饰图片 */
+.decorA,
+.decorB,
+.decorD {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.decorA {
+  top: 10%;
+  left: 5%;
+  width: auto;
+  height: auto;
+  max-width: 200px;
+}
+
+.decorB {
+  top: 20%;
+  right: 8%;
+  width: auto;
+  height: auto;
+  max-width: 150px;
+}
+
+.decorD {
+  bottom: 15%;
+  left: 10%;
+  width: auto;
+  height: auto;
+  max-width: 200px;
+  animation: rotateClockwise 20s linear infinite;
+}
+
+@keyframes rotateClockwise {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 顶部标题 - GIF动画 */
+.header {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: 100%;
+  pointer-events: none;
+}
+
+.headerCenter {
+  width: 50%;
+  height: 79px; /* 1.2rem * 65.5 = 78.6px */
+  position: relative;
+  margin: 0 auto;
+}
+
+.headerTitle {
+  text-align: center;
+  color: #fff;
+  font-size: 26px; /* 0.4rem * 65.5 = 26.2px */
+  text-shadow: 0 0 20px #00d8ff; /* 0.3rem * 65.5 = 19.65px */
+  line-height: 69px; /* 1.05rem * 65.5 = 68.775px */
+  margin: 0;
+  padding: 0;
+}
+
+.headerImg {
+  background: no-repeat center center;
+  background-size: 100%;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 52px; /* 0.8rem * 65.5 = 52.4px */
+}
+
+/* 主要内容区域 */
+.mainContent {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 1400px;
+  height: 70vh;
+  display: flex;
+  gap: 80px;
+  align-items: center;
+  z-index: 5;
+  margin-top: 40px;
+}
+
+/* 左侧面板 - 地球图片 */
+.leftPanel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 100%;
+}
+
+.globeContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.globeImage {
+  width: 100%;
+  height: 100%;
+  max-width: 600px;
+  max-height: 600px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 40px rgba(0, 255, 255, 0.8));
+  animation: globeRotate 20s linear infinite;
+}
+
+
+@keyframes globeRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loginForm{
+  top: 80px;
+  position: relative;
+}
+
+/* 登录表单动画容器 - 外层：处理淡入和位移 */
+.loginFormAnimation {
+  position: absolute;
+  top: -150px;
+  left: 92px;
+  width: 150px;
+  height: 150px;
+  z-index: 100;
+  opacity: 0;
+  transform: translateX(2000px);
+  animation: fadeInRightBig 1s ease forwards;
+}
+
+/* 内层：处理背景和旋转 */
+.loginFormAnimationInner {
+  width: 100%;
+  height: 100%;
+  background: url('../../assets/login/f.png') no-repeat;
+  background-size: 100% 100%;
+}
+
+.loginFormAnimationRotate {
+  animation: rotateLoginForm 5s linear infinite;
+}
+
+@keyframes rotateLoginForm {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 右侧面板 - 登录表单 */
+.rightPanel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 390px;
+  height: 550px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+  border-radius: 12px;
+  padding: 40px 40px;
+  position: relative;
+  animation: slideInRight 0.8s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.loginCard::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #00ffff, #00aaff, #00ffff);
+  border-radius: 12px;
+  z-index: -1;
+  opacity: 0.4;
+  animation: borderGlow 3s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Logo图标 */
+.logoIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px;
+}
+
+.logoCircle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(0, 255, 255, 0.15);
+  border: 2px solid #00ffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: bold;
+  color: #00ffff;
+  box-shadow: 
+    0 0 20px rgba(0, 255, 255, 0.6),
+    inset 0 0 20px rgba(0, 255, 255, 0.1);
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+}
+
+
+
+/* 输入框组 */
+.inputGroup {
+  margin-bottom: 15px;
+  position: relative;
+  opacity: 0;
+  animation: fadeInRightBig 1s ease both;
+}
+
+.inputGroup1 {
+  animation-delay: 0.2s;
+}
+
+.inputGroup2 {
+  animation-delay: 0.4s;
+}
+
+@keyframes fadeInRightBig {
+  0% {
+    opacity: 0;
+    transform: translateX(2000px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.inputGroup :global(label) {
+  color: #00ffff !important;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  display: block;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+}
+
+.inputGroup :global(input),
+.inputGroup :global([role="textbox"]),
+.inputGroup :global([type="password"]) {
+  width: 100%;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 6px;
+  padding: 12px 16px !important;
+  color: #00ffff !important;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.inputGroup :global(input::placeholder),
+.inputGroup :global([role="textbox"]::placeholder),
+.inputGroup :global([type="password"]::placeholder) {
+  color: rgba(0, 255, 255, 0.6) !important;
+}
+
+.inputGroup :global(input:focus),
+.inputGroup :global([role="textbox"]:focus),
+.inputGroup :global([type="password"]:focus) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: 
+    0 0 8px rgba(0, 255, 255, 0.3),
+    0 0 15px rgba(0, 255, 255, 0.2) !important;
+  outline: none !important;
+}
+
+.inputGroup :global([data-focused="true"]) {
+  box-shadow: 
+    0 0 8px rgba(0, 255, 255, 0.3),
+    0 0 15px rgba(0, 255, 255, 0.2) !important;
+}
+
+/* 移除 TextField 组件的默认边框 */
+.inputGroup :global([class*="TextField"]),
+.inputGroup :global([class*="TextField"]:focus),
+.inputGroup :global([class*="TextField"]:hover),
+.inputGroup :global([class*="TextField_field"]),
+.inputGroup :global([class*="TextField_field"]:focus),
+.inputGroup :global([class*="TextField_field"]:hover) {
+  border: none !important;
+  outline: none !important;
+  /* box-shadow: none !important; */
+}
+
+.inputGroup :global([class*="TextField"] input),
+.inputGroup :global([class*="TextField"] input:focus),
+.inputGroup :global([class*="TextField"] input:hover),
+.inputGroup :global([class*="TextField_field"] input),
+.inputGroup :global([class*="TextField_field"] input:focus),
+.inputGroup :global([class*="TextField_field"] input:hover) {
+  border: none !important;
+  outline: none !important;
+  /* box-shadow: none !important; */
+}
+
+/* 移除所有可能的边框和轮廓 */
+.inputGroup :global(*),
+.inputGroup :global(*:focus),
+.inputGroup :global(*:hover) {
+  outline: none !important;
+}
+
+.inputGroup :global([data-rac]),
+.inputGroup :global([data-rac]:focus),
+.inputGroup :global([data-rac]:hover) {
+  border: none !important;
+  outline: none !important;
+  /* box-shadow: none !important; */
+}
+
+/* 密码字段图标 */
+.inputGroup :global(button[aria-label]) {
+  color: rgba(0, 255, 255, 0.8) !important;
+}
+
+.inputGroup :global(button[aria-label]:hover) {
+  color: #00ffff !important;
+}
+
+/* 登录按钮 */
+.loginButton {
+  width: 100%;
+  background: #00ffff !important;
+  border: none !important;
+  color: #0a0e27 !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  padding: 14px 0 !important;
+  border-radius: 6px !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 4px 20px rgba(0, 255, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.loginButtonAnimated {
+  opacity: 0;
+  animation: fadeInRightBig 1s ease both;
+  animation-delay: 0.6s;
+}
+
+.loginButton::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.loginButton:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.loginButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 25px rgba(0, 255, 255, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  background: #00e6e6 !important;
+}
+
+.loginButton:active {
+  transform: translateY(0);
+}
+
+/* 错误消息 */
+.inputGroup :global([role="alert"]),
+.loginCard :global([role="alert"]) {
+  color: #ff6b6b !important;
+  background: rgba(255, 107, 107, 0.1) !important;
+  border: 1px solid rgba(255, 107, 107, 0.3) !important;
+  padding: 10px !important;
+  border-radius: 4px !important;
+  margin-top: 8px !important;
+  font-size: 13px !important;
+  text-shadow: 0 0 5px rgba(255, 107, 107, 0.5);
+}
+
+/* 加载状态 */
+.loadingContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0a0e27;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.loadingText {
+  color: #00ffff;
+  margin-top: 20px;
+  font-size: 16px;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .mainContent {
+    flex-direction: column;
+    height: auto;
+    gap: 40px;
+    padding: 40px 20px;
+    margin-top: 120px;
+  }
+
+  .leftPanel {
+    height: 400px;
+  }
+
+  .globeImage {
+    max-width: 400px;
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    top: 20px;
+  }
+
+  .headerTitle {
+    font-size: 32px;
+    letter-spacing: 4px;
+  }
+
+  .headerGif {
+    max-width: 90%;
+  }
+
+  .mainContent {
+    width: 95%;
+    margin-top: 100px;
+    gap: 30px;
+  }
+
+  .leftPanel {
+    height: 300px;
+  }
+
+  .globeImage {
+    max-width: 300px;
+    max-height: 300px;
+  }
+
+  .loginCard {
+    padding: 30px 25px;
+  }
+
+  .decorA,
+  .decorB,
+  .decorD {
+    display: none;
+  }
+}
+
+
+.inputItemWrapper{
+  background: transparent !important;
+}
+
+.rightInputName{
+  background: url('../../assets/login/b.png') no-repeat;
+    width: 100%;
+    height: 45px;
+    background-size: 100% 100%;
+    line-height: 29px; /* 0.45rem * 65.5 = 29.475px */
+    margin-bottom: 26px; /* 0.4rem * 65.5 = 26.2px */
+    position: relative;
+    
+    input{
+      width: 85%;
+      height: 45px;
+      margin-left: 15px;
+      line-height: 45px;
+      background: none !important;
+      color: #00eaff;
+      padding-left: 15px;
+      outline: 0;
+      -webkit-tap-highlight-color: rgba(255, 0, 0, 0);
+      
+    }
+}
+
+.large-header {
+  position: relative;
+  width: 100%;
+  background: #333;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center center;
+  z-index: 1;
+}

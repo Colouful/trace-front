@@ -9,7 +9,7 @@ import { LAST_TEAM_CONFIG } from '@/lib/constants';
 import { removeItem, setItem } from '@/lib/storage';
 import { UpdateNotice } from '@/app/(main)/UpdateNotice';
 import { Providers } from './Providers';
-import { LoginPage } from '@/app/login/LoginPage';
+import { NewLoginPage } from '@/app/login/newLoginPage';
 import { LogoutPage } from '@/app/logout/LogoutPage';
 import NotFoundPage from '@/app/not-found';
 import { WebsiteLayout } from '@/app/(main)/websites/[websiteId]/WebsiteLayout';
@@ -246,7 +246,7 @@ export default function App() {
   return (
     <Providers>
       <Routes>
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="/login" element={<NewLoginPage />} />
         <Route path="/logout" element={<LogoutPage />} />
         <Route path="/q/:slug" element={<LinkRedirectPage />} />
         <Route path="/p/:slug" element={<PixelTrackPage />} />

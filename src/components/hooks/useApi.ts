@@ -21,7 +21,7 @@ async function handleResponse(res: FetchResponse): Promise<any> {
     // 后端可能返回两种格式的错误：
     // 1. { error: { message, code, status } }
     // 2. { message, code, timestamp, path } (NestJS统一错误格式)
-    let message = "Request failed";
+    let message = "请求失败";
     let code: string | number | undefined;
     let status = res.status;
 

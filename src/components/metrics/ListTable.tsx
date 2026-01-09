@@ -1,11 +1,12 @@
-import { config, useSpring } from '@react-spring/web';
-import { Column, Grid, Row, Text } from '@umami/react-zen';
-import type { ReactNode } from 'react';
-import { FixedSizeList } from 'react-window';
-import { AnimatedDiv } from '@/components/common/AnimatedDiv';
-import { Empty } from '@/components/common/Empty';
-import { useMessages, useMobile } from '@/components/hooks';
-import { formatLongCurrency, formatLongNumber } from '@/lib/format';
+import { config, useSpring } from "@react-spring/web";
+import { Column, Grid, Row, Text } from "@umami/react-zen";
+import type { ReactNode } from "react";
+import { FixedSizeList } from "react-window";
+import { AnimatedDiv } from "@/components/common/AnimatedDiv";
+import { Empty } from "@/components/common/Empty";
+import { useMessages, useMobile } from "@/components/hooks";
+import { formatLongCurrency, formatLongNumber } from "@/lib/format";
+import { Tooltip } from "antd";
 
 const ITEM_SIZE = 30;
 
@@ -50,7 +51,11 @@ export function ListTable({
     return (
       <AnimatedRow
         key={`${label}${index}`}
-        label={renderLabel ? renderLabel(row, index) : (label ?? formatMessage(labels.unknown))}
+        label={
+          renderLabel
+            ? renderLabel(row, index)
+            : label ?? formatMessage(labels.unknown)
+        }
         value={count}
         percent={percent}
         animate={animate && !virtualize}
@@ -68,7 +73,12 @@ export function ListTable({
 
   return (
     <Column gap>
-      <Grid alignItems="center" justifyContent="space-between" paddingLeft="2" columns="1fr 100px">
+      <Grid
+        alignItems="center"
+        justifyContent="space-between"
+        paddingLeft="2"
+        columns="1fr 100px"
+      >
         <Text weight="bold">{title}</Text>
         <Text weight="bold" align="center">
           {metric}
@@ -120,8 +130,10 @@ const AnimatedRow = ({
       gap
     >
       <Row alignItems="center">
-        <Text truncate={true} style={{ maxWidth: isPhone ? '200px' : '400px' }}>
-          {label}
+        <Text truncate={true} style={{ maxWidth: isPhone ? "200px" : "400px" }}>
+          <Tooltip title={label} placement="topLeft">
+            <span>{label}</span>
+          </Tooltip>
         </Text>
       </Row>
       <Row alignItems="center" height="30px" justifyContent="flex-end">
@@ -129,7 +141,7 @@ const AnimatedRow = ({
         <Text weight="bold">
           <AnimatedDiv title={props?.y as any}>
             {currency
-              ? props.y?.to(n => formatLongCurrency(n, currency))
+              ? props.y?.to((n) => formatLongCurrency(n, currency))
               : props.y?.to(formatLongNumber)}
           </AnimatedDiv>
         </Text>
@@ -144,7 +156,9 @@ const AnimatedRow = ({
           color="muted"
           paddingLeft="3"
         >
-          <AnimatedDiv>{props.width.to(n => `${n?.toFixed?.(0)}%`)}</AnimatedDiv>
+          <AnimatedDiv>
+            {props.width.to((n) => `${n?.toFixed?.(0)}%`)}
+          </AnimatedDiv>
         </Row>
       )}
     </Grid>
