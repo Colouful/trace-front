@@ -16,8 +16,15 @@ const selector = (state: {
 }) => state.shareToken;
 
 async function handleResponse(res: FetchResponse): Promise<any> {
-  if (!res.ok) {
-    const errorData = res?.data || {};
+  const responseData = res?.data || {};
+  
+  // 检查响应中的 code 字段，如果 code !== 0，视为错误
+  // 后端可能返回：{ code: -1, data: {}, message: "验证码错误", ... }
+  const responseCode = responseData?.code;
+  const isErrorByCode = responseCode !== undefined && responseCode !== 0 && responseCode !== '0';
+  
+  if (!res.ok || isErrorByCode) {
+    const errorData = responseData;
     // 后端可能返回两种格式的错误：
     // 1. { error: { message, code, status } }
     // 2. { message, code, timestamp, path } (NestJS统一错误格式)

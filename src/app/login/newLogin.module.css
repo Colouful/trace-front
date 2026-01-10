@@ -67,6 +67,25 @@
   }
 }
 
+/* 左上角日期显示 */
+.dateDisplay {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 100;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  text-shadow: 0 0 10px #00d8ff, 0 0 20px #00d8ff;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #00d8ff;
+  border-radius: 4px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 0 15px rgba(0, 216, 255, 0.3);
+  pointer-events: none;
+}
+
 /* 顶部标题 - GIF动画 */
 .header {
   position: absolute;
@@ -167,10 +186,10 @@
 /* 登录表单动画容器 - 外层：处理淡入和位移 */
 .loginFormAnimation {
   position: absolute;
-  top: -150px;
-  left: 92px;
-  width: 150px;
-  height: 150px;
+  top: -12px;
+    right: -353px;
+    width: 100px;
+    height: 100px;
   z-index: 100;
   opacity: 0;
   transform: translateX(2000px);
@@ -210,7 +229,7 @@
 .loginCard {
   width: 100%;
   max-width: 390px;
-  height: 550px;
+  height: 600px;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -260,7 +279,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 0 auto 20px;
 }
 
 .logoCircle {
@@ -285,7 +303,6 @@
 
 /* 输入框组 */
 .inputGroup {
-  margin-bottom: 15px;
   position: relative;
   opacity: 0;
   animation: fadeInRightBig 1s ease both;
@@ -297,6 +314,10 @@
 
 .inputGroup2 {
   animation-delay: 0.4s;
+}
+
+.inputGroup3 {
+  animation-delay: 0.5s;
 }
 
 @keyframes fadeInRightBig {
@@ -577,7 +598,6 @@
     height: 45px;
     background-size: 100% 100%;
     line-height: 29px; /* 0.45rem * 65.5 = 29.475px */
-    margin-bottom: 26px; /* 0.4rem * 65.5 = 26.2px */
     position: relative;
     
     input{
@@ -594,6 +614,160 @@
     }
 }
 
+/* 验证码容器 - 一行显示输入框和图片 */
+.captchaContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.captchaContainer .rightInputName {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.captchaContainer .rightInputName input {
+  width: 80%;
+}
+
+/* 验证码图片容器 */
+.captchaImageWrapper {
+  flex-shrink: 0;
+  width: 120px;
+  height: 45px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(0, 216, 255, 0.1);
+  border: 1px solid rgba(0, 216, 255, 0.3);
+  box-shadow: 0 0 10px rgba(0, 216, 255, 0.2);
+}
+
+.captchaImageWrapper:hover {
+  border-color: rgba(0, 216, 255, 0.6);
+  box-shadow: 0 0 15px rgba(0, 216, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.captchaImageWrapper:active {
+  transform: translateY(0);
+}
+
+.captchaImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: drop-shadow(0 0 5px rgba(0, 216, 255, 0.5));
+  transition: filter 0.3s ease;
+}
+
+.captchaImageWrapper:hover .captchaImage {
+  filter: drop-shadow(0 0 10px rgba(0, 216, 255, 0.8));
+}
+
+/* 验证码输入框组特殊样式 */
+.inputGroup3 .rightInputName {
+  margin-bottom: 0;
+}
+
+/* 验证码容器 - 一行显示输入框和图片 */
+.captchaContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.captchaContainer .rightInputName {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.captchaContainer .rightInputName input {
+  width: 80%;
+}
+
+/* 验证码图片容器 */
+.captchaImageWrapper {
+  flex-shrink: 0;
+  width: 120px;
+  height: 45px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(0, 216, 255, 0.1);
+  border: 1px solid rgba(0, 216, 255, 0.3);
+  box-shadow: 0 0 10px rgba(0, 216, 255, 0.2);
+}
+
+.captchaImageWrapper:hover {
+  border-color: rgba(0, 216, 255, 0.6);
+  box-shadow: 0 0 15px rgba(0, 216, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.captchaImageWrapper:active {
+  transform: translateY(0);
+}
+
+.captchaImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: drop-shadow(0 0 5px rgba(0, 216, 255, 0.5));
+  transition: filter 0.3s ease;
+}
+
+.captchaImageWrapper:hover .captchaImage {
+  filter: drop-shadow(0 0 10px rgba(0, 216, 255, 0.8));
+}
+
+/* 验证码 SVG 容器 */
+.captchaSvg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.captchaSvg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 验证码加载和错误状态 */
+.captchaLoading,
+.captchaError {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00d8ff;
+  font-size: 12px;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(0, 216, 255, 0.6);
+}
+
+.captchaError {
+  color: #ff6b6b;
+  text-shadow: 0 0 8px rgba(255, 107, 107, 0.6);
+}
+
+/* 验证码输入框组特殊样式 */
+.inputGroup3 .rightInputName {
+  margin-bottom: 0;
+}
+
 .large-header {
   position: relative;
   width: 100%;
@@ -602,4 +776,20 @@
   background-size: cover;
   background-position: center center;
   z-index: 1;
+}
+
+/* 错误提示横幅 */
+.errorBanner {
+  animation: slideInDown 0.3s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
