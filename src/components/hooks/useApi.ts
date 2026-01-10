@@ -43,11 +43,60 @@ async function handleResponse(res: FetchResponse): Promise<any> {
       code = errorData.code;
     }
 
-    // 处理 401 未授权错误：清除 token 并跳转到登录页
-    if (status === 401 || status === 403) {
+    // 处理认证错误：清除 token 并跳转到登录页
+    // 注意：403 可能是认证错误，也可能是业务逻辑错误（如 Invalid metric type）
+    // 需要根据错误消息判断是否是真正的认证错误
+    const messageLower = message?.toLowerCase() || '';
+    
+    // 业务逻辑错误的关键词（这些不应该清除 token）
+    const businessLogicErrorKeywords = [
+      'invalid metric type',
+      'invalid parameter',
+      'invalid request',
+      'bad request',
+      'not found',
+      'validation',
+    ];
+    
+    // 认证错误的关键词
+    const authErrorKeywords = [
+      'unauthorized',
+      'forbidden',
+      'access denied',
+      'permission',
+      'token',
+      'authentication',
+      'authorization',
+      'login',
+    ];
+    
+    const isBusinessLogicError = status === 403 && 
+      businessLogicErrorKeywords.some(keyword => messageLower.includes(keyword));
+    
+    const isAuthError = status === 401 || 
+      (status === 403 && !isBusinessLogicError && 
+       authErrorKeywords.some(keyword => messageLower.includes(keyword)));
+    
+    // 如果 403 且没有匹配到任何关键词，默认认为是认证错误（保守策略）
+    const shouldClearAuth = status === 401 || 
+      (status === 403 && !isBusinessLogicError);
+
+    if (shouldClearAuth) {
+      console.warn('[useApi] 🔴 AUTH ERROR DETECTED:', {
+        status,
+        message,
+        code,
+        isBusinessLogicError,
+        isAuthError,
+        pathname: window.location.pathname,
+        url: res?.url || 'unknown',
+        timestamp: new Date().toISOString(),
+      });
+
       // 清除认证信息
       removeClientAuthToken();
       setUser(null);
+      console.log('[useApi] Token and user cleared');
 
       // 跳转到登录页（避免在登录页和分享页跳转）
       if (
@@ -55,10 +104,30 @@ async function handleResponse(res: FetchResponse): Promise<any> {
         !window.location.pathname.includes("/share/")
       ) {
         const basePath = import.meta.env.VITE_BASE_PATH || "";
-        window.location.href = `${basePath}/login`;
+        const loginUrl = `${basePath}/login`;
+        console.warn('[useApi] 🔴 REDIRECTING TO LOGIN from useApi:', loginUrl);
+        window.location.href = loginUrl;
+      } else {
+        console.log('[useApi] Skipping redirect: already on login/share page');
       }
+    } else if (isBusinessLogicError) {
+      // 业务逻辑错误，只记录日志，不清除 token
+      console.warn('[useApi] ⚠️ Business logic error (403):', {
+        status,
+        message,
+        code,
+        pathname: window.location.pathname,
+        url: res?.url || 'unknown',
+        timestamp: new Date().toISOString(),
+        note: 'This is a business logic error, not an auth error. Token will not be cleared.',
+      });
     }
-    console.log("error=====", message, code, status);
+    
+    console.log("[useApi] error=====", message, code, status, {
+      url: res?.url || 'unknown',
+      pathname: window.location.pathname,
+      isBusinessLogicError,
+    });
     const error = Object.assign(new Error(message), { code, status });
     return Promise.reject(error);
   }

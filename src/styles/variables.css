@@ -66,6 +66,33 @@ html body {
   /* 边框和线条 */
   --cyber-border: rgba(0, 216, 255, 0.3);
   --cyber-border-glow: rgba(0, 216, 255, 0.6);
+  
+  /* 新增：发光效果变量 */
+  --cyber-glow-weak: 0 0 10px rgba(0, 216, 255, 0.3);
+  --cyber-glow-medium: 0 0 20px rgba(0, 216, 255, 0.5);
+  --cyber-glow-strong: 0 0 30px rgba(0, 216, 255, 0.8);
+  --cyber-glow-intense: 0 0 40px rgba(0, 216, 255, 1);
+  
+  /* 新增：阴影效果变量 */
+  --cyber-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --cyber-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --cyber-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --cyber-shadow-xl: 0 16px 64px rgba(0, 0, 0, 0.8);
+  
+  /* 新增：动画时长变量 */
+  --cyber-transition-fast: 150ms;
+  --cyber-transition-normal: 300ms;
+  --cyber-transition-slow: 500ms;
+  
+  /* 新增：模糊效果变量 */
+  --cyber-blur-sm: blur(4px);
+  --cyber-blur-md: blur(10px);
+  --cyber-blur-lg: blur(20px);
+  
+  /* 新增：渐变变量 */
+  --cyber-gradient-primary: linear-gradient(135deg, #00d8ff 0%, #9d00ff 100%);
+  --cyber-gradient-secondary: linear-gradient(135deg, #9d00ff 0%, #ff0080 100%);
+  --cyber-gradient-glow: linear-gradient(90deg, transparent, rgba(0, 216, 255, 0.3), transparent);
 }
 
 /* 强制覆盖 dark theme 的变量 - 使用最高优先级 */

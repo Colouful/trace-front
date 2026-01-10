@@ -40,7 +40,7 @@ export function LoadingPanel({
 
   // Show error
   if (error) {
-    return <ErrorMessage />;
+    return <ErrorMessage error={error} />;
   }
 
   // Show empty state (once loaded)

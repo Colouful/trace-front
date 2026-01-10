@@ -6,16 +6,28 @@ body {
   font-size: var(--font-size);
   background-color: #000000;
   background-image: 
-    linear-gradient(0deg, rgba(0, 216, 255, 0.03) 0%, transparent 50%),
-    linear-gradient(90deg, rgba(157, 0, 255, 0.03) 0%, transparent 50%),
-    radial-gradient(circle at 20% 50%, rgba(0, 216, 255, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(255, 0, 128, 0.05) 0%, transparent 50%);
-  background-size: 100% 100%, 100% 100%, 200% 200%, 200% 200%;
+    linear-gradient(0deg, rgba(0, 216, 255, 0.04) 0%, transparent 50%),
+    linear-gradient(90deg, rgba(157, 0, 255, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 20% 50%, rgba(0, 216, 255, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 0, 128, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 50% 20%, rgba(157, 0, 255, 0.03) 0%, transparent 40%);
+  background-size: 100% 100%, 100% 100%, 200% 200%, 200% 200%, 300% 300%;
   background-attachment: fixed;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
   width: 100%;
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
+  animation: backgroundShift 20s ease-in-out infinite;
+}
+
+@keyframes backgroundShift {
+  0%, 100% {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+  50% {
+    background-position: 0 20px, 20px 0, 10px 10px, -10px -10px, 15px -15px;
+  }
 }
 
 /* 确保所有文本默认可见 - 强制白色 */
@@ -37,7 +49,7 @@ a:hover {
   color: #ffffff !important;
 }
 
-/* 赛博朋克网格背景效果 */
+/* 赛博朋克网格背景效果 - 增强版 */
 body::before {
   content: '';
   position: fixed;
@@ -46,30 +58,47 @@ body::before {
   width: 100%;
   height: 100%;
   background-image: 
-    linear-gradient(rgba(0, 216, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 216, 255, 0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
+    linear-gradient(rgba(0, 216, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 216, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(157, 0, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(157, 0, 255, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px, 50px 50px, 100px 100px, 100px 100px;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.5;
+  opacity: 0.6;
+  animation: gridPulse 8s ease-in-out infinite;
 }
 
-/* 扫描线效果 */
+@keyframes gridPulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* 扫描线效果 - 增强版 */
 body::after {
   content: '';
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 2px;
+  height: 3px;
   background: linear-gradient(90deg, 
     transparent 0%,
-    rgba(0, 216, 255, 0.5) 50%,
+    rgba(0, 216, 255, 0.3) 30%,
+    rgba(0, 216, 255, 0.8) 50%,
+    rgba(0, 216, 255, 0.3) 70%,
     transparent 100%);
-  animation: scanline 8s linear infinite;
+  animation: scanline 10s linear infinite;
   pointer-events: none;
   z-index: 9999;
-  box-shadow: 0 0 10px rgba(0, 216, 255, 0.8);
+  box-shadow: 
+    0 0 15px rgba(0, 216, 255, 0.6),
+    0 0 30px rgba(0, 216, 255, 0.4);
+  filter: blur(1px);
 }
 
 @keyframes scanline {
