@@ -1,8 +1,9 @@
-import { useSpring } from '@react-spring/web';
-import { Column, Text } from '@umami/react-zen';
-import { AnimatedDiv } from '@/components/common/AnimatedDiv';
-import { ChangeLabel } from '@/components/metrics/ChangeLabel';
-import { formatNumber } from '@/lib/format';
+import { useSpring } from "@react-spring/web";
+import { Column, Text } from "@umami/react-zen";
+import { AnimatedDiv } from "@/components/common/AnimatedDiv";
+import { ChangeLabel } from "@/components/metrics/ChangeLabel";
+import { formatNumber } from "@/lib/format";
+import styles from "./css/metricCard.module.css";
 
 export interface MetricCardProps {
   value: number;
@@ -37,6 +38,7 @@ export const MetricCard = ({
       borderRadius="3"
       backgroundColor
       border
+      className={styles.metricCard}
     >
       {showLabel && (
         <Text weight="bold" wrap="nowrap">
@@ -44,11 +46,19 @@ export const MetricCard = ({
         </Text>
       )}
       <Text size="8" weight="bold" wrap="nowrap">
-        <AnimatedDiv title={value?.toString()}>{props?.x?.to(x => formatValue(x))}</AnimatedDiv>
+        <AnimatedDiv title={value?.toString()}>
+          {props?.x?.to((x) => formatValue(x))}
+        </AnimatedDiv>
       </Text>
       {showChange && (
-        <ChangeLabel value={change} title={formatValue(change)} reverseColors={reverseColors}>
-          <AnimatedDiv>{changeProps?.x?.to(x => `${Math.abs(~~x)}%`)}</AnimatedDiv>
+        <ChangeLabel
+          value={change}
+          title={formatValue(change)}
+          reverseColors={reverseColors}
+        >
+          <AnimatedDiv>
+            {changeProps?.x?.to((x) => `${Math.abs(~~x)}%`)}
+          </AnimatedDiv>
         </ChangeLabel>
       )}
     </Column>

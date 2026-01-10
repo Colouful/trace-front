@@ -188,32 +188,32 @@ export const ROLE_PERMISSIONS = {
 
 export const THEME_COLORS = {
   light: {
-    primary: '#2680eb',
-    text: '#838383',
-    line: '#d9d9d9',
-    fill: '#f9f9f9',
+    primary: '#00d8ff',
+    text: '#ffffff',
+    line: 'rgba(0, 216, 255, 0.3)',
+    fill: '#0a0e27',
   },
   dark: {
-    primary: '#2680eb',
-    text: '#7b7b7b',
-    line: '#3a3a3a',
-    fill: '#191919',
+    primary: '#00d8ff',
+    text: '#ffffff',
+    line: 'rgba(0, 216, 255, 0.3)',
+    fill: '#000000',
   },
 } as const;
 
 export const CHART_COLORS = [
-  '#2680eb',
-  '#9256d9',
-  '#44b556',
-  '#e68619',
-  '#e34850',
-  '#f7bd12',
-  '#01bad7',
-  '#6734bc',
-  '#89c541',
-  '#ffc301',
-  '#ec1562',
-  '#ffec16',
+  '#00d8ff', // 青色
+  '#ff0080', // 洋红
+  '#9d00ff', // 紫色
+  '#00ff41', // 绿色
+  '#ffff00', // 黄色
+  '#ff00ff', // 粉红
+  '#00ffff', // 亮青色
+  '#ff6b00', // 橙色
+  '#00ff9f', // 青绿
+  '#ff00aa', // 深粉
+  '#8b00ff', // 深紫
+  '#00ffd4', // 青蓝
 ];
 
 export const DOMAIN_REGEX =

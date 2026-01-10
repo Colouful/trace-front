@@ -1,4 +1,102 @@
 html body {
-  --primary-color: #147af3;
-  --primary-font-color: var(--light-color);
+  /* 覆盖 react-zen 的 base-color 变量 - 深色主题 */
+  --base-color-1: #111111;
+  --base-color-2: #191919;
+  --base-color-3: #222222;
+  --base-color-4: #2a2a2a;
+  --base-color-5: #313131;
+  --base-color-6: #3a3a3a;
+  --base-color-7: #484848;
+  --base-color-8: #606060;
+  --base-color-9: #6e6e6e;
+  --base-color-10: #7b7b7b;
+  --base-color-11: #b4b4b4;
+  --base-color-12: #ffffff; /* 文字颜色改为白色 */
+  
+  /* 覆盖 react-zen 的背景色 */
+  --background-color: #000000;
+  --background-color-1: #111111;
+  --background-color-2: #191919;
+  
+  /* 覆盖 react-zen 的文字颜色 */
+  --font-color: #ffffff !important;
+  --font-color-muted: rgba(255, 255, 255, 0.7) !important;
+  --font-color-disabled: rgba(255, 255, 255, 0.4) !important;
+  
+  /* 覆盖 react-zen 的边框颜色 */
+  --border-color: rgba(0, 216, 255, 0.3);
+  --border-color-1: rgba(0, 216, 255, 0.3);
+  --border-color-2: rgba(0, 216, 255, 0.4);
+  --border-color-3: rgba(0, 216, 255, 0.5);
+  
+  /* 覆盖 react-zen 的标题颜色 */
+  --heading-color: #00d8ff;
+  
+  /* 覆盖 react-zen 的主色调 */
+  --primary-color: #00d8ff;
+  --primary-font-color: #ffffff;
+  
+  /* 覆盖 react-zen 的输入框颜色 */
+  --input-color: rgba(0, 0, 0, 0.5);
+  --input-font-color: #ffffff;
+  
+  /* 覆盖 react-zen 的高亮颜色 */
+  --highlight-color: rgba(0, 216, 255, 0.1);
+  --highlight-font-color: #ffffff;
+  
+  /* 赛博朋克主色调 */
+  --cyber-cyan: #00d8ff;
+  --cyber-magenta: #ff0080;
+  --cyber-purple: #9d00ff;
+  --cyber-green: #00ff41;
+  --cyber-yellow: #ffff00;
+  --cyber-pink: #ff00ff;
+  
+  /* 深色背景 */
+  --cyber-bg-dark: #000000;
+  --cyber-bg-darker: #0a0a0a;
+  --cyber-bg-blue: #0a0e27;
+  --cyber-bg-purple: #1a0d2e;
+  
+  /* 文本颜色 */
+  --cyber-text-primary: #ffffff;
+  --cyber-text-secondary: #00d8ff;
+  --cyber-text-muted: #7b7b7b;
+  
+  /* 边框和线条 */
+  --cyber-border: rgba(0, 216, 255, 0.3);
+  --cyber-border-glow: rgba(0, 216, 255, 0.6);
+}
+
+/* 强制覆盖 dark theme 的变量 - 使用最高优先级 */
+html,
+html[data-theme='dark'],
+html[data-theme='light'],
+.dark-theme,
+.light-theme,
+body {
+  --base-color-12: #ffffff !important;
+  --font-color: #ffffff !important;
+  --font-color-muted: rgba(255, 255, 255, 0.7) !important;
+  --font-color-disabled: rgba(255, 255, 255, 0.4) !important;
+  --background-color: #000000 !important;
+  --background-color-1: #111111 !important;
+  --background-color-2: #191919 !important;
+  --primary-color: #00d8ff !important;
+  --primary-font-color: #ffffff !important;
+  --heading-color: #00d8ff !important;
+  --input-font-color: #ffffff !important;
+  --highlight-font-color: #ffffff !important;
+  --border-color: rgba(0, 216, 255, 0.3) !important;
+}
+
+/* 确保所有使用这些变量的元素都应用正确的颜色 */
+* {
+  color: var(--font-color, #ffffff) !important;
+}
+
+/* 特别处理可能使用CSS变量的元素 */
+[style*="var(--font-color)"],
+[style*="var(--base-color-12)"] {
+  color: #ffffff !important;
 }

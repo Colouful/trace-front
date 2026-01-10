@@ -1,0 +1,77 @@
+/* 强制所有文字可见 - 最高优先级修复文件 */
+
+/* 全局强制白色文字 */
+* {
+  color: #ffffff !important;
+}
+
+/* 链接使用青色 */
+a, a:link, a:visited {
+  color: #00d8ff !important;
+}
+
+a:hover, a:active {
+  color: #ffffff !important;
+  text-shadow: 0 0 8px rgba(0, 216, 255, 0.8) !important;
+}
+
+/* 标题使用青色 */
+h1, h2, h3, h4, h5, h6 {
+  color: #00d8ff !important;
+}
+
+/* 所有文本元素 */
+p, span, div, label, li, td, th, button, input, textarea, select, option {
+  color: #ffffff !important;
+}
+
+/* 侧边栏项目强制可见 */
+[class*="Sidebar"],
+[class*="sidebar"],
+aside {
+  color: #ffffff !important;
+}
+
+[class*="Sidebar"] *,
+[class*="sidebar"] *,
+aside * {
+  color: #ffffff !important;
+}
+
+/* 侧边栏项目特殊处理 */
+[class*="Sidebar_item"],
+[class*="Sidebar_item__"] {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+[class*="Sidebar_item"] *,
+[class*="Sidebar_item__"] * {
+  color: #ffffff !important;
+}
+
+[class*="Sidebar_selected"],
+[class*="Sidebar_selected__"] {
+  color: #00d8ff !important;
+  background: rgba(0, 216, 255, 0.25) !important;
+}
+
+[class*="Sidebar_selected"] *,
+[class*="Sidebar_selected__"] * {
+  color: #00d8ff !important;
+}
+
+/* Box组件文字 */
+[class*="vars_"] {
+  color: #ffffff !important;
+}
+
+[class*="vars_"] * {
+  color: #ffffff !important;
+}
+
+/* 覆盖所有可能的CSS变量颜色 */
+[style*="color"] {
+  color: #ffffff !important;
+}
+

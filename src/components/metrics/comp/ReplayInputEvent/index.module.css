@@ -1,0 +1,142 @@
+.container {
+  font-size: 14px;
+  font-family: monospace;
+  color: #ffffff;
+  width: 100%;
+}
+
+.lastInputSection {
+  margin-bottom: 6px;
+}
+
+.title {
+  color: #00d8ff;
+  text-shadow: 0 0 10px rgba(0, 216, 255, 0.8), 0 0 20px rgba(0, 216, 255, 0.4);
+  margin-bottom: 4px;
+  margin-top: 0;
+}
+
+.buttonGroup {
+  margin-bottom: 16px;
+}
+
+.button {
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 216, 255, 0.6);
+  border-radius: 4px;
+  color: #00d8ff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 8px rgba(0, 216, 255, 0.6);
+  box-shadow: 0 0 10px rgba(0, 216, 255, 0.3);
+}
+
+.button:hover {
+  background: rgba(0, 216, 255, 0.15);
+  border-color: rgba(0, 216, 255, 0.9);
+  box-shadow: 0 0 15px rgba(0, 216, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.buttonReset {
+  margin-left: 8px;
+}
+
+.timeline {
+  position: relative;
+  height: 60px;
+  width: 800px;
+  border: 1px solid rgba(0, 216, 255, 0.4);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 15px rgba(0, 216, 255, 0.2), inset 0 0 10px rgba(0, 216, 255, 0.1);
+}
+
+.timelineMarker {
+  position: absolute;
+  top: 20px;
+  width: 6px;
+  height: 20px;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.timelineMarkerActive {
+  transform: scale(1.8);
+  z-index: 10;
+}
+
+.timelineMarkerInactive {
+  transform: scale(1);
+  z-index: 1;
+}
+
+.legend {
+  margin-top: 12px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+}
+
+.legendDot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+
+.detailCard {
+  margin-top: 16px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 216, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 216, 255, 0.3),
+    inset 0 0 15px rgba(0, 216, 255, 0.1);
+  color: #ffffff;
+}
+
+.detailItem {
+  margin-bottom: 8px;
+  color: #00d8ff;
+}
+
+.detailItemLast {
+  color: #00d8ff;
+}
+
+.detailValue {
+  color: #ffffff;
+}
+
+.detailValueEmpty {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.lastInputLabel{
+  color: #00d8ff !important;
+  font-weight: bold !important;
+}
+
+.lastInputValue {
+  font-size: 13px !important;
+  word-break: break-all;
+  border: 1px solid #00d8ff;
+  padding: 4px;
+  border-radius: 4px;
+  background: rgba(0, 216, 255, 0.1);
+  color: #00d8ff;
+}

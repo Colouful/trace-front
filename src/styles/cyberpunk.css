@@ -1,0 +1,1127 @@
+/* 赛博朋克风格增强样式 */
+
+/* 侧边栏项目文字可见性 - 最高优先级规则（放在最前面确保覆盖其他规则） */
+[class*="Sidebar_item"],
+[class*="Sidebar_item__"],
+div[class*="Sidebar_item"],
+div[class*="Sidebar_item__"] {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+[class*="Sidebar_item"] *,
+[class*="Sidebar_item__"] *,
+div[class*="Sidebar_item"] *,
+div[class*="Sidebar_item__"] * {
+  color: #ffffff !important;
+}
+
+[class*="Sidebar_selected"],
+[class*="Sidebar_selected__"],
+div[class*="Sidebar_selected"],
+div[class*="Sidebar_selected__"] {
+  color: #00d8ff !important;
+  background: rgba(0, 216, 255, 0.25) !important;
+}
+
+[class*="Sidebar_selected"] *,
+[class*="Sidebar_selected__"] *,
+div[class*="Sidebar_selected"] *,
+div[class*="Sidebar_selected__"] * {
+  color: #00d8ff !important;
+}
+
+/* 全局文本发光效果 */
+h1, h2, h3, h4, h5, h6 {
+  text-shadow: 
+    0 0 10px rgba(0, 216, 255, 0.5),
+    0 0 20px rgba(0, 216, 255, 0.3),
+    0 0 30px rgba(0, 216, 255, 0.2);
+  color: #00d8ff !important;
+}
+
+/* 确保所有文本元素可见 */
+body, html {
+  color: #ffffff !important;
+}
+
+/* 普通文本默认白色 - 最高优先级 */
+*, *::before, *::after {
+  color: #ffffff !important;
+}
+
+p, span, div, label, li, button, input, textarea, select, table, tr, td, th {
+  color: #ffffff !important;
+}
+
+/* 次要文本使用青色 */
+[class*="muted"],
+[data-color="muted"],
+.color-muted {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* 链接发光效果 */
+a {
+  color: #00d8ff;
+  text-shadow: 0 0 8px rgba(0, 216, 255, 0.6);
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: #ffffff;
+  text-shadow: 
+    0 0 10px rgba(0, 216, 255, 0.8),
+    0 0 20px rgba(0, 216, 255, 0.6),
+    0 0 30px rgba(0, 216, 255, 0.4);
+}
+
+/* 按钮赛博朋克样式 */
+button[class*="primary"],
+button[type="submit"],
+button[data-variant="primary"] {
+  background: linear-gradient(135deg, #00d8ff 0%, #9d00ff 100%) !important;
+  border: 1px solid rgba(0, 216, 255, 0.6) !important;
+  color: #ffffff !important;
+  box-shadow: 
+    0 0 20px rgba(0, 216, 255, 0.5),
+    0 4px 15px rgba(0, 216, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  text-shadow: 0 0 10px rgba(0, 216, 255, 0.8) !important;
+  transition: all 0.3s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+button[class*="primary"]::before,
+button[type="submit"]::before,
+button[data-variant="primary"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent);
+  transition: left 0.5s ease;
+}
+
+button[class*="primary"]:hover::before,
+button[type="submit"]:hover::before,
+button[data-variant="primary"]:hover::before {
+  left: 100%;
+}
+
+button[class*="primary"]:hover,
+button[type="submit"]:hover,
+button[data-variant="primary"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 0 30px rgba(0, 216, 255, 0.8),
+    0 6px 20px rgba(0, 216, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  border-color: rgba(0, 216, 255, 1) !important;
+}
+
+/* 卡片玻璃态效果 */
+[class*="card"],
+[class*="Card"],
+.card {
+  background: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 216, 255, 0.3) !important;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(0, 216, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.3s ease;
+}
+
+[class*="card"]:hover,
+[class*="Card"]:hover,
+.card:hover {
+  border-color: rgba(0, 216, 255, 0.6) !important;
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(0, 216, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  transform: translateY(-2px);
+}
+
+/* 输入框赛博朋克样式 */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+  background: rgba(0, 0, 0, 0.5) !important;
+  border: 1px solid rgba(0, 216, 255, 0.3) !important;
+  color: #00d8ff !important;
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  background: rgba(0, 0, 0, 0.7) !important;
+  border-color: rgba(0, 216, 255, 0.8) !important;
+  box-shadow: 
+    0 0 15px rgba(0, 216, 255, 0.5),
+    inset 0 0 10px rgba(0, 216, 255, 0.1) !important;
+  outline: none !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(0, 216, 255, 0.5) !important;
+}
+
+/* 表格赛博朋克样式 */
+table {
+  border-collapse: collapse;
+  border: 1px solid rgba(0, 216, 255, 0.3);
+}
+
+th {
+  background: rgba(0, 216, 255, 0.1) !important;
+  border: 1px solid rgba(0, 216, 255, 0.3) !important;
+  color: #00d8ff !important;
+  text-shadow: 0 0 8px rgba(0, 216, 255, 0.6);
+}
+
+td {
+  border: 1px solid rgba(0, 216, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+tr:hover {
+  background: rgba(0, 216, 255, 0.05) !important;
+}
+
+/* DataTable组件样式 */
+[class*="DataTable"],
+[class*="data-table"],
+table[class*="table"] {
+  background: rgba(0, 0, 0, 0.6) !important;
+  border: 1px solid rgba(0, 216, 255, 0.3) !important;
+  color: #ffffff !important;
+}
+
+[class*="DataTable"] th,
+[class*="DataTable"] td,
+[class*="data-table"] th,
+[class*="data-table"] td {
+  color: #ffffff !important;
+  border-color: rgba(0, 216, 255, 0.2) !important;
+}
+
+[class*="DataTable"] th {
+  color: #00d8ff !important;
+  background: rgba(0, 216, 255, 0.1) !important;
+}
+
+[class*="DataTable"] tr:hover,
+[class*="data-table"] tr:hover {
+  background: rgba(0, 216, 255, 0.05) !important;
+}
+
+/* Text组件样式 */
+[class*="Text"],
+text {
+  color: #ffffff !important;
+}
+
+/* 确保所有文本组件可见 */
+[role="cell"],
+[role="columnheader"],
+[role="rowheader"] {
+  color: #ffffff !important;
+}
+
+/* 导航栏赛博朋克样式 */
+nav,
+[class*="nav"],
+[class*="Nav"] {
+  background: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 216, 255, 0.3) !important;
+  box-shadow: 
+    0 2px 20px rgba(0, 0, 0, 0.5),
+    0 0 15px rgba(0, 216, 255, 0.2) !important;
+}
+
+/* 侧边栏赛博朋克样式 */
+aside,
+[class*="sidebar"],
+[class*="Sidebar"] {
+  background: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(0, 216, 255, 0.3) !important;
+  box-shadow: 
+    2px 0 20px rgba(0, 0, 0, 0.5),
+    0 0 15px rgba(0, 216, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+/* 侧边栏区域 */
+[class*="SidebarSection"],
+[class*="sidebar-section"],
+[class*="Sidebar_section"] {
+  color: #ffffff !important;
+}
+
+[class*="SidebarSection"] *,
+[class*="sidebar-section"] *,
+[class*="Sidebar_section"] *,
+[class*="SidebarSection"] > *,
+[class*="sidebar-section"] > *,
+[class*="Sidebar_section"] > * {
+  color: #ffffff !important;
+}
+
+/* 确保侧边栏区域内的文本、链接、按钮都可见 */
+[class*="Sidebar"] [class*="Section"] *,
+[class*="sidebar"] [class*="section"] *,
+aside [class*="Section"] * {
+  color: #ffffff !important;
+}
+
+/* 侧边栏内的图标 */
+[class*="Sidebar"] svg,
+[class*="sidebar"] svg,
+aside svg {
+  color: rgba(255, 255, 255, 0.8) !important;
+  fill: rgba(255, 255, 255, 0.8) !important;
+}
+
+[class*="Sidebar"] a:hover svg,
+[class*="sidebar"] a:hover svg,
+aside a:hover svg,
+[class*="SidebarItem"]:hover svg {
+  color: #00d8ff !important;
+  fill: #00d8ff !important;
+}
+
+/* 侧边栏项目 - 针对CSS模块类名 */
+[class*="SidebarItem"],
+[class*="sidebar-item"],
+[class*="Sidebar_item"],
+[class*="sidebar_item"] {
+  color: #ffffff !important;
+  background: transparent !important;
+  transition: all 0.3s ease !important;
+  border-radius: 4px !important;
+  margin: 2px 0 !important;
+}
+
+/* 侧边栏项目内的所有元素 */
+[class*="SidebarItem"] *,
+[class*="sidebar-item"] *,
+[class*="Sidebar_item"] *,
+[class*="sidebar_item"] * {
+  color: #ffffff !important;
+}
+
+/* 侧边栏项目悬停状态 */
+[class*="SidebarItem"]:hover,
+[class*="sidebar-item"]:hover,
+[class*="Sidebar_item"]:hover,
+[class*="sidebar_item"]:hover,
+[class*="SidebarItem"]:hover *,
+[class*="sidebar-item"]:hover *,
+[class*="Sidebar_item"]:hover *,
+[class*="sidebar_item"]:hover * {
+  background: rgba(0, 216, 255, 0.15) !important;
+  color: #00d8ff !important;
+  text-shadow: 0 0 8px rgba(0, 216, 255, 0.6) !important;
+  border-left: 2px solid rgba(0, 216, 255, 0.6) !important;
+}
+
+/* 侧边栏项目选中状态 */
+[class*="SidebarItem"][aria-selected="true"],
+[class*="sidebar-item"][aria-selected="true"],
+[class*="SidebarItem"][data-selected="true"],
+[class*="sidebar-item"][data-selected="true"],
+[class*="Sidebar_selected"],
+[class*="sidebar_selected"],
+[class*="SidebarItem"][aria-selected="true"] *,
+[class*="sidebar-item"][aria-selected="true"] *,
+[class*="SidebarItem"][data-selected="true"] *,
+[class*="sidebar-item"][data-selected="true"] *,
+[class*="Sidebar_selected"] *,
+[class*="sidebar_selected"] * {
+  background: rgba(0, 216, 255, 0.2) !important;
+  color: #00d8ff !important;
+  text-shadow: 0 0 10px rgba(0, 216, 255, 0.8) !important;
+  border-left: 3px solid #00d8ff !important;
+  box-shadow: 
+    0 0 15px rgba(0, 216, 255, 0.4),
+    inset 0 0 10px rgba(0, 216, 255, 0.15) !important;
+}
+
+/* 强制覆盖背景色类 - 包括所有变体 */
+[class*="vars_background-color"],
+[class*="vars_background-color-2"],
+[class*="vars_hover-background-color"],
+[class*="vars_hover-background-color-2"] {
+  background: transparent !important;
+}
+
+/* 侧边栏项目 - 强制白色文字，透明背景 */
+[class*="Sidebar_item"][class*="vars_background-color"],
+[class*="Sidebar_item"][class*="vars_background-color-2"],
+[class*="Sidebar_item"][class*="vars_hover-background-color"],
+[class*="Sidebar_item"][class*="vars_hover-background-color-2"],
+[class*="Sidebar_item__"][class*="vars_background-color"],
+[class*="Sidebar_item__"][class*="vars_background-color-2"] {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+/* 侧边栏项目内的所有元素 */
+[class*="Sidebar_item"][class*="vars_background-color"] *,
+[class*="Sidebar_item"][class*="vars_background-color-2"] *,
+[class*="Sidebar_item"][class*="vars_hover-background-color"] *,
+[class*="Sidebar_item"][class*="vars_hover-background-color-2"] * {
+  color: #ffffff !important;
+}
+
+/* 悬停状态 */
+[class*="Sidebar_item"][class*="vars_background-color"]:hover,
+[class*="Sidebar_item"][class*="vars_background-color-2"]:hover,
+[class*="Sidebar_item"][class*="vars_hover-background-color"]:hover,
+[class*="Sidebar_item"][class*="vars_hover-background-color-2"]:hover,
+[class*="Sidebar_item"]:hover[class*="vars_background-color"],
+[class*="Sidebar_item"]:hover[class*="vars_background-color-2"],
+[class*="Sidebar_item"]:hover[class*="vars_hover-background-color"],
+[class*="Sidebar_item"]:hover[class*="vars_hover-background-color-2"] {
+  background: rgba(0, 216, 255, 0.15) !important;
+  color: #00d8ff !important;
+}
+
+[class*="Sidebar_item"]:hover[class*="vars_background-color"] *,
+[class*="Sidebar_item"]:hover[class*="vars_background-color-2"] *,
+[class*="Sidebar_item"]:hover[class*="vars_hover-background-color"] *,
+[class*="Sidebar_item"]:hover[class*="vars_hover-background-color-2"] * {
+  color: #00d8ff !important;
+}
+
+/* 选中状态 */
+[class*="Sidebar_selected"][class*="vars_background-color"],
+[class*="Sidebar_selected"][class*="vars_background-color-2"],
+[class*="Sidebar_selected"][class*="vars_hover-background-color"],
+[class*="Sidebar_selected"][class*="vars_hover-background-color-2"],
+[class*="Sidebar_selected__"][class*="vars_background-color"],
+[class*="Sidebar_selected__"][class*="vars_background-color-2"] {
+  background: rgba(0, 216, 255, 0.25) !important;
+  color: #00d8ff !important;
+}
+
+[class*="Sidebar_selected"][class*="vars_background-color"] *,
+[class*="Sidebar_selected"][class*="vars_background-color-2"] *,
+[class*="Sidebar_selected"][class*="vars_hover-background-color"] *,
+[class*="Sidebar_selected"][class*="vars_hover-background-color-2"] *,
+[class*="Sidebar_selected__"][class*="vars_background-color"] *,
+[class*="Sidebar_selected__"][class*="vars_background-color-2"] * {
+  color: #00d8ff !important;
+}
+
+/* 侧边栏内的链接 */
+[class*="Sidebar"] a,
+[class*="sidebar"] a,
+aside a {
+  color: rgba(255, 255, 255, 0.8) !important;
+  text-decoration: none !important;
+}
+
+[class*="Sidebar"] a:hover,
+[class*="sidebar"] a:hover,
+aside a:hover {
+  color: #00d8ff !important;
+}
+
+/* 侧边栏内的链接内的所有元素 */
+[class*="Sidebar"] a *,
+[class*="sidebar"] a *,
+aside a * {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+[class*="Sidebar"] a:hover *,
+[class*="sidebar"] a:hover *,
+aside a:hover * {
+  color: #00d8ff !important;
+}
+
+/* 强制侧边栏内所有文本可见 - 最高优先级 */
+aside *,
+[class*="Sidebar"] *,
+[class*="sidebar"] * {
+  color: inherit;
+}
+
+/* 侧边栏内的文本元素强制白色 */
+aside div,
+aside span,
+aside p,
+aside label,
+[class*="Sidebar"] div,
+[class*="Sidebar"] span,
+[class*="Sidebar"] p,
+[class*="Sidebar"] label,
+[class*="sidebar"] div,
+[class*="sidebar"] span,
+[class*="sidebar"] p,
+[class*="sidebar"] label {
+  color: #ffffff !important;
+}
+
+/* 侧边栏内的按钮和链接文本 */
+aside button,
+aside a,
+[class*="Sidebar"] button,
+[class*="Sidebar"] a,
+[class*="sidebar"] button,
+[class*="sidebar"] a {
+  color: #ffffff !important;
+}
+
+/* 特别针对侧边栏项目 - 最高优先级，确保文字可见 */
+[class*="Sidebar_item"],
+[class*="Sidebar_item__"] {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+[class*="Sidebar_item"] *,
+[class*="Sidebar_item__"] *,
+[class*="Sidebar_item"] > *,
+[class*="Sidebar_item__"] > * {
+  color: #ffffff !important;
+}
+
+/* 选中状态的侧边栏项目 */
+[class*="Sidebar_selected"],
+[class*="Sidebar_selected__"] {
+  color: #00d8ff !important;
+  background: rgba(0, 216, 255, 0.25) !important;
+}
+
+[class*="Sidebar_selected"] *,
+[class*="Sidebar_selected__"] *,
+[class*="Sidebar_selected"] > *,
+[class*="Sidebar_selected__"] > * {
+  color: #00d8ff !important;
+}
+
+/* role="button" 的侧边栏项目 */
+[role="button"][class*="Sidebar_item"],
+[role="button"][class*="Sidebar_item__"] {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+[role="button"][class*="Sidebar_item"] *,
+[role="button"][class*="Sidebar_item__"] * {
+  color: #ffffff !important;
+}
+
+[role="button"][class*="Sidebar_selected"],
+[role="button"][class*="Sidebar_selected__"] {
+  color: #00d8ff !important;
+  background: rgba(0, 216, 255, 0.25) !important;
+}
+
+[role="button"][class*="Sidebar_selected"] *,
+[role="button"][class*="Sidebar_selected__"] * {
+  color: #00d8ff !important;
+}
+
+/* 特别针对role="button"的侧边栏项目 */
+[class*="Sidebar"] [role="button"],
+[class*="sidebar"] [role="button"],
+aside [role="button"] {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+[class*="Sidebar"] [role="button"]:hover,
+[class*="sidebar"] [role="button"]:hover,
+aside [role="button"]:hover {
+  background: rgba(0, 216, 255, 0.15) !important;
+  color: #00d8ff !important;
+}
+
+[class*="Sidebar"] [role="button"] *,
+[class*="sidebar"] [role="button"] *,
+aside [role="button"] * {
+  color: inherit !important;
+}
+
+/* 侧边栏标题 */
+[class*="SidebarHeader"],
+[class*="sidebar-header"] {
+  color: #ffffff !important;
+}
+
+[class*="SidebarHeader"] *,
+[class*="sidebar-header"] * {
+  color: #ffffff !important;
+}
+
+/* 标签页赛博朋克样式 */
+[class*="tab"],
+[class*="Tab"] {
+  border-bottom: 2px solid rgba(0, 216, 255, 0.3) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  transition: all 0.3s ease;
+}
+
+[class*="tab"]:hover,
+[class*="Tab"]:hover {
+  color: #00d8ff !important;
+  border-bottom-color: rgba(0, 216, 255, 0.6) !important;
+}
+
+[class*="tab"][aria-selected="true"],
+[class*="Tab"][aria-selected="true"] {
+  color: #00d8ff !important;
+  border-bottom-color: #00d8ff !important;
+  text-shadow: 0 0 10px rgba(0, 216, 255, 0.8);
+}
+
+/* 加载动画赛博朋克样式 */
+[class*="loading"],
+[class*="Loading"],
+.loading {
+  border-color: rgba(0, 216, 255, 0.3) !important;
+  border-top-color: #00d8ff !important;
+  box-shadow: 0 0 20px rgba(0, 216, 255, 0.5) !important;
+}
+
+/* 工具提示赛博朋克样式 */
+[class*="tooltip"],
+[class*="Tooltip"],
+.tooltip {
+  background: rgba(0, 0, 0, 0.9) !important;
+  border: 1px solid rgba(0, 216, 255, 0.6) !important;
+  color: #00d8ff !important;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    0 0 15px rgba(0, 216, 255, 0.4) !important;
+  text-shadow: 0 0 8px rgba(0, 216, 255, 0.6);
+}
+
+/* 模态框赛博朋克样式 */
+[class*="modal"],
+[class*="Modal"],
+.modal {
+  background: rgba(0, 0, 0, 0.9) !important;
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(0, 216, 255, 0.6) !important;
+  border-radius: 8px !important;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.8),
+    0 0 40px rgba(0, 216, 255, 0.4),
+    inset 0 0 20px rgba(0, 216, 255, 0.1) !important;
+  position: relative;
+}
+
+/* 模态框发光边框效果 */
+[class*="modal"]::before,
+[class*="Modal"]::before,
+.modal::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, 
+    rgba(0, 216, 255, 0.8),
+    rgba(157, 0, 255, 0.8),
+    rgba(0, 216, 255, 0.8));
+  border-radius: 8px;
+  z-index: -1;
+  opacity: 0.6;
+  animation: borderGlow 3s ease-in-out infinite;
+  filter: blur(4px);
+}
+
+@keyframes borderGlow {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Dialog 组件赛博朋克样式 */
+[class*="Dialog"],
+[class*="dialog"],
+[class*="Dialog_dialog"],
+[class*="AlertDialog_dialog"],
+[class*="ConfirmationDialog_dialog"] {
+  background: rgba(0, 0, 0, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(0, 216, 255, 0.6) !important;
+  border-radius: 8px !important;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.9),
+    0 0 50px rgba(0, 216, 255, 0.5),
+    inset 0 0 30px rgba(0, 216, 255, 0.1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dialog 发光边框 */
+[class*="Dialog"]::before,
+[class*="dialog"]::before,
+[class*="Dialog_dialog"]::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, 
+    rgba(0, 216, 255, 0.8) 0%,
+    rgba(157, 0, 255, 0.8) 50%,
+    rgba(0, 216, 255, 0.8) 100%);
+  border-radius: 8px;
+  z-index: -1;
+  opacity: 0.7;
+  animation: dialogBorderGlow 4s ease-in-out infinite;
+  filter: blur(3px);
+}
+
+@keyframes dialogBorderGlow {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.01);
+  }
+}
+
+/* Dialog sheet 变体（侧边栏式）- 强制覆盖 border: 0，使用最高优先级 */
+[class*="Dialog"][class*="sheet"],
+[class*="Dialog_sheet"],
+.Dialog_dialog__NjJlM.Dialog_sheet__ZjQ1M,
+div[class*="Dialog_dialog"][class*="Dialog_sheet"],
+div[class*="Dialog_dialog"][class*="sheet"] {
+  border: 2px solid rgba(0, 216, 255, 0.8) !important;
+  border-left: 4px solid rgba(0, 216, 255, 0.9) !important;
+  border-top: 2px solid rgba(0, 216, 255, 0.8) !important;
+  border-right: 2px solid rgba(0, 216, 255, 0.8) !important;
+  border-bottom: 2px solid rgba(0, 216, 255, 0.8) !important;
+  border-radius: 8px !important;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.9),
+    0 0 50px rgba(0, 216, 255, 0.5),
+    -4px 0 30px rgba(0, 216, 255, 0.4),
+    inset 0 0 30px rgba(0, 216, 255, 0.1),
+    inset -2px 0 15px rgba(0, 216, 255, 0.15) !important;
+  position: relative;
+  background: rgba(0, 0, 0, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+/* Dialog sheet 发光边框 */
+[class*="Dialog"][class*="sheet"]::before,
+[class*="Dialog_sheet"]::before,
+.Dialog_dialog__NjJlM.Dialog_sheet__ZjQ1M::before,
+div[class*="Dialog_dialog"][class*="Dialog_sheet"]::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -4px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(90deg, 
+    rgba(0, 216, 255, 0.9) 0%,
+    rgba(0, 216, 255, 0.6) 10%,
+    rgba(157, 0, 255, 0.6) 50%,
+    rgba(0, 216, 255, 0.6) 90%,
+    rgba(0, 216, 255, 0.9) 100%);
+  border-radius: 8px;
+  z-index: -1;
+  opacity: 0.8;
+  animation: sheetBorderGlow 3s ease-in-out infinite;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+@keyframes sheetBorderGlow {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Modal overlay 背景 */
+[class*="Modal_overlay"],
+[class*="Modal_modal"] {
+  backdrop-filter: blur(8px);
+}
+
+/* Modal 容器内的 Dialog - 确保边框可见 */
+[class*="Modal_modal"] [class*="Dialog"],
+[class*="Modal_modal"] [class*="Dialog_dialog"],
+[class*="Modal_modal"] > [class*="Dialog"],
+[class*="Modal_modal"] > div > [class*="Dialog"] {
+  border: 2px solid rgba(0, 216, 255, 0.8) !important;
+  border-radius: 8px !important;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.9),
+    0 0 50px rgba(0, 216, 255, 0.5),
+    inset 0 0 30px rgba(0, 216, 255, 0.1) !important;
+}
+
+/* Modal bottom 放置的 Dialog sheet - 特殊处理 */
+[class*="Modal_modal"][class*="bottom"] [class*="Dialog"],
+[class*="Modal_modal"][class*="bottom"] [class*="Dialog_dialog"],
+[class*="Modal_modal"][class*="bottom"] [class*="Dialog"][class*="sheet"],
+[class*="Modal_modal"][class*="bottom"] [class*="Dialog_dialog"][class*="Dialog_sheet"] {
+  border: 2px solid rgba(0, 216, 255, 0.8) !important;
+  border-top: 3px solid rgba(0, 216, 255, 0.9) !important;
+  border-left: 2px solid rgba(0, 216, 255, 0.8) !important;
+  border-right: 2px solid rgba(0, 216, 255, 0.8) !important;
+  border-bottom: 2px solid rgba(0, 216, 255, 0.8) !important;
+  border-radius: 8px 8px 0 0 !important;
+  box-shadow: 
+    0 -20px 60px rgba(0, 0, 0, 0.9),
+    0 0 50px rgba(0, 216, 255, 0.5),
+    0 -4px 30px rgba(0, 216, 255, 0.4),
+    inset 0 0 30px rgba(0, 216, 255, 0.1) !important;
+}
+
+/* 确保 Dialog 内容可见 */
+[class*="Dialog"] *,
+[class*="dialog"] * {
+  color: #ffffff !important;
+}
+
+/* Dialog 标题样式 */
+[class*="Dialog_title"],
+[class*="AlertDialog_title"],
+[class*="ConfirmationDialog_title"] {
+  color: #00d8ff !important;
+  text-shadow: 
+    0 0 10px rgba(0, 216, 255, 0.8),
+    0 0 20px rgba(0, 216, 255, 0.4) !important;
+  border-bottom: 1px solid rgba(0, 216, 255, 0.3) !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 16px !important;
+}
+
+/* 进度条赛博朋克样式 */
+[class*="progress"],
+[class*="Progress"],
+.progress {
+  background: rgba(0, 0, 0, 0.5) !important;
+  border: 1px solid rgba(0, 216, 255, 0.3) !important;
+}
+
+[class*="progress"] > [class*="bar"],
+[class*="Progress"] > [class*="bar"],
+.progress > .bar {
+  background: linear-gradient(90deg, #00d8ff 0%, #9d00ff 100%) !important;
+  box-shadow: 
+    0 0 10px rgba(0, 216, 255, 0.6),
+    inset 0 0 5px rgba(255, 255, 255, 0.2) !important;
+}
+
+/* 徽章赛博朋克样式 */
+[class*="badge"],
+[class*="Badge"],
+.badge {
+  background: rgba(0, 216, 255, 0.2) !important;
+  border: 1px solid rgba(0, 216, 255, 0.5) !important;
+  color: #00d8ff !important;
+  text-shadow: 0 0 8px rgba(0, 216, 255, 0.6);
+  box-shadow: 0 0 10px rgba(0, 216, 255, 0.3) !important;
+}
+
+/* 分割线赛博朋克样式 */
+hr {
+  border: none;
+  border-top: 1px solid rgba(0, 216, 255, 0.3);
+  box-shadow: 0 0 10px rgba(0, 216, 255, 0.3);
+}
+
+/* 选择框赛博朋克样式 */
+::selection {
+  background: rgba(0, 216, 255, 0.3);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: rgba(0, 216, 255, 0.3);
+  color: #ffffff;
+}
+
+/* 动画关键帧 */
+@keyframes cyberpunk-glow {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(0, 216, 255, 0.5),
+      0 0 40px rgba(0, 216, 255, 0.3);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px rgba(0, 216, 255, 0.8),
+      0 0 60px rgba(0, 216, 255, 0.5);
+  }
+}
+
+@keyframes cyberpunk-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+/* 图表容器赛博朋克样式 */
+[class*="chart"],
+[class*="Chart"],
+.chart {
+  background: rgba(0, 0, 0, 0.5) !important;
+  border: 1px solid rgba(0, 216, 255, 0.3) !important;
+  border-radius: 8px !important;
+  padding: 20px !important;
+}
+
+/* 指标卡片赛博朋克样式 */
+[class*="metric"],
+[class*="Metric"],
+.metric {
+  background: rgba(0, 0, 0, 0.6) !important;
+  border: 1px solid rgba(0, 216, 255, 0.3) !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  transition: all 0.3s ease !important;
+}
+
+[class*="metric"]:hover,
+[class*="Metric"]:hover,
+.metric:hover {
+  border-color: rgba(0, 216, 255, 0.6) !important;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(0, 216, 255, 0.3) !important;
+  transform: translateY(-2px);
+}
+
+/* 面板赛博朋克样式 */
+[class*="panel"],
+[class*="Panel"],
+.panel {
+  background: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 216, 255, 0.3) !important;
+  border-radius: 8px !important;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(0, 216, 255, 0.2) !important;
+}
+
+/* Box组件赛博朋克样式 - 针对 @umami/react-zen */
+[class*="vars_display-flex"],
+[class*="vars_background-color"],
+div[class*="vars_"],
+[class*="vars_"] {
+  color: #ffffff !important;
+}
+
+/* Box组件带边框和背景的样式 */
+[class*="vars_border"][class*="true"],
+[class*="vars_border-radius"],
+[class*="vars_background-color"][class*="true"],
+div[class*="vars_border"],
+div[class*="vars_background-color"] {
+  background: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 216, 255, 0.3) !important;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    0 0 15px rgba(0, 216, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+/* 确保Box内的所有文本可见 */
+[class*="vars_"] *,
+[class*="vars_"] p,
+[class*="vars_"] span,
+[class*="vars_"] div,
+[class*="vars_"] label,
+[class*="vars_"] a,
+[class*="vars_"] button {
+  color: #ffffff !important;
+}
+
+/* Box组件内的文本元素 */
+[class*="vars_"] > *,
+[class*="vars_"] > p,
+[class*="vars_"] > span,
+[class*="vars_"] > div {
+  color: #ffffff !important;
+}
+
+/* Box组件悬停效果 */
+[class*="vars_"]:hover {
+  border-color: rgba(0, 216, 255, 0.6) !important;
+  box-shadow: 
+    0 6px 25px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(0, 216, 255, 0.3) !important;
+}
+
+/* 特别针对带padding和border的Box */
+[class*="vars_padding"],
+[class*="vars_padding-x"],
+[class*="vars_padding-y"] {
+  color: #ffffff !important;
+}
+
+/* 确保所有flex容器内的文本可见 */
+[class*="vars_flex-direction-row"],
+[class*="vars_flex-direction-column"],
+[class*="vars_align-items"],
+[class*="vars_gap"] {
+  color: #ffffff !important;
+}
+
+[class*="vars_flex-direction-row"] *,
+[class*="vars_flex-direction-column"] *,
+[class*="vars_align-items"] *,
+[class*="vars_gap"] * {
+  color: #ffffff !important;
+}
+
+/* 数据表格行悬停效果 */
+tbody tr {
+  transition: all 0.2s ease;
+}
+
+tbody tr:hover {
+  background: rgba(0, 216, 255, 0.1) !important;
+  box-shadow: inset 0 0 10px rgba(0, 216, 255, 0.1) !important;
+}
+
+/* 图标赛博朋克样式 */
+svg {
+  filter: drop-shadow(0 0 3px rgba(0, 216, 255, 0.5));
+  transition: filter 0.3s ease;
+}
+
+svg:hover {
+  filter: drop-shadow(0 0 6px rgba(0, 216, 255, 0.8));
+}
+
+/* 下拉菜单赛博朋克样式 */
+[class*="dropdown"],
+[class*="Dropdown"],
+.dropdown,
+[role="menu"],
+[role="listbox"] {
+  background: rgba(0, 0, 0, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 216, 255, 0.5) !important;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(0, 216, 255, 0.4) !important;
+}
+
+[class*="dropdown"] [class*="item"]:hover,
+[class*="Dropdown"] [class*="item"]:hover,
+.dropdown [class*="item"]:hover,
+[role="menuitem"]:hover,
+[role="option"]:hover {
+  background: rgba(0, 216, 255, 0.2) !important;
+  color: #00d8ff !important;
+}
+
+/* 开关/切换按钮赛博朋克样式 */
+[class*="switch"],
+[class*="Switch"],
+.switch,
+[role="switch"] {
+  background: rgba(0, 0, 0, 0.5) !important;
+  border: 1px solid rgba(0, 216, 255, 0.3) !important;
+}
+
+[class*="switch"][aria-checked="true"],
+[class*="Switch"][aria-checked="true"],
+.switch[aria-checked="true"],
+[role="switch"][aria-checked="true"] {
+  background: linear-gradient(135deg, #00d8ff 0%, #9d00ff 100%) !important;
+  border-color: rgba(0, 216, 255, 0.8) !important;
+  box-shadow: 0 0 15px rgba(0, 216, 255, 0.5) !important;
+}
+
+/* 通用文本可见性规则 - 确保所有文本在深色背景下可见 */
+/* 注意：侧边栏内的元素有专门规则，这里不覆盖 */
+div:not([class*="Sidebar"]):not([class*="sidebar"]):not(aside *),
+span:not([class*="Sidebar"] *):not([class*="sidebar"] *):not(aside *),
+p:not([class*="Sidebar"] *):not([class*="sidebar"] *):not(aside *),
+label:not([class*="Sidebar"] *):not([class*="sidebar"] *):not(aside *),
+li:not([class*="Sidebar"] *):not([class*="sidebar"] *):not(aside *),
+td:not([class*="Sidebar"] *):not([class*="sidebar"] *):not(aside *),
+th:not([class*="Sidebar"] *):not([class*="sidebar"] *):not(aside *),
+button:not([class*="Sidebar"] *):not([class*="sidebar"] *):not(aside *) {
+  color: #ffffff !important;
+}
+
+/* 特别处理可能被覆盖的文本颜色 */
+[style*="color"] {
+  color: #ffffff !important;
+}
+
+/* 处理使用CSS变量的文本颜色 */
+[style*="--font-color"],
+[style*="--text-color"] {
+  color: #ffffff !important;
+}
+
+/* 列表项文本 */
+ul li, ol li {
+  color: #ffffff !important;
+}
+
+/* 表格单元格文本 */
+table td, table th {
+  color: #ffffff !important;
+}
+
+/* 表单标签 */
+form label, label {
+  color: #ffffff !important;
+}
+
+/* 响应式调整 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
