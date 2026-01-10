@@ -1,6 +1,6 @@
-import { SideMenu } from '@/components/common/SideMenu';
-import { useMessages, useNavigation } from '@/components/hooks';
-import { Globe, User, Users } from '@/components/icons';
+import { SideMenu } from "@/components/common/SideMenu";
+import { useMessages, useNavigation } from "@/components/hooks";
+import { Globe, User, Users } from "@/components/icons";
 
 export function AdminNav({ onItemClick }: { onItemClick?: () => void }) {
   const { formatMessage, labels } = useMessages();
@@ -11,21 +11,21 @@ export function AdminNav({ onItemClick }: { onItemClick?: () => void }) {
       label: formatMessage(labels.manage),
       items: [
         {
-          id: 'users',
+          id: "users",
           label: formatMessage(labels.users),
-          path: '/admin/users',
+          path: "/admin/users",
           icon: <User />,
         },
         {
-          id: 'websites',
+          id: "websites",
           label: formatMessage(labels.websites),
-          path: '/admin/websites',
+          path: "/admin/websites",
           icon: <Globe />,
         },
         {
-          id: 'teams',
+          id: "teams",
           label: formatMessage(labels.teams),
-          path: '/admin/teams',
+          path: "/admin/teams",
           icon: <Users />,
         },
       ],
@@ -33,7 +33,7 @@ export function AdminNav({ onItemClick }: { onItemClick?: () => void }) {
   ];
 
   const selectedKey = items
-    .flatMap(e => e.items)
+    .flatMap((e) => e.items)
     ?.find(({ path }) => path && pathname.startsWith(path))?.id;
 
   return (

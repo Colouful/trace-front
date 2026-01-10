@@ -6,47 +6,51 @@ import {
   type SidebarProps,
   SidebarSection,
   ThemeButton,
-} from '@umami/react-zen';
-import { Link } from 'react-router-dom';
-import type { Key } from 'react';
-import { useGlobalState, useMessages, useNavigation } from '@/components/hooks';
-import { Globe, Grid2x2, LinkIcon, PanelLeft } from '@/components/icons';
-import { LanguageButton } from '@/components/input/LanguageButton';
-import { NavButton } from '@/components/input/NavButton';
-import { PanelButton } from '@/components/input/PanelButton';
-import { Logo } from '@/components/svg';
-import { APP_NAME } from '@/lib/constants';
+} from "@umami/react-zen";
+import { Link } from "react-router-dom";
+import type { Key } from "react";
+import { useGlobalState, useMessages, useNavigation } from "@/components/hooks";
+import { Globe, Grid2x2, LinkIcon, PanelLeft } from "@/components/icons";
+import { LanguageButton } from "@/components/input/LanguageButton";
+import { NavButton } from "@/components/input/NavButton";
+import { PanelButton } from "@/components/input/PanelButton";
+import { Logo } from "@/components/svg";
+import { APP_NAME } from "@/lib/constants";
 
 export function SideNav(props: SidebarProps) {
   const { formatMessage, labels } = useMessages();
   const { pathname, renderUrl, websiteId, router } = useNavigation();
-  const [isCollapsed, setIsCollapsed] = useGlobalState('sidenav-collapsed');
+  const [isCollapsed, setIsCollapsed] = useGlobalState("sidenav-collapsed");
 
-  const hasNav = !!(websiteId || pathname.startsWith('/admin') || pathname.includes('/settings'));
+  const hasNav = !!(
+    websiteId ||
+    pathname.startsWith("/admin") ||
+    pathname.includes("/settings")
+  );
 
   const links = [
     {
-      id: 'websites',
+      id: "websites",
       label: formatMessage(labels.websites),
-      path: '/websites',
+      path: "/websites",
       icon: <Globe />,
     },
-    {
-      id: 'links',
-      label: formatMessage(labels.links),
-      path: '/links',
-      icon: <LinkIcon />,
-    },
-    {
-      id: 'pixels',
-      label: formatMessage(labels.pixels),
-      path: '/pixels',
-      icon: <Grid2x2 />,
-    },
+    // {
+    //   id: "links",
+    //   label: formatMessage(labels.links),
+    //   path: "/links",
+    //   icon: <LinkIcon />,
+    // },
+    // {
+    //   id: "pixels",
+    //   label: formatMessage(labels.pixels),
+    //   path: "/pixels",
+    //   icon: <Grid2x2 />,
+    // },
   ];
 
   const handleSelect = (id: Key) => {
-    router.push(id === 'user' ? '/websites' : `/teams/${id}/websites`);
+    router.push(id === "user" ? "/websites" : `/teams/${id}/websites`);
   };
 
   return (
@@ -79,8 +83,8 @@ export function SideNav(props: SidebarProps) {
       </SidebarSection>
       <SidebarSection justifyContent="flex-start">
         <Row wrap="wrap">
-          <LanguageButton />
-          <ThemeButton />
+          {/* <LanguageButton />
+          <ThemeButton /> */}
         </Row>
       </SidebarSection>
     </Sidebar>
