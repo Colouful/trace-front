@@ -80,6 +80,9 @@ importers:
       react:
         specifier: ^19.2.3
         version: 19.2.3
+      react-aria-components:
+        specifier: ^1.14.0
+        version: 1.14.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       react-dom:
         specifier: ^19.2.3
         version: 19.2.3(react@19.2.3)
