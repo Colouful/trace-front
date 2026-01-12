@@ -21,7 +21,8 @@ export interface WorldMapProps extends ColumnProps {
 export function WorldMap({ websiteId, data, ...props }: WorldMapProps) {
   const [tooltip, setTooltipPopup] = useState();
   const { theme } = useTheme();
-  const { colors } = getThemeColors(theme);
+  // 确保 theme 是有效的值，getThemeColors 会处理默认值
+  const { colors } = getThemeColors(theme || 'dark');
   const { locale } = useLocale();
   const { formatMessage, labels } = useMessages();
   const { countryNames } = useCountryNames(locale);

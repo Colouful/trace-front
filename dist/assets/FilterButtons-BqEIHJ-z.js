@@ -1,1 +1,0 @@
-import{r as p,j as s,aM as u,aN as x,aO as n}from"./index-DdzPvrH9.js";function m({items:r,value:a,onChange:t}){const[l,o]=p.useState(a),c=e=>{o(e),t==null||t(e)};return s.jsx(u,{children:s.jsx(x,{value:[l],onChange:e=>c(e[0]),disallowEmptySelection:!0,"aria-label":"筛选选项",children:r.map(({id:e,label:i})=>s.jsx(n,{id:e,children:i},e))})})}export{m as F};
