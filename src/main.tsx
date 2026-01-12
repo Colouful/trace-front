@@ -11,7 +11,7 @@ import "@fontsource/inter/700.css";
 import "@umami/react-zen/styles.css";
 import "./styles/global.css";
 import "./styles/variables.css";
-import "./styles/cyberpunk.css";
+// import "./styles/cyberpunk.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

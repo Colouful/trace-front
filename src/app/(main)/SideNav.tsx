@@ -83,8 +83,8 @@ export function SideNav(props: SidebarProps) {
       </SidebarSection>
       <SidebarSection justifyContent="flex-start">
         <Row wrap="wrap">
-          {/* <LanguageButton />
-          <ThemeButton /> */}
+          <LanguageButton />
+          <ThemeButton />
         </Row>
       </SidebarSection>
     </Sidebar>
