@@ -1,0 +1,1 @@
+import{i as u,f as a}from"./index-DxoIsqpQ.js";function n(e){const{get:s,useQuery:r}=u(),{modified:t}=a("teams");return r({queryKey:["teams",{userId:e,modified:t}],queryFn:()=>s(`/users/${e}/teams`),enabled:!!e})}export{n as u};
