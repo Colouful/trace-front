@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useApi } from '@/components/hooks';
 import { setUser } from '@/store/app';
+import { DEFAULT_THEME } from '@/lib/constants';
 
 export function LoginPage() {
   const [searchParams] = useSearchParams();
@@ -28,6 +29,12 @@ export function LoginPage() {
 
       // 保存 token
       localStorage.setItem('umami.auth', JSON.stringify(token));
+
+      // 确保登录后使用默认深色主题（如果还没有设置主题）
+      if (!localStorage.getItem("zen.theme")) {
+        localStorage.setItem("zen.theme", JSON.stringify(DEFAULT_THEME));
+        document.documentElement.setAttribute("data-theme", DEFAULT_THEME);
+      }
 
       // 保存用户信息
       setUser(userInfo);

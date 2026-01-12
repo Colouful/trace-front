@@ -1,5 +1,5 @@
 import { colord } from 'colord';
-import { THEME_COLORS } from '@/lib/constants';
+import { THEME_COLORS, DEFAULT_THEME } from '@/lib/constants';
 
 export function hex6(str: string) {
   let h = 0x811c9dc5; // FNV-1a 32-bit offset
@@ -56,8 +56,50 @@ export function getColor(seed: string, min: number = 0, max: number = 255) {
 }
 
 export function getThemeColors(theme: string) {
-  const { primary, text, line, fill } = THEME_COLORS[theme];
-  const primaryColor = colord(THEME_COLORS[theme].primary);
+  // 验证 theme 参数，确保是有效的主题值
+  const validTheme = (theme === 'light' || theme === 'dark') ? theme : DEFAULT_THEME;
+  const themeColors = THEME_COLORS[validTheme];
+
+  // 防御性检查：如果主题配置不存在，使用默认主题
+  if (!themeColors) {
+    console.warn(`[getThemeColors] Invalid theme: ${theme}, falling back to '${DEFAULT_THEME}'`);
+    const fallbackTheme = THEME_COLORS[DEFAULT_THEME];
+    const { primary, text, line, fill } = fallbackTheme;
+    const primaryColor = colord(fallbackTheme.primary);
+
+    return {
+      colors: {
+        theme: {
+          ...fallbackTheme,
+        },
+        chart: {
+          text,
+          line,
+          views: {
+            hoverBackgroundColor: primaryColor.alpha(0.7).toRgbString(),
+            backgroundColor: primaryColor.alpha(0.4).toRgbString(),
+            borderColor: primaryColor.alpha(0.7).toRgbString(),
+            hoverBorderColor: primaryColor.toRgbString(),
+          },
+          visitors: {
+            hoverBackgroundColor: primaryColor.alpha(0.9).toRgbString(),
+            backgroundColor: primaryColor.alpha(0.6).toRgbString(),
+            borderColor: primaryColor.alpha(0.9).toRgbString(),
+            hoverBorderColor: primaryColor.toRgbString(),
+          },
+        },
+        map: {
+          baseColor: primary,
+          fillColor: fill,
+          strokeColor: primary,
+          hoverColor: primary,
+        },
+      },
+    };
+  }
+
+  const { primary, text, line, fill } = themeColors;
+  const primaryColor = colord(themeColors.primary);
 
   return {
     colors: {

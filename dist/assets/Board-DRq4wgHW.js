@@ -1,1 +1,0 @@
-import{j as r}from"./vendor-DmdAHEq_.js";import{C as o,H as n}from"./zen-vendor-vgP-mn3Y.js";function e({boardId:i}){return r.jsxs(o,{children:[r.jsx(n,{children:"Board title"}),r.jsx("div",{children:i})]})}export{e as Board};

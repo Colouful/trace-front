@@ -15,7 +15,7 @@ import { useMessages, useUpdateQuery } from "@/components/hooks";
 import { Logo } from "@/components/svg";
 import { setClientAuthToken } from "@/lib/client";
 import { setUser } from "@/store/app";
-import { APP_NAME } from "@/lib/constants";
+import { APP_NAME, DEFAULT_THEME } from "@/lib/constants";
 
 export function LoginForm() {
   const { formatMessage, labels, getErrorMessage } = useMessages();
@@ -44,6 +44,12 @@ export function LoginForm() {
 
       // 直接使用 localStorage.setItem 保存新 token
       localStorage.setItem("umami.auth", JSON.stringify(token));
+
+      // 确保登录后使用默认深色主题（如果还没有设置主题）
+      if (!localStorage.getItem("zen.theme")) {
+        localStorage.setItem("zen.theme", JSON.stringify(DEFAULT_THEME));
+        document.documentElement.setAttribute("data-theme", DEFAULT_THEME);
+      }
 
       // 等待一小段时间，确保 localStorage 已经更新
       await new Promise((resolve) => setTimeout(resolve, 100));
