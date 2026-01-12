@@ -1,11 +1,11 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { RouterProvider, ZenProvider } from '@umami/react-zen';
-import { useNavigate } from 'react-router-dom';
-import { useEffect } from 'react';
-import { IntlProvider } from 'react-intl';
-import { ErrorBoundary } from '@/components/common/ErrorBoundary';
-import { useLocale } from '@/components/hooks';
-import 'chartjs-adapter-date-fns';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { RouterProvider, ZenProvider } from "@umami/react-zen";
+import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { IntlProvider } from "react-intl";
+import { ErrorBoundary } from "@/components/common/ErrorBoundary";
+import { useLocale } from "@/components/hooks";
+import "chartjs-adapter-date-fns";
 
 const client = new QueryClient({
   defaultOptions: {
@@ -21,12 +21,16 @@ function MessagesProvider({ children }) {
   const { locale, messages, dir } = useLocale();
 
   useEffect(() => {
-    document.documentElement.setAttribute('dir', dir);
-    document.documentElement.setAttribute('lang', locale);
+    document.documentElement.setAttribute("dir", dir);
+    document.documentElement.setAttribute("lang", locale);
   }, [locale, dir]);
 
   return (
-    <IntlProvider locale={locale} messages={messages[locale]} onError={() => null}>
+    <IntlProvider
+      locale={locale}
+      messages={messages[locale]}
+      onError={() => null}
+    >
       {children}
     </IntlProvider>
   );
@@ -44,7 +48,7 @@ export function Providers({ children }) {
   }
 
   function shouldUseNativeLink(url: string) {
-    return url.startsWith('http');
+    return url.startsWith("http");
   }
 
   return (
@@ -59,4 +63,3 @@ export function Providers({ children }) {
     </ZenProvider>
   );
 }
-

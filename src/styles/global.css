@@ -1,16 +1,15 @@
-
 html,
 body {
   font-family: var(--font-family), sans-serif;
-  color: #ffffff !important;
+  color: var(--font-color);
   font-size: var(--font-size);
-  background-color: #000000;
+  background-color: var(--background-color);
   background-image: 
-    linear-gradient(0deg, rgba(0, 216, 255, 0.04) 0%, transparent 50%),
-    linear-gradient(90deg, rgba(157, 0, 255, 0.04) 0%, transparent 50%),
-    radial-gradient(circle at 20% 50%, rgba(0, 216, 255, 0.06) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(255, 0, 128, 0.06) 0%, transparent 50%),
-    radial-gradient(circle at 50% 20%, rgba(157, 0, 255, 0.03) 0%, transparent 40%);
+    var(--bg-gradient-1),
+    var(--bg-gradient-2),
+    var(--bg-gradient-3),
+    var(--bg-gradient-4),
+    var(--bg-gradient-5);
   background-size: 100% 100%, 100% 100%, 200% 200%, 200% 200%, 300% 300%;
   background-attachment: fixed;
   background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
@@ -30,23 +29,23 @@ body {
   }
 }
 
-/* 确保所有文本默认可见 - 强制白色 */
+/* 确保所有文本默认使用主题颜色 */
 * {
-  color: #ffffff !important;
+  color: var(--font-color);
 }
 
-/* 所有文本元素默认白色 */
+/* 所有文本元素使用主题颜色 */
 p, span, div, label, li, td, th, h1, h2, h3, h4, h5, h6, button, a, input, textarea, select {
-  color: #ffffff !important;
+  color: var(--font-color);
 }
 
 /* 链接特殊处理 */
 a {
-  color: #00d8ff !important;
+  color: var(--primary-color);
 }
 
 a:hover {
-  color: #ffffff !important;
+  color: var(--font-color);
 }
 
 /* 赛博朋克网格背景效果 - 增强版 */
@@ -58,10 +57,10 @@ body::before {
   width: 100%;
   height: 100%;
   background-image: 
-    linear-gradient(rgba(0, 216, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 216, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(rgba(157, 0, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(157, 0, 255, 0.02) 1px, transparent 1px);
+    linear-gradient(var(--grid-color-1) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color-1) 1px, transparent 1px),
+    linear-gradient(var(--grid-color-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color-2) 1px, transparent 1px);
   background-size: 50px 50px, 50px 50px, 100px 100px, 100px 100px;
   pointer-events: none;
   z-index: 0;
@@ -88,16 +87,16 @@ body::after {
   height: 3px;
   background: linear-gradient(90deg, 
     transparent 0%,
-    rgba(0, 216, 255, 0.3) 30%,
-    rgba(0, 216, 255, 0.8) 50%,
-    rgba(0, 216, 255, 0.3) 70%,
+    var(--scanline-color) 30%,
+    var(--scanline-color-strong) 50%,
+    var(--scanline-color) 70%,
     transparent 100%);
   animation: scanline 10s linear infinite;
   pointer-events: none;
   z-index: 9999;
   box-shadow: 
-    0 0 15px rgba(0, 216, 255, 0.6),
-    0 0 30px rgba(0, 216, 255, 0.4);
+    0 0 15px var(--scanline-color-strong),
+    0 0 30px var(--scanline-color);
   filter: blur(1px);
 }
 
@@ -119,7 +118,7 @@ html[style*="padding-right"] {
 a,
 a:active,
 a:hover {
-  color: #00d8ff !important;
+  color: var(--primary-color);
   text-decoration: none;
 }
 
@@ -130,35 +129,54 @@ a:hover {
 
 ::-webkit-scrollbar-track {
   border: 4px solid rgba(0, 0, 0, 0);
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: var(--scrollbar-track-bg);
   background-clip: padding-box;
-  border-left: 1px solid rgba(0, 216, 255, 0.2);
+  border-left: 1px solid var(--cyber-border);
 }
 
 ::-webkit-scrollbar-thumb {
   border: 3px solid rgba(0, 0, 0, 0);
-  background: linear-gradient(180deg, 
-    rgba(0, 216, 255, 0.6) 0%,
-    rgba(157, 0, 255, 0.6) 50%,
-    rgba(0, 216, 255, 0.6) 100%);
+  background: var(--scrollbar-thumb-gradient);
   border-radius: 6px;
   background-clip: padding-box;
   box-shadow: 
-    0 0 10px rgba(0, 216, 255, 0.5),
-    inset 0 0 5px rgba(0, 216, 255, 0.3);
+    0 0 10px var(--scanline-color),
+    inset 0 0 5px var(--scanline-color);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, 
-    rgba(0, 216, 255, 0.8) 0%,
-    rgba(157, 0, 255, 0.8) 50%,
-    rgba(0, 216, 255, 0.8) 100%);
+  background: var(--scrollbar-thumb-hover-gradient);
   box-shadow: 
-    0 0 15px rgba(0, 216, 255, 0.8),
-    inset 0 0 8px rgba(0, 216, 255, 0.5);
+    0 0 15px var(--scanline-color-strong),
+    inset 0 0 8px var(--scanline-color-strong);
 }
 
-
 .textPrimary {
-  color: #00d8ff !important;
+  color: var(--primary-color);
+}
+
+/* Tooltip/Popover 全局样式 - 支持主题切换 */
+.bg-popover {
+  background-color: var(--popover-bg, var(--tooltip-bg, rgba(0, 0, 0, 0.9))) !important;
+}
+
+.text-popover-foreground {
+  color: var(--popover-foreground, var(--tooltip-text, #00d8ff)) !important;
+}
+
+/* Radix UI Tooltip 样式 */
+[data-radix-tooltip-content] {
+  background-color: var(--tooltip-bg, rgba(0, 0, 0, 0.9)) !important;
+  border-color: var(--tooltip-border, rgba(0, 216, 255, 0.6)) !important;
+  color: var(--tooltip-text, #00d8ff) !important;
+  box-shadow: var(--tooltip-shadow, 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 216, 255, 0.4)) !important;
+}
+
+/* @umami/react-zen FloatingTooltip 样式 */
+[class*="FloatingTooltip"],
+[class*="floating-tooltip"] {
+  background-color: var(--tooltip-bg, rgba(0, 0, 0, 0.9)) !important;
+  border-color: var(--tooltip-border, rgba(0, 216, 255, 0.6)) !important;
+  color: var(--tooltip-text, #00d8ff) !important;
+  box-shadow: var(--tooltip-shadow, 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 216, 255, 0.4)) !important;
 }

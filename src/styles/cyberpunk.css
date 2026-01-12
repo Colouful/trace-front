@@ -92,34 +92,34 @@
    文本可见性修复 - 最高优先级（整合自text-fix.css）
    ============================================ */
 
-/* 全局强制白色文字 - 确保所有文本可见 */
+/* 全局强制使用主题文字颜色 - 确保所有文本可见 */
 * {
-  color: #ffffff !important;
+  color: var(--font-color) !important;
 }
 
-/* 链接使用青色 */
+/* 链接使用主色调 */
 a, a:link, a:visited {
-  color: #00d8ff !important;
+  color: var(--primary-color) !important;
 }
 
 a:hover, a:active {
-  color: #ffffff !important;
-  text-shadow: 0 0 8px rgba(0, 216, 255, 0.8) !important;
+  color: var(--font-color) !important;
+  text-shadow: var(--cyber-glow-weak) !important;
 }
 
-/* 标题使用青色 */
+/* 标题使用主色调 */
 h1, h2, h3, h4, h5, h6 {
-  color: #00d8ff !important;
+  color: var(--heading-color) !important;
 }
 
-/* 所有文本元素 */
+/* 所有文本元素使用主题颜色 */
 p, span, div, label, li, td, th, button, input, textarea, select, option {
-  color: #ffffff !important;
+  color: var(--font-color) !important;
 }
 
 /* 覆盖所有可能的CSS变量颜色 */
 [style*="color"] {
-  color: #ffffff !important;
+  color: var(--font-color) !important;
 }
 
 /* ============================================
@@ -129,7 +129,7 @@ p, span, div, label, li, td, th, button, input, textarea, select, option {
 [class*="Sidebar_item__"],
 div[class*="Sidebar_item"],
 div[class*="Sidebar_item__"] {
-  color: #ffffff !important;
+  color: var(--font-color) !important;
   background: transparent !important;
 }
 
@@ -137,55 +137,49 @@ div[class*="Sidebar_item__"] {
 [class*="Sidebar_item__"] *,
 div[class*="Sidebar_item"] *,
 div[class*="Sidebar_item__"] * {
-  color: #ffffff !important;
+  color: var(--font-color) !important;
 }
 
 [class*="Sidebar_selected"],
 [class*="Sidebar_selected__"],
 div[class*="Sidebar_selected"],
 div[class*="Sidebar_selected__"] {
-  color: #00d8ff !important;
-  background: rgba(0, 216, 255, 0.25) !important;
+  color: var(--primary-color) !important;
+  background: var(--highlight-color) !important;
 }
 
 [class*="Sidebar_selected"] *,
 [class*="Sidebar_selected__"] *,
 div[class*="Sidebar_selected"] *,
 div[class*="Sidebar_selected__"] * {
-  color: #00d8ff !important;
+  color: var(--primary-color) !important;
 }
 
 /* 全局文本发光效果 */
 h1, h2, h3, h4, h5, h6 {
-  text-shadow: 
-    0 0 10px rgba(0, 216, 255, 0.5),
-    0 0 20px rgba(0, 216, 255, 0.3),
-    0 0 30px rgba(0, 216, 255, 0.2);
-  color: #00d8ff !important;
+  text-shadow: var(--cyber-glow-medium);
+  color: var(--heading-color) !important;
 }
 
 /* 确保所有文本元素可见 - 已整合到上方 */
 
-/* 次要文本使用青色 */
+/* 次要文本使用主题 muted 颜色 */
 [class*="muted"],
 [data-color="muted"],
 .color-muted {
-  color: rgba(255, 255, 255, 0.7) !important;
+  color: var(--font-color-muted) !important;
 }
 
 /* 链接发光效果 */
 a {
-  color: #00d8ff;
-  text-shadow: 0 0 8px rgba(0, 216, 255, 0.6);
-  transition: all 0.3s ease;
+  color: var(--primary-color);
+  text-shadow: var(--cyber-glow-weak);
+  transition: all var(--cyber-transition-normal) ease;
 }
 
 a:hover {
-  color: #ffffff;
-  text-shadow: 
-    0 0 10px rgba(0, 216, 255, 0.8),
-    0 0 20px rgba(0, 216, 255, 0.6),
-    0 0 30px rgba(0, 216, 255, 0.4);
+  color: var(--font-color);
+  text-shadow: var(--cyber-glow-strong);
 }
 
 /* 按钮赛博朋克样式 - 增强版 */
@@ -858,17 +852,17 @@ aside [role="button"] * {
   box-shadow: 0 0 20px rgba(0, 216, 255, 0.5) !important;
 }
 
-/* 工具提示赛博朋克样式 */
+/* 工具提示赛博朋克样式 - 支持主题切换 */
 [class*="tooltip"],
 [class*="Tooltip"],
-.tooltip {
-  background: rgba(0, 0, 0, 0.9) !important;
-  border: 1px solid rgba(0, 216, 255, 0.6) !important;
-  color: #00d8ff !important;
-  box-shadow: 
-    0 4px 20px rgba(0, 0, 0, 0.5),
-    0 0 15px rgba(0, 216, 255, 0.4) !important;
-  text-shadow: 0 0 8px rgba(0, 216, 255, 0.6);
+.tooltip,
+[data-radix-tooltip-content],
+[class*="FloatingTooltip"] {
+  background: var(--tooltip-bg, rgba(0, 0, 0, 0.9)) !important;
+  border: 1px solid var(--tooltip-border, rgba(0, 216, 255, 0.6)) !important;
+  color: var(--tooltip-text, #00d8ff) !important;
+  box-shadow: var(--tooltip-shadow, 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 216, 255, 0.4)) !important;
+  text-shadow: var(--cyber-glow-weak);
 }
 
 /* 模态框赛博朋克样式 */

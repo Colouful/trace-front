@@ -1,5 +1,10 @@
-html body {
-  /* 覆盖 react-zen 的 base-color 变量 - 深色主题 */
+/* ============================================
+   主题变量定义 - 支持 light 和 dark 主题切换
+   ============================================ */
+
+/* 默认主题（dark） */
+:root {
+  /* react-zen 的 base-color 变量 - 深色主题 */
   --base-color-1: #111111;
   --base-color-2: #191919;
   --base-color-3: #222222;
@@ -11,36 +16,36 @@ html body {
   --base-color-9: #6e6e6e;
   --base-color-10: #7b7b7b;
   --base-color-11: #b4b4b4;
-  --base-color-12: #ffffff; /* 文字颜色改为白色 */
+  --base-color-12: #ffffff;
   
-  /* 覆盖 react-zen 的背景色 */
+  /* react-zen 的背景色 */
   --background-color: #000000;
   --background-color-1: #111111;
   --background-color-2: #191919;
   
-  /* 覆盖 react-zen 的文字颜色 */
-  --font-color: #ffffff !important;
-  --font-color-muted: rgba(255, 255, 255, 0.7) !important;
-  --font-color-disabled: rgba(255, 255, 255, 0.4) !important;
+  /* react-zen 的文字颜色 */
+  --font-color: #ffffff;
+  --font-color-muted: rgba(255, 255, 255, 0.7);
+  --font-color-disabled: rgba(255, 255, 255, 0.4);
   
-  /* 覆盖 react-zen 的边框颜色 */
+  /* react-zen 的边框颜色 */
   --border-color: rgba(0, 216, 255, 0.3);
   --border-color-1: rgba(0, 216, 255, 0.3);
   --border-color-2: rgba(0, 216, 255, 0.4);
   --border-color-3: rgba(0, 216, 255, 0.5);
   
-  /* 覆盖 react-zen 的标题颜色 */
+  /* react-zen 的标题颜色 */
   --heading-color: #00d8ff;
   
-  /* 覆盖 react-zen 的主色调 */
+  /* react-zen 的主色调 */
   --primary-color: #00d8ff;
   --primary-font-color: #ffffff;
   
-  /* 覆盖 react-zen 的输入框颜色 */
+  /* react-zen 的输入框颜色 */
   --input-color: rgba(0, 0, 0, 0.5);
   --input-font-color: #ffffff;
   
-  /* 覆盖 react-zen 的高亮颜色 */
+  /* react-zen 的高亮颜色 */
   --highlight-color: rgba(0, 216, 255, 0.1);
   --highlight-font-color: #ffffff;
   
@@ -67,63 +72,282 @@ html body {
   --cyber-border: rgba(0, 216, 255, 0.3);
   --cyber-border-glow: rgba(0, 216, 255, 0.6);
   
-  /* 新增：发光效果变量 */
+  /* 发光效果变量 */
   --cyber-glow-weak: 0 0 10px rgba(0, 216, 255, 0.3);
   --cyber-glow-medium: 0 0 20px rgba(0, 216, 255, 0.5);
   --cyber-glow-strong: 0 0 30px rgba(0, 216, 255, 0.8);
   --cyber-glow-intense: 0 0 40px rgba(0, 216, 255, 1);
   
-  /* 新增：阴影效果变量 */
+  /* 阴影效果变量 */
   --cyber-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
   --cyber-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
   --cyber-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
   --cyber-shadow-xl: 0 16px 64px rgba(0, 0, 0, 0.8);
   
-  /* 新增：动画时长变量 */
+  /* 动画时长变量 */
   --cyber-transition-fast: 150ms;
   --cyber-transition-normal: 300ms;
   --cyber-transition-slow: 500ms;
   
-  /* 新增：模糊效果变量 */
+  /* 模糊效果变量 */
   --cyber-blur-sm: blur(4px);
   --cyber-blur-md: blur(10px);
   --cyber-blur-lg: blur(20px);
   
-  /* 新增：渐变变量 */
+  /* 渐变变量 */
   --cyber-gradient-primary: linear-gradient(135deg, #00d8ff 0%, #9d00ff 100%);
   --cyber-gradient-secondary: linear-gradient(135deg, #9d00ff 0%, #ff0080 100%);
   --cyber-gradient-glow: linear-gradient(90deg, transparent, rgba(0, 216, 255, 0.3), transparent);
+  
+  /* 背景渐变变量 */
+  --bg-gradient-1: linear-gradient(0deg, rgba(0, 216, 255, 0.04) 0%, transparent 50%);
+  --bg-gradient-2: linear-gradient(90deg, rgba(157, 0, 255, 0.04) 0%, transparent 50%);
+  --bg-gradient-3: radial-gradient(circle at 20% 50%, rgba(0, 216, 255, 0.06) 0%, transparent 50%);
+  --bg-gradient-4: radial-gradient(circle at 80% 80%, rgba(255, 0, 128, 0.06) 0%, transparent 50%);
+  --bg-gradient-5: radial-gradient(circle at 50% 20%, rgba(157, 0, 255, 0.03) 0%, transparent 40%);
+  
+  /* 网格背景变量 */
+  --grid-color-1: rgba(0, 216, 255, 0.04);
+  --grid-color-2: rgba(157, 0, 255, 0.02);
+  
+  /* 扫描线变量 */
+  --scanline-color: rgba(0, 216, 255, 0.3);
+  --scanline-color-strong: rgba(0, 216, 255, 0.8);
+  
+  /* 滚动条变量 */
+  --scrollbar-track-bg: rgba(0, 0, 0, 0.5);
+  --scrollbar-thumb-gradient: linear-gradient(180deg, 
+    rgba(0, 216, 255, 0.6) 0%,
+    rgba(157, 0, 255, 0.6) 50%,
+    rgba(0, 216, 255, 0.6) 100%);
+  --scrollbar-thumb-hover-gradient: linear-gradient(180deg, 
+    rgba(0, 216, 255, 0.8) 0%,
+    rgba(157, 0, 255, 0.8) 50%,
+    rgba(0, 216, 255, 0.8) 100%);
+  
+  /* Tooltip/Popover 变量 */
+  --tooltip-bg: rgba(0, 0, 0, 0.9);
+  --tooltip-border: rgba(0, 216, 255, 0.6);
+  --tooltip-text: #00d8ff;
+  --tooltip-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 216, 255, 0.4);
+  --popover-bg: rgba(0, 0, 0, 0.9);
+  --popover-foreground: #00d8ff;
 }
 
-/* 强制覆盖 dark theme 的变量 - 使用最高优先级 */
-html,
-html[data-theme='dark'],
-html[data-theme='light'],
-.dark-theme,
-.light-theme,
-body {
-  --base-color-12: #ffffff !important;
-  --font-color: #ffffff !important;
-  --font-color-muted: rgba(255, 255, 255, 0.7) !important;
-  --font-color-disabled: rgba(255, 255, 255, 0.4) !important;
-  --background-color: #000000 !important;
-  --background-color-1: #111111 !important;
-  --background-color-2: #191919 !important;
-  --primary-color: #00d8ff !important;
-  --primary-font-color: #ffffff !important;
-  --heading-color: #00d8ff !important;
-  --input-font-color: #ffffff !important;
-  --highlight-font-color: #ffffff !important;
-  --border-color: rgba(0, 216, 255, 0.3) !important;
+/* Dark 主题（显式定义，与默认一致） */
+:root[data-theme='dark'] {
+  --base-color-1: #111111;
+  --base-color-2: #191919;
+  --base-color-3: #222222;
+  --base-color-4: #2a2a2a;
+  --base-color-5: #313131;
+  --base-color-6: #3a3a3a;
+  --base-color-7: #484848;
+  --base-color-8: #606060;
+  --base-color-9: #6e6e6e;
+  --base-color-10: #7b7b7b;
+  --base-color-11: #b4b4b4;
+  --base-color-12: #ffffff;
+  
+  --background-color: #000000;
+  --background-color-1: #111111;
+  --background-color-2: #191919;
+  
+  --font-color: #ffffff;
+  --font-color-muted: rgba(255, 255, 255, 0.7);
+  --font-color-disabled: rgba(255, 255, 255, 0.4);
+  
+  --border-color: rgba(0, 216, 255, 0.3);
+  --border-color-1: rgba(0, 216, 255, 0.3);
+  --border-color-2: rgba(0, 216, 255, 0.4);
+  --border-color-3: rgba(0, 216, 255, 0.5);
+  
+  --heading-color: #00d8ff;
+  --primary-color: #00d8ff;
+  --primary-font-color: #ffffff;
+  
+  --input-color: rgba(0, 0, 0, 0.5);
+  --input-font-color: #ffffff;
+  
+  --highlight-color: rgba(0, 216, 255, 0.1);
+  --highlight-font-color: #ffffff;
+  
+  --cyber-bg-dark: #000000;
+  --cyber-bg-darker: #0a0a0a;
+  --cyber-bg-blue: #0a0e27;
+  --cyber-bg-purple: #1a0d2e;
+  
+  --cyber-text-primary: #ffffff;
+  --cyber-text-secondary: #00d8ff;
+  --cyber-text-muted: #7b7b7b;
+  
+  --cyber-border: rgba(0, 216, 255, 0.3);
+  --cyber-border-glow: rgba(0, 216, 255, 0.6);
+  
+  --bg-gradient-1: linear-gradient(0deg, rgba(0, 216, 255, 0.04) 0%, transparent 50%);
+  --bg-gradient-2: linear-gradient(90deg, rgba(157, 0, 255, 0.04) 0%, transparent 50%);
+  --bg-gradient-3: radial-gradient(circle at 20% 50%, rgba(0, 216, 255, 0.06) 0%, transparent 50%);
+  --bg-gradient-4: radial-gradient(circle at 80% 80%, rgba(255, 0, 128, 0.06) 0%, transparent 50%);
+  --bg-gradient-5: radial-gradient(circle at 50% 20%, rgba(157, 0, 255, 0.03) 0%, transparent 40%);
+  
+  --grid-color-1: rgba(0, 216, 255, 0.04);
+  --grid-color-2: rgba(157, 0, 255, 0.02);
+  
+  --scanline-color: rgba(0, 216, 255, 0.3);
+  --scanline-color-strong: rgba(0, 216, 255, 0.8);
+  
+  --scrollbar-track-bg: rgba(0, 0, 0, 0.5);
+  --scrollbar-thumb-gradient: linear-gradient(180deg, 
+    rgba(0, 216, 255, 0.6) 0%,
+    rgba(157, 0, 255, 0.6) 50%,
+    rgba(0, 216, 255, 0.6) 100%);
+  --scrollbar-thumb-hover-gradient: linear-gradient(180deg, 
+    rgba(0, 216, 255, 0.8) 0%,
+    rgba(157, 0, 255, 0.8) 50%,
+    rgba(0, 216, 255, 0.8) 100%);
+  
+  /* Tooltip/Popover 变量 */
+  --tooltip-bg: rgba(0, 0, 0, 0.9);
+  --tooltip-border: rgba(0, 216, 255, 0.6);
+  --tooltip-text: #00d8ff;
+  --tooltip-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 216, 255, 0.4);
+  --popover-bg: rgba(0, 0, 0, 0.9);
+  --popover-foreground: #00d8ff;
+}
+
+/* Light 主题 */
+:root[data-theme='light'] {
+  /* react-zen 的 base-color 变量 - 浅色主题 */
+  --base-color-1: #f5f5f5;
+  --base-color-2: #eeeeee;
+  --base-color-3: #e0e0e0;
+  --base-color-4: #d0d0d0;
+  --base-color-5: #c0c0c0;
+  --base-color-6: #b0b0b0;
+  --base-color-7: #a0a0a0;
+  --base-color-8: #909090;
+  --base-color-9: #808080;
+  --base-color-10: #707070;
+  --base-color-11: #606060;
+  --base-color-12: #000000;
+  
+  /* react-zen 的背景色 - 浅色 */
+  --background-color: #ffffff;
+  --background-color-1: #f5f5f5;
+  --background-color-2: #eeeeee;
+  
+  /* react-zen 的文字颜色 - 浅色 */
+  --font-color: #000000;
+  --font-color-muted: rgba(0, 0, 0, 0.7);
+  --font-color-disabled: rgba(0, 0, 0, 0.4);
+  
+  /* react-zen 的边框颜色 - 浅色主题下使用黑色边框 */
+  --border-color: rgba(0, 0, 0, 0.2);
+  --border-color-1: rgba(0, 0, 0, 0.2);
+  --border-color-2: rgba(0, 0, 0, 0.3);
+  --border-color-3: rgba(0, 0, 0, 0.4);
+  
+  /* react-zen 的标题颜色 - 使用黑色 */
+  --heading-color: #000000;
+  
+  /* react-zen 的主色调 - 使用黑色 */
+  --primary-color: #000000;
+  --primary-font-color: #ffffff;
+  
+  /* react-zen 的输入框颜色 - 浅色 */
+  --input-color: rgba(255, 255, 255, 0.8);
+  --input-font-color: #000000;
+  
+  /* react-zen 的高亮颜色 - 浅色主题使用深灰色高亮 */
+  --highlight-color: rgba(0, 0, 0, 0.1);
+  --highlight-font-color: #000000;
+  
+  /* 赛博朋克主色调 - light 主题使用黑色系 */
+  --cyber-cyan: #000000;
+  --cyber-magenta: #000000;
+  --cyber-purple: #000000;
+  --cyber-green: #000000;
+  --cyber-yellow: #000000;
+  --cyber-pink: #000000;
+  
+  /* 浅色背景 - 使用纯白色和浅灰色 */
+  --cyber-bg-dark: #ffffff;
+  --cyber-bg-darker: #f5f5f5;
+  --cyber-bg-blue: #ffffff;
+  --cyber-bg-purple: #ffffff;
+  
+  /* 文本颜色 - 浅色 */
+  --cyber-text-primary: #000000;
+  --cyber-text-secondary: #000000;
+  --cyber-text-muted: #707070;
+  
+  /* 边框和线条 - 浅色主题下使用黑色边框 */
+  --cyber-border: rgba(0, 0, 0, 0.2);
+  --cyber-border-glow: rgba(0, 0, 0, 0.4);
+  
+  /* 发光效果变量 - 浅色主题使用黑色发光 */
+  --cyber-glow-weak: 0 0 10px rgba(0, 0, 0, 0.15);
+  --cyber-glow-medium: 0 0 20px rgba(0, 0, 0, 0.25);
+  --cyber-glow-strong: 0 0 30px rgba(0, 0, 0, 0.4);
+  --cyber-glow-intense: 0 0 40px rgba(0, 0, 0, 0.5);
+  
+  /* 阴影效果变量 - 浅色主题使用浅色阴影 */
+  --cyber-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --cyber-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --cyber-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+  --cyber-shadow-xl: 0 16px 64px rgba(0, 0, 0, 0.25);
+  
+  /* 动画时长变量 */
+  --cyber-transition-fast: 150ms;
+  --cyber-transition-normal: 300ms;
+  --cyber-transition-slow: 500ms;
+  
+  /* 模糊效果变量 */
+  --cyber-blur-sm: blur(4px);
+  --cyber-blur-md: blur(10px);
+  --cyber-blur-lg: blur(20px);
+  
+  /* 渐变变量 - 浅色主题使用黑色渐变 */
+  --cyber-gradient-primary: linear-gradient(135deg, #000000 0%, #333333 100%);
+  --cyber-gradient-secondary: linear-gradient(135deg, #333333 0%, #000000 100%);
+  --cyber-gradient-glow: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.1), transparent);
+  
+  /* 背景渐变 - 浅色主题下使用黑色渐变 */
+  --bg-gradient-1: linear-gradient(0deg, rgba(0, 0, 0, 0.01) 0%, transparent 50%);
+  --bg-gradient-2: linear-gradient(90deg, rgba(0, 0, 0, 0.01) 0%, transparent 50%);
+  --bg-gradient-3: radial-gradient(circle at 20% 50%, rgba(0, 0, 0, 0.015) 0%, transparent 50%);
+  --bg-gradient-4: radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.015) 0%, transparent 50%);
+  --bg-gradient-5: radial-gradient(circle at 50% 20%, rgba(0, 0, 0, 0.01) 0%, transparent 40%);
+  
+  /* 网格背景 - 浅色主题下使用黑色网格 */
+  --grid-color-1: rgba(0, 0, 0, 0.05);
+  --grid-color-2: rgba(0, 0, 0, 0.02);
+  
+  /* 扫描线 - 浅色主题下使用黑色扫描线 */
+  --scanline-color: rgba(0, 0, 0, 0.1);
+  --scanline-color-strong: rgba(0, 0, 0, 0.3);
+  
+  /* 滚动条 - 浅色主题使用黑色滚动条 */
+  --scrollbar-track-bg: rgba(0, 0, 0, 0.1);
+  --scrollbar-thumb-gradient: linear-gradient(180deg, 
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.3) 100%);
+  --scrollbar-thumb-hover-gradient: linear-gradient(180deg, 
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.6) 50%,
+    rgba(0, 0, 0, 0.5) 100%);
+  
+  /* Tooltip/Popover 变量 - 浅色主题使用白色背景 */
+  --tooltip-bg: #ffffff;
+  --tooltip-border: rgba(0, 0, 0, 0.2);
+  --tooltip-text: #000000;
+  --tooltip-shadow: 0 4px 20px rgba(0, 0, 0, 0.15), 0 0 15px rgba(0, 0, 0, 0.1);
+  --popover-bg: #ffffff;
+  --popover-foreground: #000000;
 }
 
 /* 确保所有使用这些变量的元素都应用正确的颜色 */
 * {
-  color: var(--font-color, #ffffff) !important;
-}
-
-/* 特别处理可能使用CSS变量的元素 */
-[style*="var(--font-color)"],
-[style*="var(--base-color-12)"] {
-  color: #ffffff !important;
+  color: var(--font-color, #ffffff);
 }

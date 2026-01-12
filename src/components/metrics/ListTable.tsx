@@ -1,12 +1,11 @@
 import { config, useSpring } from "@react-spring/web";
-import { Column, Grid, Row, Text } from "@umami/react-zen";
+import { Column, Grid, Row, Text, Tooltip, TooltipTrigger } from "@umami/react-zen";
 import type { ReactNode } from "react";
 import { FixedSizeList } from "react-window";
 import { AnimatedDiv } from "@/components/common/AnimatedDiv";
 import { Empty } from "@/components/common/Empty";
 import { useMessages, useMobile } from "@/components/hooks";
 import { formatLongCurrency, formatLongNumber } from "@/lib/format";
-import { Tooltip } from "antd";
 
 const ITEM_SIZE = 30;
 
@@ -130,11 +129,12 @@ const AnimatedRow = ({
       gap
     >
       <Row alignItems="center">
-        <Text truncate={true} style={{ maxWidth: isPhone ? "200px" : "400px" }}>
-          <Tooltip title={label} placement="topLeft">
-            <span>{label}</span>
-          </Tooltip>
-        </Text>
+        <TooltipTrigger delay={0}>
+          <Text truncate={true} style={{ maxWidth: isPhone ? "200px" : "400px" }}>
+            {label}
+          </Text>
+          <Tooltip placement="topLeft">{label}</Tooltip>
+        </TooltipTrigger>
       </Row>
       <Row alignItems="center" height="30px" justifyContent="flex-end">
         {change}
