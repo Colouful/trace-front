@@ -425,61 +425,29 @@
   color: #00ffff !important;
 }
 
-/* 登录按钮 */
+/* 登录按钮 - 使用与设置页面保存按钮相同的样式 */
 .loginButton {
-  width: 100%;
-  background: #00ffff !important;
-  border: none !important;
-  color: #0a0e27 !important;
-  font-weight: 700 !important;
-  font-size: 16px !important;
-  padding: 14px 0 !important;
-  border-radius: 6px !important;
-  cursor: pointer;
-  transition: all 0.3s ease;
+  width: 100% !important;
+  /* 其他样式使用全局 primary 按钮样式（渐变背景、全息投影效果等） */
+}
+
+/* 确保登录按钮的 hover 样式与全局 primary 按钮一致，但不移动 */
+.loginButton:hover {
+  /* 移除 translateY，只保留发光效果，避免按钮"飞走" */
+  /* transform: none !important;
   box-shadow: 
-    0 4px 20px rgba(0, 255, 255, 0.5),
+    0 0 40px rgba(0, 216, 255, 0.8),
+    0 6px 25px rgba(0, 216, 255, 0.6),
+    0 0 60px rgba(157, 0, 255, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  position: relative;
-  overflow: hidden;
+  border-color: rgba(0, 216, 255, 1) !important;
+  animation: pulseGlow 2s ease-in-out infinite; */
 }
 
 .loginButtonAnimated {
-  opacity: 0;
+  /* opacity: 0;
   animation: fadeInRightBig 1s ease both;
-  animation-delay: 0.6s;
-}
-
-.loginButton::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
-}
-
-.loginButton:hover::before {
-  width: 300px;
-  height: 300px;
-}
-
-.loginButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 
-    0 6px 25px rgba(0, 255, 255, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
-  background: #00e6e6 !important;
-}
-
-.loginButton:active {
-  transform: translateY(0);
+  animation-delay: 0.6s; */
 }
 
 /* 错误消息 */

@@ -34,10 +34,7 @@ export function SessionModal({ websiteId, ...props }: SessionModalProps) {
           margin: "0 auto",
         }}
       >
-        <Dialog
-          variant="sheet"
-          style={{ border: "1px solid #00d8ff", borderRadius: 10 }}
-        >
+        <Dialog variant="sheet" style={{ overflow: "auto", borderRadius: 10 }}>
           {({ close }) => (
             <Column padding="6">
               <SessionProfile
