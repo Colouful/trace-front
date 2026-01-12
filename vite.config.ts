@@ -1,14 +1,73 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
+import { visualizer } from "rollup-plugin-visualizer";
+
+// 自定义插件：输出详细的构建统计信息
+function buildStatsPlugin() {
+  return {
+    name: "build-stats",
+    writeBundle(_options: any, bundle: Record<string, any>) {
+      const chunks = Object.entries(bundle)
+        .filter(([_, chunk]: [string, any]) => chunk.type === "chunk")
+        .map(([name, chunk]: [string, any]) => ({
+          name,
+          size: chunk.code?.length || 0,
+          sizeKB: ((chunk.code?.length || 0) / 1024).toFixed(2),
+          modules: Object.keys(chunk.modules || {}).length,
+        }))
+        .sort((a, b) => b.size - a.size);
+
+      console.log("\n📊 构建统计信息:");
+      console.log("=".repeat(80));
+      console.log(
+        `${"文件名".padEnd(50)} ${"大小 (KB)".padEnd(15)} ${"模块数".padEnd(
+          10
+        )}`
+      );
+      console.log("-".repeat(80));
+      chunks.forEach((chunk) => {
+        console.log(
+          `${chunk.name.padEnd(50)} ${chunk.sizeKB.padEnd(15)} ${chunk.modules
+            .toString()
+            .padEnd(10)}`
+        );
+      });
+      console.log("=".repeat(80));
+      const totalSize = chunks.reduce((sum, chunk) => sum + chunk.size, 0);
+      console.log(
+        `总计: ${chunks.length} 个 chunks, ${(totalSize / 1024).toFixed(
+          2
+        )} KB\n`
+      );
+    },
+  };
+}
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    // 打包分析工具 - 生成详细的打包报告
+    visualizer({
+      filename: "dist/stats.html", // 打包分析报告文件
+      open: false, // 不自动打开浏览器
+      gzipSize: true, // 显示 gzip 压缩后的大小
+      brotliSize: true, // 显示 brotli 压缩后的大小
+      template: "treemap", // 使用树形图展示，最直观
+    }),
+    // 构建统计插件
+    buildStatsPlugin(),
+  ],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      // 强制所有模块使用同一个 React 实例
+      react: path.resolve(__dirname, "./node_modules/react"),
+      "react-dom": path.resolve(__dirname, "./node_modules/react-dom"),
     },
+    // 确保 React 只有一个实例，避免多个 React 实例导致的错误
+    dedupe: ["react", "react-dom"],
   },
   server: {
     port: 3000,
@@ -23,105 +82,104 @@ export default defineConfig({
     outDir: "dist",
     assetsDir: "assets",
     sourcemap: false,
-    // 使用 esbuild 压缩（更快，默认选项）
-    minify: "esbuild",
     // 启用 CSS 代码分割
     cssCodeSplit: true,
-    // 启用 gzip 压缩报告
+    // 使用 esbuild 进行压缩，更快且更稳定
+    minify: "esbuild",
+    // 报告压缩后的大小（gzip）
     reportCompressedSize: true,
+    // 启用详细的构建日志
     rollupOptions: {
+      // 输出详细的构建信息
+      onwarn(warning, warn) {
+        // 显示所有警告，包括依赖相关的
+        warn(warning);
+      },
       output: {
+        // 智能代码分割策略
+        // 参考：https://cn.rollupjs.org/configuration-options/#output-manualchunks
         manualChunks: (id) => {
-          // 将 node_modules 中的依赖分离到不同的 chunk
-          
-          // React 核心库
-          if (id.includes("node_modules/react") || id.includes("node_modules/react-dom")) {
-            return "react-vendor";
-          }
-          
-          // React Router
-          if (id.includes("node_modules/react-router")) {
-            return "router-vendor";
-          }
-          
-          // Chart.js 相关（图表库通常很大）
+          // 重要：以下库不进行代码分割，确保始终在主 bundle 中
+          // 1. React 核心库：避免多个 React 实例的问题
+          // 2. Chart.js 相关库：模块结构对 Rollup 的 manualChunks 非常敏感，
+          //    保留在主 bundle 中可以避免模块间依赖断裂
           if (
+            id.includes("node_modules/react/") ||
+            id.includes("node_modules/react-dom/") ||
+            id.includes("node_modules/react/jsx-runtime") ||
+            id.includes("node_modules/react/jsx-dev-runtime") ||
             id.includes("node_modules/chart.js") ||
-            id.includes("node_modules/chartjs-adapter-date-fns")
+            id.includes("node_modules/chartjs-adapter-date-fns") ||
+            id.includes("node_modules/date-fns") ||
+            id.includes("node_modules/@date-fns")
           ) {
-            return "chart-vendor";
+            // 不返回 chunk 名称，让这些库留在主 bundle 中
+            return undefined;
           }
-          
-          // React Query
-          if (id.includes("node_modules/@tanstack/react-query")) {
-            return "query-vendor";
+
+          // 如果不是 node_modules 中的模块，不进行分割
+          if (!id.includes("node_modules")) {
+            return undefined;
           }
-          
-          // React Spring (动画库)
-          if (id.includes("node_modules/@react-spring")) {
-            return "spring-vendor";
-          }
-          
-          // React Simple Maps (地图库)
-          if (id.includes("node_modules/react-simple-maps")) {
-            return "maps-vendor";
-          }
-          
-          // React Aria Components
-          if (id.includes("node_modules/react-aria-components") || 
-              id.includes("node_modules/@react-aria") ||
-              id.includes("node_modules/@react-stately")) {
-            return "aria-vendor";
-          }
-          
-          // React Zen (UI 库)
+
+          // 注意：以下库不进行单独分割，留在 vendor chunk 中，避免依赖解析问题：
+          // 1. React Router：需要访问 React 内部 API
+          // 2. React Query：依赖 React
+          // 3. React Aria Components：依赖 React
+          // 4. 其他与 React 紧密相关的库
+
+          // 只对真正独立的大型 UI 库进行分割
+          // UI 组件库 - @umami/react-zen（较大的 UI 库，相对独立）
           if (id.includes("node_modules/@umami/react-zen")) {
             return "zen-vendor";
           }
-          
-          // Ant Design
+
+          // UI 组件库 - @heroui（HeroUI 组件库，相对独立）
+          if (id.includes("node_modules/@heroui")) {
+            return "heroui-vendor";
+          }
+
+          // Ant Design（如果仍在使用，大型 UI 库，相对独立）
           if (id.includes("node_modules/antd")) {
             return "antd-vendor";
           }
-          
-          // Date 相关库
-          if (
-            id.includes("node_modules/date-fns") ||
-            id.includes("node_modules/@date-fns") ||
-            id.includes("node_modules/date-fns-tz")
-          ) {
-            return "date-vendor";
+
+          // Radix UI（相对独立的 UI 库）
+          if (id.includes("node_modules/@radix-ui")) {
+            return "radix-vendor";
           }
-          
-          // React Intl (国际化)
-          if (id.includes("node_modules/react-intl")) {
-            return "intl-vendor";
-          }
-          
-          // 其他大型库
-          if (id.includes("node_modules/@hello-pangea/dnd")) {
-            return "dnd-vendor";
-          }
-          
-          if (id.includes("node_modules/colord")) {
-            return "colord-vendor";
-          }
-          
-          // 其他 node_modules 依赖
-          if (id.includes("node_modules")) {
-            return "vendor";
-          }
+
+          // 其他所有 node_modules 依赖（包括 React Router、React Query 等）
+          // 都放在 vendor chunk 中，确保依赖关系正确
+          return "vendor";
         },
-        // 优化 chunk 文件名
-        chunkFileNames: "assets/js/[name]-[hash].js",
-        entryFileNames: "assets/js/[name]-[hash].js",
-        assetFileNames: "assets/[ext]/[name]-[hash].[ext]",
+        // 确保 chunk 文件名格式一致
+        chunkFileNames: "assets/[name]-[hash].js",
+        entryFileNames: "assets/[name]-[hash].js",
+        assetFileNames: "assets/[name]-[hash].[ext]",
       },
     },
-    // 增加 chunk 大小警告限制（因为我们已经手动分割了）
+    // 增加 chunk 大小警告限制
     chunkSizeWarningLimit: 1000,
+    // 确保 CommonJS 模块正确转换
+    commonjsOptions: {
+      include: [/node_modules/],
+      transformMixedEsModules: true,
+    },
   },
-  define: {
-    "process.env": "import.meta.env",
+  optimizeDeps: {
+    // 预构建依赖，确保关键模块正确解析和打包
+    include: [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "react/jsx-dev-runtime",
+      // Chart.js 及其适配器需要一起预构建，确保依赖关系正确
+      "chart.js/auto",
+      "chartjs-adapter-date-fns",
+      "date-fns",
+      "@date-fns/utc",
+      "date-fns-tz",
+    ],
   },
 });

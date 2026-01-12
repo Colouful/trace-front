@@ -22,7 +22,7 @@ export function PageviewsChart({ data, unit, minDate, maxDate, ...props }: Pagev
   const { formatMessage, labels } = useMessages();
   const { theme } = useTheme();
   const { locale, dateLocale } = useLocale();
-  const { colors } = useMemo(() => getThemeColors(theme || 'dark'), [theme]);
+  const { colors } = useMemo(() => getThemeColors(theme), [theme]);
 
   const chartData: any = useMemo(() => {
     if (!data) return;

@@ -48,7 +48,7 @@ export function BarChart({
   const [tooltip, setTooltip] = useState(null);
   const { theme } = useTheme();
   const { locale } = useLocale();
-  const { colors } = useMemo(() => getThemeColors(theme || 'dark'), [theme]);
+  const { colors } = useMemo(() => getThemeColors(theme), [theme]);
 
   const chartOptions: any = useMemo(() => {
     return {
