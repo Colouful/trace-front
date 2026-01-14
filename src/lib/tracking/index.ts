@@ -1,0 +1,207 @@
+/**
+ * 埋点监控模块主入口
+ */
+
+import { setConfig, getConfig, resetConfig } from "./config";
+import { initTracker, clearBoundElements, removeTracker } from "./tracker";
+import {
+  uploadInputData,
+  uploadClickData,
+  uploadDataWithBeacon,
+  setDebugCallback,
+} from "./upload";
+import {
+  getRetryQueue,
+  startRetryQueue,
+  stopRetryQueue,
+  clearRetryQueue,
+  setReportFunction,
+} from "./retryQueue";
+import {
+  initCacheManager,
+  destroyCacheManager,
+  flushAllCacheToCookie,
+} from "./cacheManager";
+import {
+  initSessionStorageCache,
+  clearSessionStorageCache,
+} from "./sessionStorageCache";
+import { initBatchReportManager } from "./batchReportManager";
+import type { TrackingConfig, ModuleConfig } from "./types";
+
+// 当前上报配置
+let currentPostConfig: TrackingConfig | null = null;
+
+/**
+ * 初始化埋点监控
+ */
+export function init(postConfig: TrackingConfig): void {
+  if (!postConfig) {
+    console.error("[埋点监控] postConfig 是必需的");
+    return;
+  }
+
+  // 保存配置
+  currentPostConfig = postConfig;
+
+  // 如果提供了自定义上报方法，设置到重试队列
+  if (
+    postConfig.reportFunction &&
+    typeof postConfig.reportFunction === "function"
+  ) {
+    setReportFunction(postConfig.reportFunction);
+  }
+
+  // 初始化缓存管理器（注册页面卸载事件）
+  initCacheManager();
+
+  // 初始化 SessionStorage 缓存管理器
+  initSessionStorageCache();
+
+  // 初始化批量上报管理器
+  initBatchReportManager();
+
+  // 如果重试机制已开启，启动重试队列处理
+  if (config.retry?.enabled) {
+    startRetryQueue();
+  } else {
+    console.log("[模块] 重试机制已关闭，跳过启动重试队列");
+  }
+
+  // 初始化追踪
+  initTracker(postConfig);
+
+  // 注册页面卸载事件，使用 sendBeacon 作为兜底
+  if (typeof window !== "undefined") {
+    window.addEventListener("beforeunload", () => {
+      flush(currentPostConfig, true);
+    });
+
+    // 标签页切换时也使用 sendBeacon（移动端更可靠）
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        flush(currentPostConfig, true);
+      }
+    });
+  }
+}
+
+/**
+ * 手动触发上报
+ */
+export function flush(
+  postConfig?: TrackingConfig | null,
+  useBeacon = false
+): void {
+  // 先强制保存所有缓存到 Cookie（确保数据不丢失）
+  flushAllCacheToCookie();
+
+  const config = postConfig || currentPostConfig;
+  if (!config) {
+    console.warn("[埋点监控] 没有可用的 postConfig，跳过上报");
+    return;
+  }
+
+  if (useBeacon) {
+    // 页面卸载时使用 sendBeacon 作为兜底
+    uploadDataWithBeacon(config, "input");
+    uploadDataWithBeacon(config, "click");
+  } else {
+    // 正常情况使用 XHR
+    uploadInputData(config);
+    uploadClickData(config);
+  }
+}
+
+/**
+ * 销毁模块（清理资源）
+ */
+export function destroy(): void {
+  // 保存所有缓存到 Cookie
+  flushAllCacheToCookie();
+
+  // 销毁缓存管理器
+  destroyCacheManager();
+
+  // 清除 SessionStorage 缓存
+  clearSessionStorageCache();
+
+  // 停止重试队列
+  stopRetryQueue();
+
+  // 清除已绑定元素
+  clearBoundElements();
+
+  // 移除事件监听器
+  removeTracker();
+
+  // 清空配置
+  currentPostConfig = null;
+}
+
+// 导出所有API
+const trackingModule = {
+  /**
+   * 初始化埋点监控
+   */
+  init,
+
+  /**
+   * 手动触发上报
+   */
+  flush,
+
+  /**
+   * 设置模块配置
+   */
+  setConfig,
+
+  /**
+   * 获取模块配置
+   */
+  getConfig,
+
+  /**
+   * 重置配置
+   */
+  resetConfig,
+
+  /**
+   * 设置调试回调
+   */
+  setDebug: setDebugCallback,
+
+  /**
+   * 清除已绑定元素记录
+   */
+  clearBoundElements,
+
+  /**
+   * 获取重试队列（用于调试）
+   */
+  getRetryQueue,
+
+  /**
+   * 清空重试队列
+   */
+  clearRetryQueue,
+
+  /**
+   * 销毁模块
+   */
+  destroy,
+};
+
+// 挂载到 window.umamiTrace（避免与 window.umami 冲突）
+if (typeof window !== "undefined") {
+  (window as any).umamiTrace = trackingModule;
+}
+
+export default trackingModule;
+
+// 导出类型
+export type { TrackingConfig, ModuleConfig };
+
+// 导出 config 供其他模块使用
+import { config } from "./config";
+export { config };

@@ -78,94 +78,112 @@ export default defineConfig({
       },
     },
   },
+  // 构建配置
   build: {
-    outDir: "dist",
-    assetsDir: "assets",
-    sourcemap: false,
-    // 启用 CSS 代码分割
-    cssCodeSplit: true,
-    // 使用 esbuild 进行压缩，更快且更稳定
-    minify: "esbuild",
-    // 报告压缩后的大小（gzip）
-    reportCompressedSize: true,
-    // 启用详细的构建日志
-    rollupOptions: {
-      // 输出详细的构建信息
-      onwarn(warning, warn) {
-        // 显示所有警告，包括依赖相关的
-        warn(warning);
-      },
-      output: {
-        // 智能代码分割策略
-        // 参考：https://cn.rollupjs.org/configuration-options/#output-manualchunks
-        manualChunks: (id) => {
-          // 重要：以下库不进行代码分割，确保始终在主 bundle 中
-          // 1. React 核心库：避免多个 React 实例的问题
-          // 2. Chart.js 相关库：模块结构对 Rollup 的 manualChunks 非常敏感，
-          //    保留在主 bundle 中可以避免模块间依赖断裂
-          if (
-            id.includes("node_modules/react/") ||
-            id.includes("node_modules/react-dom/") ||
-            id.includes("node_modules/react/jsx-runtime") ||
-            id.includes("node_modules/react/jsx-dev-runtime") ||
-            id.includes("node_modules/chart.js") ||
-            id.includes("node_modules/chartjs-adapter-date-fns") ||
-            id.includes("node_modules/date-fns") ||
-            id.includes("node_modules/@date-fns")
-          ) {
-            // 不返回 chunk 名称，让这些库留在主 bundle 中
-            return undefined;
-          }
+    // 构建独立的 script.js
+    ...(process.env.BUILD_SCRIPT === "true"
+      ? {
+          lib: {
+            entry: path.resolve(__dirname, "src/lib/tracking/script.ts"),
+            name: "umami",
+            fileName: "script",
+            formats: ["iife"],
+          },
+          rollupOptions: {
+            output: {
+              extend: true,
+            },
+          },
+        }
+      : {
+          outDir: "dist",
+          assetsDir: "assets",
+          sourcemap: false,
+          // 启用 CSS 代码分割
+          cssCodeSplit: true,
+          // 使用 esbuild 进行压缩，更快且更稳定
+          minify: "esbuild",
+          // 报告压缩后的大小（gzip）
+          reportCompressedSize: true,
+          // 启用详细的构建日志
+          rollupOptions: {
+            // 输出详细的构建信息
+            onwarn(warning, warn) {
+              // 显示所有警告，包括依赖相关的
+              warn(warning);
+            },
+            output: {
+              // 智能代码分割策略
+              // 参考：https://cn.rollupjs.org/configuration-options/#output-manualchunks
+              manualChunks: (id) => {
+                // 重要：以下库不进行代码分割，确保始终在主 bundle 中
+                // 1. React 核心库：避免多个 React 实例的问题
+                // 2. Chart.js 相关库：模块结构对 Rollup 的 manualChunks 非常敏感，
+                //    保留在主 bundle 中可以避免模块间依赖断裂
+                if (
+                  id.includes("node_modules/react/") ||
+                  id.includes("node_modules/react-dom/") ||
+                  id.includes("node_modules/react/jsx-runtime") ||
+                  id.includes("node_modules/react/jsx-dev-runtime") ||
+                  id.includes("node_modules/chart.js") ||
+                  id.includes("node_modules/chartjs-adapter-date-fns") ||
+                  id.includes("node_modules/date-fns") ||
+                  id.includes("node_modules/@date-fns")
+                ) {
+                  // 不返回 chunk 名称，让这些库留在主 bundle 中
+                  return undefined;
+                }
 
-          // 如果不是 node_modules 中的模块，不进行分割
-          if (!id.includes("node_modules")) {
-            return undefined;
-          }
+                // 如果不是 node_modules 中的模块，不进行分割
+                if (!id.includes("node_modules")) {
+                  return undefined;
+                }
 
-          // 注意：以下库不进行单独分割，留在 vendor chunk 中，避免依赖解析问题：
-          // 1. React Router：需要访问 React 内部 API
-          // 2. React Query：依赖 React
-          // 3. React Aria Components：依赖 React
-          // 4. 其他与 React 紧密相关的库
+                // 注意：以下库不进行单独分割，留在 vendor chunk 中，避免依赖解析问题：
+                // 1. React Router：需要访问 React 内部 API
+                // 2. React Query：依赖 React
+                // 3. React Aria Components：依赖 React
+                // 4. 其他与 React 紧密相关的库
 
-          // 只对真正独立的大型 UI 库进行分割
-          // UI 组件库 - @umami/react-zen（较大的 UI 库，相对独立）
-          if (id.includes("node_modules/@umami/react-zen")) {
-            return "zen-vendor";
-          }
+                // 只对真正独立的大型 UI 库进行分割
+                // UI 组件库 - @umami/react-zen（较大的 UI 库，相对独立）
+                if (id.includes("node_modules/@umami/react-zen")) {
+                  return "zen-vendor";
+                }
 
-          // UI 组件库 - @heroui（HeroUI 组件库，相对独立）
-          if (id.includes("node_modules/@heroui")) {
-            return "heroui-vendor";
-          }
+                // UI 组件库 - @heroui（HeroUI 组件库，相对独立）
+                if (id.includes("node_modules/@heroui")) {
+                  return "heroui-vendor";
+                }
 
-          // Ant Design（如果仍在使用，大型 UI 库，相对独立）
-          if (id.includes("node_modules/antd")) {
-            return "antd-vendor";
-          }
+                // Ant Design（如果仍在使用，大型 UI 库，相对独立）
+                if (id.includes("node_modules/antd")) {
+                  return "antd-vendor";
+                }
 
-          // Radix UI（相对独立的 UI 库）
-          if (id.includes("node_modules/@radix-ui")) {
-            return "radix-vendor";
-          }
+                // Radix UI（相对独立的 UI 库）
+                if (id.includes("node_modules/@radix-ui")) {
+                  return "radix-vendor";
+                }
 
-          // 其他所有 node_modules 依赖（包括 React Router、React Query 等）
-          // 都放在 vendor chunk 中，确保依赖关系正确
-          return "vendor";
-        },
-        // 确保 chunk 文件名格式一致
-        chunkFileNames: "assets/[name]-[hash].js",
-        entryFileNames: "assets/[name]-[hash].js",
-        assetFileNames: "assets/[name]-[hash].[ext]",
-      },
-    },
-    // 增加 chunk 大小警告限制
-    chunkSizeWarningLimit: 1000,
-    // 确保 CommonJS 模块正确转换
-    commonjsOptions: {
-      include: [/node_modules/],
-      transformMixedEsModules: true,
-    },
+                // 其他所有 node_modules 依赖（包括 React Router、React Query 等）
+                // 都放在 vendor chunk 中，确保依赖关系正确
+                return "vendor";
+              },
+              // 确保 chunk 文件名格式一致
+              chunkFileNames: "assets/[name]-[hash].js",
+              entryFileNames: "assets/[name]-[hash].js",
+              assetFileNames: "assets/[name]-[hash].[ext]",
+            },
+          },
+          // 增加 chunk 大小警告限制
+          chunkSizeWarningLimit: 1000,
+          // 确保 CommonJS 模块正确转换
+          commonjsOptions: {
+            include: ["**/node_modules/**"],
+            transformMixedEsModules: true,
+          },
+        }),
   },
   optimizeDeps: {
     // 预构建依赖，确保关键模块正确解析和打包

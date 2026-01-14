@@ -1,1 +1,0 @@
-import{j as s}from"./vendor-CWPJsuj8.js";import{C as r}from"./zen-vendor-nWfHTf4U.js";import{u as o,P as t,a as m}from"./index-DvogkAMT.js";function g(){const{formatMessage:a,labels:e}=o();return s.jsx(t,{children:s.jsx(r,{margin:"2",children:s.jsx(m,{title:a(e.dashboard)})})})}export{g as DashboardPage};

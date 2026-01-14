@@ -6,7 +6,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 3009",
-    "build": "vite build",
+    "predev": "rm -f public/tracking.js && pnpm build:tracking",
+    "build": "vite build && vite build --config vite.script.config.ts && cp dist/tracking.js public/tracking.js",
+    "build:app": "vite build",
+    "build:tracking": "vite build --config vite.script.config.ts && cp dist/tracking.js public/tracking.js",
     "preview": "vite preview",
     "lint": "biome lint .",
     "format": "biome format --write .",
