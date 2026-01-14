@@ -77,40 +77,6 @@ body::before {
   }
 }
 
-/* 扫描线效果 - 增强版 */
-body::after {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, 
-    transparent 0%,
-    var(--scanline-color) 30%,
-    var(--scanline-color-strong) 50%,
-    var(--scanline-color) 70%,
-    transparent 100%);
-  animation: scanline 10s linear infinite;
-  pointer-events: none;
-  z-index: 9999;
-  box-shadow: 
-    0 0 15px var(--scanline-color-strong),
-    0 0 30px var(--scanline-color);
-  filter: blur(1px);
-}
-
-@keyframes scanline {
-  0% {
-    top: 0;
-    opacity: 1;
-  }
-  100% {
-    top: 100vh;
-    opacity: 0.3;
-  }
-}
-
 html[style*="padding-right"] {
   padding-right: 0 !important;
 }
