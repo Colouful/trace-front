@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import { visualizer } from "rollup-plugin-visualizer";
+import tailwindcss from "@tailwindcss/vite";
 
 // 自定义插件：输出详细的构建统计信息
 function buildStatsPlugin() {
@@ -48,6 +49,7 @@ function buildStatsPlugin() {
 export default defineConfig({
   plugins: [
     react(),
+    tailwindcss(),
     // 打包分析工具 - 生成详细的打包报告
     visualizer({
       filename: "dist/stats.html", // 打包分析报告文件
