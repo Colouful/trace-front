@@ -9,7 +9,6 @@ import { LAST_TEAM_CONFIG } from "@/lib/constants";
 import { removeItem, setItem } from "@/lib/storage";
 import { UpdateNotice } from "@/app/(main)/UpdateNotice";
 import { Providers } from "./Providers";
-import { NewLoginPage } from "@/app/login/newLoginPage";
 import { NewLogin } from "@/app/login/comp/newLogin";
 import { LogoutPage } from "@/app/logout/LogoutPage";
 import NotFoundPage from "@/app/not-found";
@@ -421,21 +420,10 @@ function TeamRedirect() {
 }
 
 export default function App() {
-  //先检查localStorage是否存在login_page，不存在则随机使用NewLoginPage或NewLogin   把值存入localStorage
-  const random = Math.random();
-  if (!localStorage.getItem("login_page")) {
-    if (random < 0.99) {
-      localStorage.setItem("login_page", "NewLogin");
-    } else {
-      localStorage.setItem("login_page", "NewLoginPage");
-    }
-  }
-  const loginPage = localStorage.getItem("login_page");
-  const LoginPage = loginPage === "NewLoginPage" ? NewLoginPage : NewLogin;
   return (
     <Providers>
       <Routes>
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="/login" element={<NewLogin />} />
         {/* <Route path="/newlogin" element={<NewLogin />} /> */}
         <Route path="/logout" element={<LogoutPage />} />
         <Route path="/q/:slug" element={<LinkRedirectPage />} />
