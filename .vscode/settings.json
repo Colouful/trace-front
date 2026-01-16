@@ -21,5 +21,12 @@
         }
       }
     ]
-  }
+  },
+  "i18n-ally.localesPaths": [
+    "src/lang",
+    "public/intl/language",
+    "public/intl/messages",
+    "src/assets/intl/language",
+    "src/assets/intl/messages"
+  ]
 }
