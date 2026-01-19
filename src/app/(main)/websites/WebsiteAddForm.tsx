@@ -1,6 +1,7 @@
 import { Button, Form, FormField, FormSubmitButton, Row, TextField } from '@umami/react-zen';
 import { useMessages, useUpdateQuery } from '@/components/hooks';
 import { DOMAIN_REGEX } from '@/lib/constants';
+import styles from './WebsiteAddForm.module.css';
 
 export function WebsiteAddForm({
   teamId,
@@ -28,6 +29,7 @@ export function WebsiteAddForm({
       <FormField
         label={formatMessage(labels.name)}
         data-test="input-name"
+        className={styles.inputField}
         name="name"
         rules={{ required: formatMessage(labels.required) }}
       >
@@ -37,6 +39,7 @@ export function WebsiteAddForm({
       <FormField
         label={formatMessage(labels.domain)}
         data-test="input-domain"
+        className={styles.inputField}
         name="domain"
         rules={{
           required: formatMessage(labels.required),
