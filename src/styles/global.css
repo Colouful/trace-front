@@ -1,87 +1,14 @@
 @import "tailwindcss";
 
 
-@custom-variant dark (&:is(.dark *));
-
 html,
 body {
   font-family: var(--font-family), sans-serif;
   color: var(--font-color);
   font-size: var(--font-size);
-  background-color: var(--background-color);
-  background-image: 
-    var(--bg-gradient-1),
-    var(--bg-gradient-2),
-    var(--bg-gradient-3),
-    var(--bg-gradient-4),
-    var(--bg-gradient-5);
-  background-size: 100% 100%, 100% 100%, 200% 200%, 200% 200%, 300% 300%;
-  background-attachment: fixed;
-  background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  background-color: var(--base-color-2);
   width: 100%;
   min-height: 100vh;
-  position: relative;
-  overflow-x: hidden;
-}
-
-/* 确保所有文本默认使用主题颜色 - 但不覆盖 Tailwind CSS 类名 */
-*:not([class]) {
-  color: var(--font-color);
-}
-
-/* 所有文本元素使用主题颜色 - 但不覆盖 Tailwind CSS 类名 */
-p:not([class]), 
-span:not([class]), 
-div:not([class]), 
-label:not([class]), 
-li:not([class]), 
-td:not([class]), 
-th:not([class]), 
-h1:not([class]), 
-h2:not([class]), 
-h3:not([class]), 
-h4:not([class]), 
-h5:not([class]), 
-h6:not([class]) {
-  color: var(--font-color);
-}
-
-/* 链接特殊处理 */
-a {
-  color: var(--primary-color);
-}
-
-a:hover {
-  color: var(--font-color);
-}
-
-/* 赛博朋克网格背景效果 - 增强版 */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: 
-    linear-gradient(var(--grid-color-1) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-color-1) 1px, transparent 1px),
-    linear-gradient(var(--grid-color-2) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-color-2) 1px, transparent 1px);
-  background-size: 50px 50px, 50px 50px, 100px 100px, 100px 100px;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.6;
-  animation: gridPulse 8s ease-in-out infinite;
-}
-
-@keyframes gridPulse {
-  0%, 100% {
-    opacity: 0.6;
-  }
-  50% {
-    opacity: 0.8;
-  }
 }
 
 html[style*="padding-right"] {
@@ -91,184 +18,29 @@ html[style*="padding-right"] {
 a,
 a:active,
 a:hover {
-  color: var(--primary-color);
+  color: var(--font-color);
   text-decoration: none;
 }
 
 ::-webkit-scrollbar {
-  width: 12px;
+  width: 15px;
   background: transparent;
 }
 
 ::-webkit-scrollbar-track {
-  border: 4px solid rgba(0, 0, 0, 0);
-  background-color: var(--scrollbar-track-bg);
+  border: 7px solid rgba(0, 0, 0, 0);
+  background-color: var(--base-color-4);
   background-clip: padding-box;
-  border-left: 1px solid var(--cyber-border);
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 3px solid rgba(0, 0, 0, 0);
-  background: var(--scrollbar-thumb-gradient);
-  border-radius: 6px;
+  border: 7px solid rgba(0, 0, 0, 0);
+  background-color: var(--base-color-9);
+  border-radius: var(--border-radius-full);
   background-clip: padding-box;
-  box-shadow: 
-    0 0 10px var(--scanline-color),
-    inset 0 0 5px var(--scanline-color);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-thumb-hover-gradient);
-  box-shadow: 
-    0 0 15px var(--scanline-color-strong),
-    inset 0 0 8px var(--scanline-color-strong);
-}
-
-.textPrimary {
-  color: var(--primary-color);
-}
-
-/* Tooltip/Popover 全局样式 - 支持主题切换 */
-.bg-popover {
-  background-color: var(--popover-bg, var(--tooltip-bg, rgba(0, 0, 0, 0.9))) !important;
-}
-
-.text-popover-foreground {
-  color: var(--popover-foreground, var(--tooltip-text, #00d8ff)) !important;
-}
-
-/* Radix UI Tooltip 样式 */
-[data-radix-tooltip-content] {
-  background-color: var(--tooltip-bg, rgba(0, 0, 0, 0.9)) !important;
-  border-color: var(--tooltip-border, rgba(0, 216, 255, 0.6)) !important;
-  color: var(--tooltip-text, #00d8ff) !important;
-  box-shadow: var(--tooltip-shadow, 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 216, 255, 0.4)) !important;
-}
-
-/* @umami/react-zen FloatingTooltip 样式 */
-[class*="FloatingTooltip"],
-[class*="floating-tooltip"] {
-  background-color: var(--tooltip-bg, rgba(0, 0, 0, 0.9)) !important;
-  border-color: var(--tooltip-border, rgba(0, 216, 255, 0.6)) !important;
-  color: var(--tooltip-text, #00d8ff) !important;
-  box-shadow: var(--tooltip-shadow, 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 216, 255, 0.4)) !important;
-}
-
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-  
-  /* Tailwind CSS v4 颜色变量映射 */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  /* body 样式已在上面定义，这里不再重复 */
+  border: 4px solid rgba(0, 0, 0, 0);
+  background-clip: padding-box;
 }
