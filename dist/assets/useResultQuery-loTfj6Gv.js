@@ -1,5 +1,0 @@
-<<<<<<<< HEAD:dist/assets/useResultQuery-DuTm6Zvg.js
-import{b as f,a as p}from"./useFilterParameters-3OdzCTfR.js";import{f as l}from"./index-BzJdgQFI.js";function D(e,r,n){const{websiteId:s,...i}=r,{post:m,useQuery:c}=l(),{startDate:t,endDate:a,timezone:o}=f(),u=p();return c({queryKey:["reports",{type:e,websiteId:s,startDate:t,endDate:a,timezone:o,...r,...u}],queryFn:()=>m(`/reports/${e}`,{websiteId:s,type:e,filters:u,parameters:{startDate:t,endDate:a,timezone:o,...i}}),enabled:!!e,...n})}export{D as u};
-========
-import{b as f,a as p}from"./useFilterParameters-BDUCtH74.js";import{f as l}from"./index-BSRRQE0O.js";function D(e,r,n){const{websiteId:s,...i}=r,{post:m,useQuery:c}=l(),{startDate:t,endDate:a,timezone:o}=f(),u=p();return c({queryKey:["reports",{type:e,websiteId:s,startDate:t,endDate:a,timezone:o,...r,...u}],queryFn:()=>m(`/reports/${e}`,{websiteId:s,type:e,filters:u,parameters:{startDate:t,endDate:a,timezone:o,...i}}),enabled:!!e,...n})}export{D as u};
->>>>>>>> 12865fb (feat: remove style  theme and opt styles):dist/assets/useResultQuery-loTfj6Gv.js

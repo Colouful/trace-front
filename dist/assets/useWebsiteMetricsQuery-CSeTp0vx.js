@@ -1,5 +1,0 @@
-<<<<<<<< HEAD:dist/assets/useWebsiteMetricsQuery-Bn1ksGoa.js
-import{f as c}from"./index-BzJdgQFI.js";import{b as f,a as l}from"./useFilterParameters-3OdzCTfR.js";import{l as p}from"./vendor-rfEEnDoY.js";function D(e,t,u){const{get:n,useQuery:m}=c(),{startAt:r,endAt:s,unit:a,timezone:i}=f(),o=l();return m({queryKey:["websites:metrics",{websiteId:e,startAt:r,endAt:s,unit:a,timezone:i,...o,...t}],queryFn:async()=>n(`/websites/${e}/metrics`,{startAt:r,endAt:s,unit:a,timezone:i,...o,...t}),enabled:!!e,placeholderData:p,...u})}export{D as u};
-========
-import{f as c}from"./index-BSRRQE0O.js";import{b as f,a as l}from"./useFilterParameters-BDUCtH74.js";import{l as p}from"./vendor-Vlgo-y3i.js";function D(e,t,u){const{get:n,useQuery:m}=c(),{startAt:r,endAt:s,unit:a,timezone:i}=f(),o=l();return m({queryKey:["websites:metrics",{websiteId:e,startAt:r,endAt:s,unit:a,timezone:i,...o,...t}],queryFn:async()=>n(`/websites/${e}/metrics`,{startAt:r,endAt:s,unit:a,timezone:i,...o,...t}),enabled:!!e,placeholderData:p,...u})}export{D as u};
->>>>>>>> 12865fb (feat: remove style  theme and opt styles):dist/assets/useWebsiteMetricsQuery-CSeTp0vx.js

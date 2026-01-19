@@ -1,5 +1,0 @@
-<<<<<<<< HEAD:dist/assets/MenuButton-BjwgVuRl.js
-import{j as t}from"./radix-vendor-m2tFDLgY.js";import{$ as n,B as o,e as l,P as m,h as x}from"./zen-vendor-Uor16Aui.js";import{aj as p}from"./vendor-rfEEnDoY.js";function d({children:s,onAction:e,isDisabled:r}){const a=i=>{e==null||e(i.toString())};return t.jsxs(n,{children:[t.jsx(o,{variant:"quiet",isDisabled:r,children:t.jsx(l,{children:t.jsx(p,{})})}),t.jsx(m,{placement:"bottom start",children:t.jsx(x,{"aria-label":"menu",onAction:a,style:{minWidth:"140px"},children:s})})]})}export{d as M};
-========
-import{j as t}from"./radix-vendor-m2tFDLgY.js";import{$ as n,B as o,e as l,P as m,h as x}from"./zen-vendor-B6MViNiK.js";import{aj as p}from"./vendor-Vlgo-y3i.js";function d({children:s,onAction:e,isDisabled:r}){const a=i=>{e==null||e(i.toString())};return t.jsxs(n,{children:[t.jsx(o,{variant:"quiet",isDisabled:r,children:t.jsx(l,{children:t.jsx(p,{})})}),t.jsx(m,{placement:"bottom start",children:t.jsx(x,{"aria-label":"menu",onAction:a,style:{minWidth:"140px"},children:s})})]})}export{d as M};
->>>>>>>> 12865fb (feat: remove style  theme and opt styles):dist/assets/MenuButton-CmBfRBjY.js
