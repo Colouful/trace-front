@@ -1,1 +1,5 @@
+<<<<<<<< HEAD:dist/assets/ExternalLink-C1rliGPk.js
 import{j as e}from"./radix-vendor-m2tFDLgY.js";import{R as o,T as s,e as a}from"./zen-vendor-Uor16Aui.js";import{D as i}from"./vendor-rfEEnDoY.js";function c({href:r,children:t,...n}){return e.jsxs(o,{alignItems:"center",overflow:"hidden",gap:!0,children:[e.jsx(s,{title:r,truncate:!0,children:e.jsx("a",{...n,href:r,target:"_blank",rel:"noopener noreferrer",children:t})}),e.jsx(a,{size:"sm",strokeColor:"muted",children:e.jsx(i,{})})]})}export{c as E};
+========
+import{j as e}from"./radix-vendor-m2tFDLgY.js";import{R as o,T as s,e as a}from"./zen-vendor-B6MViNiK.js";import{D as i}from"./vendor-Vlgo-y3i.js";function c({href:r,children:t,...n}){return e.jsxs(o,{alignItems:"center",overflow:"hidden",gap:!0,children:[e.jsx(s,{title:r,truncate:!0,children:e.jsx("a",{...n,href:r,target:"_blank",rel:"noopener noreferrer",children:t})}),e.jsx(a,{size:"sm",strokeColor:"muted",children:e.jsx(i,{})})]})}export{c as E};
+>>>>>>>> 12865fb (feat: remove style  theme and opt styles):dist/assets/ExternalLink-D7CE3V7u.js

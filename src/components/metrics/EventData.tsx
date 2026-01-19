@@ -45,7 +45,7 @@ export function EventData({
     tempDataOther.push(...tempDataVal);
   }
   return (
-    <LoadingPanel isLoading={isLoading} error={error}>
+    <LoadingPanel isLoading={isLoading} error={error} >
       <Grid columns="1fr 1fr" gap="5">
         {tempDataOther?.map(({ dataKey, stringValue }) => {
           let tempVal = "";

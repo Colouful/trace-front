@@ -108,7 +108,7 @@ const PropertiesButton = (props) => {
         </Row>
       </Button>
       <Popover placement="right">
-        <Dialog>
+        <Dialog style={{height: '95vh' }}>
           <EventData {...props} />
         </Dialog>
       </Popover>

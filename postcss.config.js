@@ -5,7 +5,6 @@ import postcssPresetEnv from 'postcss-preset-env';
 
 export default {
   plugins: [
-    // tailwindcss() - 已移除，使用 @tailwindcss/vite 插件代替
     postcssFlexbugsFixes(),
     postcssPresetEnv({
       autoprefixer: {

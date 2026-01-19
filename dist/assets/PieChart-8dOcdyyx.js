@@ -1,0 +1,5 @@
+<<<<<<<< HEAD:dist/assets/PieChart-BGfylEpW.js
+import{r as x,j as t}from"./radix-vendor-m2tFDLgY.js";import{C as m,a as h}from"./ChartTooltip-73ydhsAM.js";function C({type:s="pie",...i}){const[r,n]=x.useState(null),e=({tooltip:l})=>{var a;const{opacity:p,labelColors:o,title:c,dataPoints:u}=l;n(p?{color:(a=o==null?void 0:o[0])==null?void 0:a.backgroundColor,value:`${c}: ${u[0].raw}`}:null)};return t.jsxs(t.Fragment,{children:[t.jsx(m,{...i,type:s,onTooltip:e}),r&&t.jsx(h,{...r})]})}export{C as P};
+========
+import{r as x,j as t}from"./radix-vendor-m2tFDLgY.js";import{C as m,a as h}from"./ChartTooltip-C-sQ2EF3.js";function C({type:s="pie",...i}){const[r,n]=x.useState(null),e=({tooltip:l})=>{var a;const{opacity:p,labelColors:o,title:c,dataPoints:u}=l;n(p?{color:(a=o==null?void 0:o[0])==null?void 0:a.backgroundColor,value:`${c}: ${u[0].raw}`}:null)};return t.jsxs(t.Fragment,{children:[t.jsx(m,{...i,type:s,onTooltip:e}),r&&t.jsx(h,{...r})]})}export{C as P};
+>>>>>>>> 12865fb (feat: remove style  theme and opt styles):dist/assets/PieChart-8dOcdyyx.js

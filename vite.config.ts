@@ -1,8 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
-import { visualizer } from "rollup-plugin-visualizer";
 import tailwindcss from "@tailwindcss/vite";
+import { visualizer } from "rollup-plugin-visualizer";
 
 // 自定义插件：输出详细的构建统计信息
 function buildStatsPlugin() {
@@ -201,5 +201,8 @@ export default defineConfig({
       "@date-fns/utc",
       "date-fns-tz",
     ],
+  },
+  define: {
+    "process.env": "import.meta.env",
   },
 });
