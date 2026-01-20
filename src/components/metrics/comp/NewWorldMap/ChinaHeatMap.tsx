@@ -102,21 +102,10 @@ export default function ChinaHeatMap({
         });
 
         if (!hasProvinceData) {
-          console.warn('警告: china.json 只包含国家级别数据，缺少省份数据。地图可能无法正确显示省份热力图。');
-          console.warn('请使用包含各省份边界的 GeoJSON 文件。每个省份应该是一个独立的 Feature。');
-          console.warn('当前地图只有一个区域:', geoJson.features[0]?.properties?.name);
+          // 地图数据不完整时静默处理，避免控制台噪音
         }
 
-        // 提取省份名称用于调试
-        const provinceNames = geoJson.features
-          .map((f: any) => f?.properties?.name)
-          .filter(Boolean);
-        console.log('地图中包含的区域名称:', provinceNames);
-        console.log('地图 GeoJSON 结构:', {
-          type: geoJson.type,
-          featuresCount: geoJson.features?.length,
-          firstFeature: geoJson.features?.[0]?.properties,
-        });
+        // 省份名称调试输出已移除
 
         echarts.registerMap('china', geoJson);
         isMapRegisteredRef.current = true;
@@ -137,10 +126,10 @@ export default function ChinaHeatMap({
         });
         setGeoCoordMap(coordMap);
       } else {
-        console.error('地图数据格式错误: 缺少 features 数组', geoJson);
+        // 地图数据格式异常时不输出日志
       }
     } catch (error) {
-      console.error('注册地图数据失败:', error);
+      // 注册地图失败时不输出日志
     }
   }, []);
 
@@ -154,12 +143,12 @@ export default function ChinaHeatMap({
       .filter((item) => {
         // 过滤无效数据
         if (!item || !item.x) {
-          console.warn('无效数据项:', item);
+          // 无效数据项静默过滤
           return false;
         }
         const value = Number(item.y);
         if (isNaN(value) || value < 0) {
-          console.warn('无效数值:', item.x, item.y);
+          // 无效数值静默过滤
           return false;
         }
         return true;
@@ -181,12 +170,7 @@ export default function ChinaHeatMap({
         };
       });
 
-    // 调试：输出处理后的数据
-    if (processed.length > 0) {
-      console.log('处理后的地图数据:', processed.map(d => ({ name: d.name, value: d.value, original: d.originalName })));
-    } else {
-      console.warn('没有有效的地图数据！原始数据:', data);
-    }
+    // 调试输出已移除
 
     return processed;
   }, [data]);
@@ -359,26 +343,7 @@ export default function ChinaHeatMap({
 
     chart.setOption(option);
 
-    // 调试：检查图表配置和数据匹配
-    console.log('ECharts 配置:', {
-      seriesDataLength: seriesData.length,
-      seriesData: seriesData,
-      minValue,
-      maxValue,
-    });
-
-    // 检查数据匹配情况
-    setTimeout(() => {
-      const option = chart.getOption();
-      const series = (option as any).series?.[0];
-      if (series && series.data) {
-        console.log('ECharts 实际数据:', series.data);
-        console.log('数据匹配检查:', {
-          传入数据: seriesData,
-          图表数据: series.data,
-        });
-      }
-    }, 100);
+    // 调试输出已移除
 
     // 处理窗口大小变化
     const handleResize = () => {
