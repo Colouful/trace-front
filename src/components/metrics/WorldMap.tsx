@@ -12,6 +12,7 @@ import { getThemeColors } from '@/lib/colors';
 import { ISO_COUNTRIES, MAP_FILE } from '@/lib/constants';
 import { percentFilter } from '@/lib/filters';
 import { formatLongNumber } from '@/lib/format';
+import UserRegionMap from './comp/NewWorldMap/ChinaHeatMap';
 
 export interface WorldMapProps extends ColumnProps {
   websiteId?: string;
@@ -29,13 +30,14 @@ export function WorldMap({ websiteId, data, ...props }: WorldMapProps) {
   const unknownLabel = formatMessage(labels.unknown);
 
   const { data: mapData } = useWebsiteMetricsQuery(websiteId, {
-    type: 'country',
+    type: 'city',
   });
 
   const metrics = useMemo(
     () => (data || mapData ? percentFilter((data || mapData) as any[]) : []),
     [data, mapData],
   );
+  console.log('mapData', mapData);
 
   const getFillColor = (code: string) => {
     if (code === 'AQ') return;
@@ -71,7 +73,7 @@ export function WorldMap({ websiteId, data, ...props }: WorldMapProps) {
       data-for="world-map-tooltip"
       style={{ margin: 'auto 0', overflow: 'hidden' }}
     >
-      <ComposableMap projection="geoMercator">
+      {/* <ComposableMap projection="geoMercator">
         <ZoomableGroup zoom={0.8} minZoom={0.7} center={[0, 40]}>
           <Geographies geography={`${import.meta.env.VITE_BASE_PATH || ''}${MAP_FILE}`}>
             {({ geographies }) => {
@@ -99,7 +101,10 @@ export function WorldMap({ websiteId, data, ...props }: WorldMapProps) {
           </Geographies>
         </ZoomableGroup>
       </ComposableMap>
-      {tooltip && <FloatingTooltip>{tooltip}</FloatingTooltip>}
+      {tooltip && <FloatingTooltip>{tooltip}</FloatingTooltip>} */}
+      <UserRegionMap
+    data={metrics}
+/>
     </Column>
   );
 }
