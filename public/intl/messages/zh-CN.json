@@ -596,7 +596,7 @@
   "label.events": [
     {
       "type": 0,
-      "value": "行为类别"
+      "value": "事件"
     }
   ],
   "label.exists": [
@@ -1308,7 +1308,7 @@
   "label.realtime": [
     {
       "type": 0,
-      "value": "实时"
+      "value": "实时数据"
     }
   ],
   "label.referral": [

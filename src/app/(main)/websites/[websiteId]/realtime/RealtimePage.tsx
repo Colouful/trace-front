@@ -16,14 +16,15 @@ import { RealtimeReferrers } from './RealtimeReferrers';
 export function RealtimePage({ websiteId }: { websiteId: string }) {
   const { data, isLoading, error } = useRealtimeQuery(websiteId);
   const { isMobile } = useMobile();
+console.log('data',data);
 
   if (isLoading || error) {
     return <PageBody isLoading={isLoading} error={error} />;
   }
 
   const countries = percentFilter(
-    Object.keys(data.countries)
-      .map(key => ({ x: key, y: data.countries[key] }))
+    Object.keys(data.cities)
+      .map(key => ({ x: key, y: data.cities[key] }))
       .sort(firstBy('y', -1)),
   );
 
