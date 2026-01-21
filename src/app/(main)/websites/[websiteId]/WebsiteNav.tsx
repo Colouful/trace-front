@@ -119,29 +119,29 @@ export function WebsiteNav({
         },
       ],
     },
-    {
-      label: formatMessage(labels.growth),
-      items: [
-        {
-          id: 'utm',
-          label: formatMessage(labels.utm),
-          icon: <Tag />,
-          path: renderPath('/utm'),
-        },
-        {
-          id: 'revenue',
-          label: formatMessage(labels.revenue),
-          icon: <Money />,
-          path: renderPath('/revenue'),
-        },
-        {
-          id: 'attribution',
-          label: formatMessage(labels.attribution),
-          icon: <Network />,
-          path: renderPath('/attribution'),
-        },
-      ],
-    },
+    // {
+    //   label: formatMessage(labels.growth),
+    //   items: [
+    //     {
+    //       id: 'utm',
+    //       label: formatMessage(labels.utm),
+    //       icon: <Tag />,
+    //       path: renderPath('/utm'),
+    //     },
+    //     {
+    //       id: 'revenue',
+    //       label: formatMessage(labels.revenue),
+    //       icon: <Money />,
+    //       path: renderPath('/revenue'),
+    //     },
+    //     {
+    //       id: 'attribution',
+    //       label: formatMessage(labels.attribution),
+    //       icon: <Network />,
+    //       path: renderPath('/attribution'),
+    //     },
+    //   ],
+    // },
   ];
 
   const handleChange = (value: string) => {
