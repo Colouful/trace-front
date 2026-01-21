@@ -99,7 +99,6 @@ function generateItemKey(uploadParams: any): string {
     itemKeyCache.set(dataStr, coreStr);
     return coreStr;
   } catch (e) {
-    console.error('[重试队列] 生成唯一标识失败:', e);
     return `error_${Date.now()}`;
   }
 }
@@ -163,35 +162,17 @@ function updateQueueUniqueIdIndex(queue: Array<any>): void {
  */
 export function addToRetryQueue(uploadParams: any): void {
   if (!config.retry?.enabled) {
-    console.warn('[重试队列] 重试机制已关闭，无法添加数据到重试队列');
     return;
   }
 
   const queue = getRetryQueue();
   const newData = uploadParams.data || [];
 
-  console.log('[重试队列] 尝试添加数据', {
-    url: uploadParams.url,
-    dataCount: newData.length,
-  });
-
   updateQueueUniqueIdIndex(queue);
 
   const duplicateIndex = findDuplicateByUniqueId(newData, queue);
 
   if (duplicateIndex !== -1) {
-    const matchedUniqueIds = newData.map((item: any) => item.uniqueId).filter((id: any) => id);
-    const existingData = queue[duplicateIndex].params?.data || [];
-    const existingUniqueIds = existingData.map((item: any) => item.uniqueId).filter((id: any) => id);
-
-    console.log('[重试队列] 数据已存在（uniqueId 匹配），跳过重复添加', {
-      url: uploadParams.url,
-      dataCount: newData.length,
-      existingIndex: duplicateIndex,
-      existingRetryCount: queue[duplicateIndex].retryCount,
-      matchedUniqueIds: matchedUniqueIds.slice(0, 5),
-      existingUniqueIds: existingUniqueIds.slice(0, 5),
-    });
     return;
   }
 
@@ -202,12 +183,6 @@ export function addToRetryQueue(uploadParams: any): void {
   });
 
   if (existingIndex !== -1) {
-    console.log('[重试队列] 数据已存在（核心字段匹配），跳过重复添加', {
-      url: uploadParams.url,
-      dataCount: newData.length,
-      existingIndex: existingIndex,
-      existingRetryCount: queue[existingIndex].retryCount,
-    });
     return;
   }
 
@@ -227,12 +202,6 @@ export function addToRetryQueue(uploadParams: any): void {
   saveRetryQueue(queue, true);
 
   updateQueueUniqueIdIndex(queue);
-
-  console.log('[重试队列] 新数据已加入重试队列', {
-    url: uploadParams.url,
-    dataCount: uploadParams.data?.length || 0,
-    queueLength: queue.length,
-  });
 
   processRetryQueue();
 }
@@ -268,10 +237,6 @@ export function processRetryQueue(): void {
       if (!item.suspendUntil) {
         const suspendUntil = now + (config.retry?.suspendRetryAfterMax || 3600000);
         item.suspendUntil = suspendUntil;
-        console.warn(
-          `[重试队列] 队列项[${i}]达到最大重试次数(${currentRetryCount}/${maxRetryCount})，设置暂停期，将在 ${new Date(suspendUntil).toLocaleString()} 后恢复`,
-          item
-        );
         queue[i] = item;
         saveRetryQueue(queue, false);
         updateQueueUniqueIdIndex(queue);
@@ -282,7 +247,6 @@ export function processRetryQueue(): void {
         const remainingTime = Math.ceil((item.suspendUntil - now) / 1000 / 60);
         const lastCheck = item.lastSuspendCheck || 0;
         if (now - lastCheck > 60000) {
-          console.log(`[重试队列] 队列项[${i}]在暂停期内，剩余 ${remainingTime} 分钟后恢复重试`);
           item.lastSuspendCheck = now;
           queue[i] = item;
           saveRetryQueue(queue, false);
@@ -292,7 +256,6 @@ export function processRetryQueue(): void {
       }
 
       if (item.suspendUntil && now >= item.suspendUntil) {
-        console.log(`[重试队列] 队列项[${i}]暂停期已过，重置重试计数，继续重试`);
         item.retryCount = 0;
         item.suspendUntil = null;
         item.lastRetryTime = null;
@@ -326,7 +289,6 @@ export function processRetryQueue(): void {
       const executeRetry = () => {
         const latestQueue = getRetryQueue();
         if (latestQueue.length === 0 || latestQueue.length <= itemIndex) {
-          console.warn('[重试队列] 队列已为空或索引无效，取消重试');
           isProcessing = false;
           return;
         }
@@ -336,17 +298,10 @@ export function processRetryQueue(): void {
 
         const actualRetryCount = latestItem.retryCount || currentRetryCountForLog;
 
-        console.log(`[重试] 第 ${actualRetryCount} 次重试，数据: ${data.length} 条`, {
-          retryCount: actualRetryCount,
-          dataCount: data.length,
-          url: url,
-        });
-
         if (customReportFunction && typeof customReportFunction === 'function') {
           try {
             customReportFunction(url, data, otherParams);
 
-            console.log(`[重试] 重试成功，第 ${actualRetryCount} 次重试`);
             latestQueue.splice(itemIndex, 1);
             saveRetryQueue(latestQueue, true);
             updateQueueUniqueIdIndex(latestQueue);
@@ -356,7 +311,6 @@ export function processRetryQueue(): void {
               processRetryQueue();
             }, 100);
           } catch (error) {
-            console.warn(`[重试] 重试失败，第 ${actualRetryCount} 次重试`, error);
             isProcessing = false;
 
             const updatedQueue = getRetryQueue();
@@ -371,10 +325,6 @@ export function processRetryQueue(): void {
               if (!updatedItem.suspendUntil) {
                 const suspendUntil = failureTime + (config.retry?.suspendRetryAfterMax || 3600000);
                 updatedItem.suspendUntil = suspendUntil;
-                console.warn(
-                  `[重试] 达到最大重试次数 (${updatedItem.retryCount}/${maxRetryCountForClosure})，暂停重试，将在 ${new Date(suspendUntil).toLocaleString()} 后恢复`,
-                  updatedItem
-                );
               }
               updatedQueue[itemIndex] = updatedItem;
               saveRetryQueue(updatedQueue, false);
@@ -394,7 +344,6 @@ export function processRetryQueue(): void {
 
         postJson(url, data)
           .then(() => {
-            console.log(`[重试] XHR 重试成功，第 ${actualRetryCount} 次重试`);
             latestQueue.splice(itemIndex, 1);
             saveRetryQueue(latestQueue, true);
             updateQueueUniqueIdIndex(latestQueue);
@@ -405,7 +354,6 @@ export function processRetryQueue(): void {
             }, 100);
           })
           .catch(() => {
-            console.warn(`[重试] XHR 重试失败，第 ${actualRetryCount} 次重试`);
             isProcessing = false;
 
             const updatedQueue = getRetryQueue();
@@ -420,10 +368,6 @@ export function processRetryQueue(): void {
               if (!updatedItem.suspendUntil) {
                 const suspendUntil = failureTime + (config.retry?.suspendRetryAfterMax || 3600000);
                 updatedItem.suspendUntil = suspendUntil;
-                console.warn(
-                  `[重试] 达到最大重试次数 (${updatedItem.retryCount}/${maxRetryCountForClosure})，暂停重试，将在 ${new Date(suspendUntil).toLocaleString()} 后恢复`,
-                  updatedItem
-                );
               }
               updatedQueue[itemIndex] = updatedItem;
               saveRetryQueue(updatedQueue, false);
@@ -452,7 +396,6 @@ export function processRetryQueue(): void {
  */
 export function startRetryQueue(): void {
   if (!config.retry?.enabled) {
-    console.warn('[重试队列] 重试机制已关闭，无法启动重试队列');
     return;
   }
 
@@ -462,20 +405,12 @@ export function startRetryQueue(): void {
 
   initRetryQueueCache();
 
-  console.log('[重试队列] 启动重试队列处理机制', {
-    pollInterval: config.retry?.pollInterval || 5000,
-    maxRetries: config.retry?.maxRetries || 5,
-    retryDelay: config.retry?.retryDelay || 1000,
-  });
-
   const pollInterval = config.retry?.pollInterval || 5000;
 
   processTimer = setInterval(() => {
-    console.log(`[重试队列] 每 ${pollInterval / 1000} 秒检查一次`);
     processRetryQueue();
   }, pollInterval);
 
-  console.log('[重试队列] 初始化时立即执行一次重试检查');
   processRetryQueue();
 }
 

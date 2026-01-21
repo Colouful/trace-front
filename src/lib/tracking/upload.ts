@@ -231,7 +231,6 @@ function buildUploadUrl(
   let dataAcUrl = config.reportUrl || postConfig.url || '';
 
   if (!dataAcUrl) {
-    console.warn('ACQUISIURL is not configured, upload will fail');
     return '';
   }
 
@@ -268,22 +267,11 @@ function executeUpload(
   isRetry = false
 ): void {
   const uploadType = isRetry ? '[重试]' : '[实时]';
-  console.log(`${uploadType} 开始上报，数据: ${uploadData.length} 条`, {
-    type: isRetry ? '重试' : '实时',
-    dataCount: uploadData.length,
-    url: url,
-  });
 
   const handleError = (error: any, method = '') => {
     const methodText = method ? `（${method}）` : '';
-    console.warn(`${uploadType} 上报失败${methodText}:`, error?.message || error);
 
     if (addToRetry && config.retry?.enabled) {
-      console.log(`${uploadType} 数据已加入重试队列`, {
-        url: url,
-        dataCount: uploadData.length,
-        addToRetry: addToRetry,
-      });
       addToRetryQueue({
         url: url,
         data: uploadData,
@@ -291,12 +279,6 @@ function executeUpload(
         publicKeys: config.publicKeys,
         privateKeys: config.privateKeys,
       });
-    } else {
-      if (!config.retry?.enabled) {
-        console.log(`${uploadType} 重试机制已关闭，跳过加入重试队列`);
-      } else {
-        console.log(`${uploadType} 不允许重试，跳过加入重试队列`);
-      }
     }
 
     onError && onError(uploadData);
@@ -306,7 +288,6 @@ function executeUpload(
     if (postConfig.reportFunction && typeof postConfig.reportFunction === 'function') {
       try {
         postConfig.reportFunction(url, uploadData, postConfig);
-        console.log(`${uploadType} 上报成功（自定义方法）`);
         onSuccess && onSuccess(uploadData);
       } catch (error) {
         handleError(error, '自定义方法');
@@ -316,7 +297,6 @@ function executeUpload(
 
     postJson(url, uploadData)
       .then(() => {
-        console.log(`${uploadType} 上报成功（XHR）`);
         onSuccess && onSuccess(uploadData);
       })
       .catch((error) => {
@@ -325,9 +305,7 @@ function executeUpload(
   }, 2000, true);
 
   if (!scheduled) {
-    console.warn(`${uploadType} 浏览器不支持 requestIdleCallback，无法实时上报`);
     if (addToRetry && config.retry?.enabled) {
-      console.log(`${uploadType} 数据已加入重试队列`);
       addToRetryQueue({
         url: url,
         data: uploadData,
@@ -376,16 +354,7 @@ export function uploadDataWithBeacon(
     return;
   }
 
-  const beaconOk = sendBeaconJson(uploadUrl, uploadData);
-  if (beaconOk) {
-    console.log(
-      `[页面卸载] ${type === 'input' ? '输入框' : '按钮点击'}数据已通过 sendBeacon 上报`
-    );
-  } else {
-    console.warn(
-      `[页面卸载] sendBeacon 不可用，${type === 'input' ? '输入框' : '按钮点击'}数据上报失败`
-    );
-  }
+  sendBeaconJson(uploadUrl, uploadData);
 }
 
 /**
@@ -393,7 +362,6 @@ export function uploadDataWithBeacon(
  */
 export function uploadInputData(postConfig: TrackingConfig): void {
   if (!config.enabled) {
-    console.log('[实时] 上报功能已关闭，跳过输入框数据上报');
     return;
   }
 
@@ -405,7 +373,6 @@ export function uploadInputData(postConfig: TrackingConfig): void {
     const shouldFlush = addInputToBatch(dataCount);
 
     if (shouldFlush) {
-      console.log('[批量上报] 输入框数据达到上报阈值，触发批量上报');
       resetInputBatchCount();
     } else {
       return;
@@ -413,14 +380,8 @@ export function uploadInputData(postConfig: TrackingConfig): void {
   }
 
   if (!data || data.length === 0) {
-    console.log('[实时] 没有输入框数据，跳过上报');
     return;
   }
-
-  console.log('[实时] 开始处理输入框数据', {
-    dataCount: data.length,
-    eleIds: data.map((item) => item.eleId),
-  });
 
   // 立即清除缓存（防止重复上报）
   clearAcquisitionData();
@@ -432,7 +393,6 @@ export function uploadInputData(postConfig: TrackingConfig): void {
 
   if (!uploadUrl) {
     if (config.retry?.enabled) {
-      console.warn('Upload URL is empty, data will be added to retry queue');
       addToRetryQueue({
         url: uploadUrl,
         data: uploadData,
@@ -440,8 +400,6 @@ export function uploadInputData(postConfig: TrackingConfig): void {
         publicKeys: config.publicKeys,
         privateKeys: config.privateKeys,
       });
-    } else {
-      console.warn('Upload URL is empty, but retry mechanism is disabled, skipping');
     }
     return;
   }
@@ -462,7 +420,6 @@ export function uploadInputData(postConfig: TrackingConfig): void {
       }
     },
     () => {
-      console.log('[实时] 输入框数据上报失败，数据已加入重试队列（缓存已清除）');
       if (postConfig.error) {
         postConfig.error(uploadData);
       }
@@ -484,7 +441,6 @@ export function uploadInputData(postConfig: TrackingConfig): void {
  */
 export function uploadClickData(postConfig: TrackingConfig): void {
   if (!config.enabled) {
-    console.log('[实时] 上报功能已关闭，跳过按钮点击上报');
     return;
   }
 
@@ -496,7 +452,6 @@ export function uploadClickData(postConfig: TrackingConfig): void {
     const shouldFlush = addClickToBatch(dataCount);
 
     if (shouldFlush) {
-      console.log('[批量上报] 按钮点击数据达到上报阈值，触发批量上报');
       resetClickBatchCount();
     } else {
       return;
@@ -504,14 +459,8 @@ export function uploadClickData(postConfig: TrackingConfig): void {
   }
 
   if (!data || data.length === 0) {
-    console.log('[实时] 没有按钮点击数据，跳过上报');
     return;
   }
-
-  console.log('[实时] 开始处理按钮点击数据', {
-    dataCount: data.length,
-    eleIds: data.map((item) => item.eleId),
-  });
 
   // 构建上传数据
   const uploadData = buildClickUploadData(data, postConfig);
@@ -520,7 +469,6 @@ export function uploadClickData(postConfig: TrackingConfig): void {
 
   if (!uploadUrl && !postConfig.reportFunction) {
     if (config.retry?.enabled) {
-      console.warn('[实时] Upload URL is empty, button click data will be added to retry queue');
       addToRetryQueue({
         url: uploadUrl || '',
         data: uploadData,
@@ -528,8 +476,6 @@ export function uploadClickData(postConfig: TrackingConfig): void {
         publicKeys: config.publicKeys,
         privateKeys: config.privateKeys,
       });
-    } else {
-      console.warn('[实时] Upload URL is empty, but retry mechanism is disabled, skipping');
     }
     clearAcquisitionClickData();
     if (postConfig.error) {

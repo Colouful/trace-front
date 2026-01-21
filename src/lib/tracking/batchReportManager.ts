@@ -46,11 +46,6 @@ function setDataCount(type: 'input' | 'click', count: number): void {
 export function initBatchReportManager(): void {
   currentInputCount = getDataCount('input');
   currentClickCount = getDataCount('click');
-  console.log('[批量上报] 初始化批量上报管理器', {
-    currentInputCount,
-    currentClickCount,
-    maxCount: config.batchReport?.maxCount || 10,
-  });
 }
 
 /**
@@ -67,12 +62,6 @@ export function addInputToBatch(dataCount: number): boolean {
 
   const newCount = currentInputCount + dataCount;
   setDataCount('input', newCount);
-
-  console.log('[批量上报] 输入框数据加入批量队列', {
-    currentCount: newCount,
-    maxCount: config.batchReport.maxCount,
-    dataCount: dataCount,
-  });
 
   return newCount >= config.batchReport.maxCount;
 }
@@ -92,12 +81,6 @@ export function addClickToBatch(dataCount: number): boolean {
   const newCount = currentClickCount + dataCount;
   setDataCount('click', newCount);
 
-  console.log('[批量上报] 按钮点击数据加入批量队列', {
-    currentCount: newCount,
-    maxCount: config.batchReport.maxCount,
-    dataCount: dataCount,
-  });
-
   return newCount >= config.batchReport.maxCount;
 }
 
@@ -109,7 +92,6 @@ export function resetInputBatchCount(): void {
     return;
   }
   setDataCount('input', 0);
-  console.log('[批量上报] 输入框批量计数已重置');
 }
 
 /**
@@ -120,7 +102,6 @@ export function resetClickBatchCount(): void {
     return;
   }
   setDataCount('click', 0);
-  console.log('[批量上报] 按钮点击批量计数已重置');
 }
 
 /**

@@ -60,7 +60,7 @@ function flushInputDataToCookie(): void {
         inputSaveTimer = null;
       }
     } catch (e) {
-      console.error('[缓存管理器] 保存输入框数据到 Cookie 失败:', e);
+      // 保存输入框数据到 Cookie 失败，忽略错误
     }
   }
 }
@@ -77,7 +77,7 @@ function flushClickDataToCookie(): void {
         clickSaveTimer = null;
       }
     } catch (e) {
-      console.error('[缓存管理器] 保存按钮点击数据到 Cookie 失败:', e);
+      // 保存按钮点击数据到 Cookie 失败，忽略错误
     }
   }
 }
@@ -197,7 +197,7 @@ export function clearInputDataCache(): void {
   try {
     delCookie(config.inputStoreKey);
   } catch (e) {
-    console.error('[缓存管理器] 清除输入框数据失败:', e);
+    // 清除输入框数据失败，忽略错误
   }
 }
 
@@ -213,7 +213,7 @@ export function clearClickDataCache(): void {
   try {
     delCookie(config.buttonStoreKey);
   } catch (e) {
-    console.error('[缓存管理器] 清除按钮点击数据失败:', e);
+    // 清除按钮点击数据失败，忽略错误
   }
 }
 

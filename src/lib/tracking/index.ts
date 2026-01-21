@@ -37,7 +37,6 @@ let currentPostConfig: TrackingConfig | null = null;
  */
 export function init(postConfig: TrackingConfig): void {
   if (!postConfig) {
-    console.error("[埋点监控] postConfig 是必需的");
     return;
   }
 
@@ -64,8 +63,6 @@ export function init(postConfig: TrackingConfig): void {
   // 如果重试机制已开启，启动重试队列处理
   if (config.retry?.enabled) {
     startRetryQueue();
-  } else {
-    console.log("[模块] 重试机制已关闭，跳过启动重试队列");
   }
 
   // 初始化追踪
@@ -98,7 +95,6 @@ export function flush(
 
   const config = postConfig || currentPostConfig;
   if (!config) {
-    console.warn("[埋点监控] 没有可用的 postConfig，跳过上报");
     return;
   }
 

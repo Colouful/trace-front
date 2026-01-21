@@ -64,13 +64,11 @@ function initFromScriptTag(
   scriptConfig: ReturnType<typeof getScriptConfig>
 ): void {
   if (!scriptConfig.enabled) {
-    console.log("[埋点监控] 已禁用，跳过初始化");
     return;
   }
 
   const reportUrl = scriptConfig.reportUrl;
   if (!reportUrl) {
-    console.warn("[埋点监控] 未配置上报URL，跳过初始化");
     return;
   }
 
@@ -86,11 +84,6 @@ function initFromScriptTag(
     pageId: window.location.pathname,
     path: window.location.pathname,
     url: reportUrl,
-  });
-
-  console.log("[埋点监控] 已自动初始化", {
-    websiteId: scriptConfig.websiteId,
-    reportUrl: reportUrl,
   });
 }
 

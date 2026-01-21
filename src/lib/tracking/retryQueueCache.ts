@@ -31,7 +31,6 @@ function loadFromLocalStorage(): Array<any> {
     const queue = localStorage.getItem(queueKey);
     return queue ? JSON.parse(queue) : [];
   } catch (error) {
-    console.error('[重试队列缓存] 读取 localStorage 失败:', error);
     return [];
   }
 }
@@ -51,7 +50,6 @@ function saveToLocalStorage(queue: Array<any>): void {
       saveTimer = null;
     }
   } catch (error: any) {
-    console.error('[重试队列缓存] 保存 localStorage 失败:', error);
     if (error.name === 'QuotaExceededError') {
       try {
         const queueKey = getQueueKey();
@@ -60,7 +58,7 @@ function saveToLocalStorage(queue: Array<any>): void {
         retryQueueCache = halfQueue;
         isDirty = false;
       } catch (e) {
-        console.error('[重试队列缓存] 清理旧数据失败:', e);
+        // 清理旧数据失败，忽略错误
       }
     }
   }
@@ -158,7 +156,7 @@ export function initRetryQueueCache(): void {
           const queueKey = getQueueKey();
           localStorage.setItem(queueKey, JSON.stringify(retryQueueCache));
         } catch (e) {
-          console.error('[重试队列缓存] beforeunload 保存失败:', e);
+          // beforeunload 保存失败，忽略错误
         }
       }
     });

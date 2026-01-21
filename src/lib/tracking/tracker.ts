@@ -167,7 +167,6 @@ export function storeButtonClick(
   const eleId = element.getAttribute("data-zybd");
 
   if (!eleId || eleId.trim() === "") {
-    console.warn("[按钮追踪] 按钮缺少 data-zybd 属性，跳过追踪", element);
     return;
   }
 
@@ -194,7 +193,6 @@ let globalClickHandler: ((event: MouseEvent) => void) | null = null;
  */
 export function initTracker(postConfig: TrackingConfig): void {
   if (!config.tracking.enabledInput && !config.tracking.enabledButton) {
-    console.log("[追踪] 输入框和按钮监听都已关闭，跳过事件绑定");
     return;
   }
 
@@ -248,34 +246,11 @@ export function initTracker(postConfig: TrackingConfig): void {
       const buttonNode = getNearestParent(target, config.tracking.buttonIdType);
       if (buttonNode && !isNullOrEmpty(buttonNode)) {
         const eleId = buttonNode.getAttribute("data-zybd");
-        console.log("[按钮追踪] 检测到按钮点击", {
-          eleId: eleId,
-          tagName: buttonNode.tagName,
-          buttonIdType: config.tracking.buttonIdType,
-        });
         storeButtonClick(buttonNode, postConfig);
         return;
       }
     }
 
-    // 调试：如果点击了元素但没有找到按钮节点
-    if (
-      config.tracking.enabledButton &&
-      target &&
-      (target.tagName === "BUTTON" ||
-        target.tagName === "INPUT" ||
-        (target as any).onclick)
-    ) {
-      console.log(
-        "[按钮追踪] 点击了可能是按钮的元素，但未找到 data-zybd 属性",
-        {
-          tagName: target.tagName,
-          className: target.className,
-          id: target.id,
-          hasDataZybd: !!target.getAttribute("data-zybd"),
-        }
-      );
-    }
   };
 
   // 在 document.body 上绑定点击事件（事件委托）
