@@ -40,7 +40,17 @@ export function WebsiteTrackingCode({
     }
   })();
 
-  const code = `<script>\n    if(window.location.host === '${websiteHost}'){\n        var s = document.createElement('script');\n        s.defer=true;\n        s.src='${url}';\n        s.setAttribute('data-website-id','${websiteId}');\n        document.body.appendChild(s);\n     }\n</script>`;
+  const code = `<script>
+  function insertTracker() {
+    if (window.location.host !== '${websiteHost}') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = '${url}';
+    s.setAttribute('data-website-id', '${websiteId}');
+    document.head.appendChild(s);
+  }
+  window.onload = insertTracker;
+</script>`;
 
   return (
     <Column gap>
