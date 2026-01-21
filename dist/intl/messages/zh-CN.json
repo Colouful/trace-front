@@ -122,7 +122,7 @@
   "label.audience": [
     {
       "type": 0,
-      "value": "受众人群"
+      "value": "受众"
     }
   ],
   "label.average": [
@@ -164,7 +164,7 @@
   "label.breakdown": [
     {
       "type": 0,
-      "value": "故障"
+      "value": "数据细分"
     }
   ],
   "label.browser": [
@@ -230,7 +230,7 @@
   "label.cohort": [
     {
       "type": 0,
-      "value": "队列"
+      "value": "同期群"
     }
   ],
   "label.cohorts": [
@@ -548,7 +548,7 @@
   "label.email": [
     {
       "type": 0,
-      "value": "Email"
+      "value": "邮箱"
     }
   ],
   "label.enable-share-url": [
@@ -596,7 +596,7 @@
   "label.events": [
     {
       "type": 0,
-      "value": "行为类别"
+      "value": "事件"
     }
   ],
   "label.exists": [
@@ -668,7 +668,7 @@
   "label.funnel": [
     {
       "type": 0,
-      "value": "分析"
+      "value": "转化漏斗"
     }
   ],
   "label.funnel-description": [
@@ -680,19 +680,19 @@
   "label.funnels": [
     {
       "type": 0,
-      "value": "漏斗"
+      "value": "转化漏斗"
     }
   ],
   "label.goal": [
     {
       "type": 0,
-      "value": "目标"
+      "value": "转化目标"
     }
   ],
   "label.goals": [
     {
       "type": 0,
-      "value": "目标"
+      "value": "转化目标"
     }
   ],
   "label.goals-description": [
@@ -1080,7 +1080,7 @@
   "label.online": [
     {
       "type": 0,
-      "value": "Online"
+      "value": "在线"
     }
   ],
   "label.organic-search": [
@@ -1305,10 +1305,16 @@
       "value": "查询参数"
     }
   ],
+  "label.segment": [
+    {
+      "type": 0,
+      "value": "细分标签"
+    }
+  ],
   "label.realtime": [
     {
       "type": 0,
-      "value": "实时"
+      "value": "实时数据"
     }
   ],
   "label.referral": [
@@ -1398,7 +1404,7 @@
   "label.retention": [
     {
       "type": 0,
-      "value": "保留"
+      "value": "留存分析"
     }
   ],
   "label.retention-description": [
@@ -1896,7 +1902,7 @@
   "label.window": [
     {
       "type": 0,
-      "value": "窗口"
+      "value": "窗口期（分钟）"
     }
   ],
   "label.yesterday": [
@@ -2136,13 +2142,13 @@
   "message.not-found": [
     {
       "type": 0,
-      "value": "Not found"
+      "value": "未找到"
     }
   ],
   "message.nothing-selected": [
     {
       "type": 0,
-      "value": "Nothing selected."
+      "value": "未选择任何项."
     }
   ],
   "message.page-not-found": [
@@ -2158,7 +2164,7 @@
     },
     {
       "type": 1,
-      "value": "confirmation"
+      "value": "确认"
     },
     {
       "type": 0,
@@ -2180,7 +2186,7 @@
   "message.sever-error": [
     {
       "type": 0,
-      "value": "Server error"
+      "value": "服务异常"
     }
   ],
   "message.share-url": [
@@ -2190,7 +2196,7 @@
     },
     {
       "type": 1,
-      "value": "target"
+      "value": "网站"
     },
     {
       "type": 0,
@@ -2248,7 +2254,7 @@
   "message.unauthorized": [
     {
       "type": 0,
-      "value": "Unauthorized"
+      "value": "未授权"
     }
   ],
   "message.user-deleted": [
@@ -2270,7 +2276,7 @@
     },
     {
       "type": 1,
-      "value": "country"
+      "value": "国家/地区"
     },
     {
       "type": 0,
@@ -2278,7 +2284,7 @@
     },
     {
       "type": 1,
-      "value": "os"
+      "value": "操作系统"
     },
     {
       "type": 0,
@@ -2286,7 +2292,7 @@
     },
     {
       "type": 1,
-      "value": "device"
+      "value": "设备"
     },
     {
       "type": 0,
@@ -2294,7 +2300,7 @@
     },
     {
       "type": 1,
-      "value": "browser"
+      "value": "浏览器"
     },
     {
       "type": 0,
