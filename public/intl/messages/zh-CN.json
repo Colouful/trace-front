@@ -122,7 +122,7 @@
   "label.audience": [
     {
       "type": 0,
-      "value": "受众人群"
+      "value": "受众"
     }
   ],
   "label.average": [
@@ -164,7 +164,7 @@
   "label.breakdown": [
     {
       "type": 0,
-      "value": "故障"
+      "value": "数据细分"
     }
   ],
   "label.browser": [
