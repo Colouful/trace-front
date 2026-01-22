@@ -9,9 +9,9 @@ export function CohortsPage({ websiteId }) {
       <WebsiteControls websiteId={websiteId} allowFilter={false} allowDateFilter={false} />
       <Panel>
         <span>
-          <span style={{ fontWeight: 'bold' }}>同期群分析：</span>将用户按首次访问时间划分为多个时段群体，分析各时段的访客、访问、页面浏览及质量指标，支持多时段交叉对比，用于分析用户行为变化及优化策略。
+          <span style={{ fontWeight: 'bold' }}>用户群组：</span>通过分析用户群组随时间的变化，帮助您跟踪用户留存率、绩效和长期趋势
           <br />
-          <span><span style={{ fontWeight: 'bold' }}> 一句话：</span>同期群帮您看清“同一批新用户”的长期表现，让留存问题和优化效果一目了然。</span>
+          <span><span style={{ fontWeight: 'bold' }}> 一句话：</span>允许您根据用户在选定日期范围内执行的特定操作（例如访问 URL 或触发事件）将用户分组。这样，您可以轻松跟踪和比较不同用户群组随时间推移的行为模式，从而更有效地发现趋势并衡量用户参与度</span>
         </span>
         <CohortsDataTable websiteId={websiteId} />
       </Panel>

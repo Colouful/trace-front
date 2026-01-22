@@ -55,7 +55,7 @@ export function WebsiteTrackingCode({
   return (
     <Column gap>
       <Label>{formatMessage(labels.trackingCode)}</Label>
-      <Text color="muted">{formatMessage(messages.trackingCode)}</Text>
+      <Text color="muted">{`若要统计本网站的访问数据，请将以下代码放置在 HTML 的 <head>...</head> 标签内。`}</Text>
       <TextField value={code} isReadOnly allowCopy asTextArea resize='none' className={'textHeight'}/>
     </Column>
   );

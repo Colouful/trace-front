@@ -230,13 +230,13 @@
   "label.cohort": [
     {
       "type": 0,
-      "value": "同期群"
+      "value": "用户群组"
     }
   ],
   "label.cohorts": [
     {
       "type": 0,
-      "value": "同期群"
+      "value": "用户群组"
     }
   ],
   "label.compare": [
@@ -1308,7 +1308,13 @@
   "label.segment": [
     {
       "type": 0,
-      "value": "细分标签"
+      "value": "用户细分"
+    }
+  ],
+  "label.save-segment": [
+    {
+      "type": 0,
+      "value": "保存为【用户细分】"
     }
   ],
   "label.realtime": [
@@ -1458,7 +1464,7 @@
   "label.segments": [
     {
       "type": 0,
-      "value": "细分标签"
+      "value": "用户细分"
     }
   ],
   "label.select": [
