@@ -31,8 +31,8 @@ export function SessionsPage({ websiteId }) {
           <TabPanel id="activity">
             <SessionsDataTable websiteId={websiteId} />
           </TabPanel>
-          <TabPanel id="properties">
-            <SessionProperties websiteId={websiteId} />
+          <TabPanel id="properties" key="properties">
+            {tab === 'properties' && <SessionProperties websiteId={websiteId} />}
           </TabPanel>
         </Tabs>
       </Panel>

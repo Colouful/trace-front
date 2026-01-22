@@ -19,6 +19,7 @@ export interface RetentionProps {
 export function Retention({ websiteId, days = DAYS, startDate, endDate }: RetentionProps) {
   const { formatMessage, labels } = useMessages();
   const { locale } = useLocale();
+  const showDay = locale === 'zh-CN' ? '第X天' : 'Day X'
   const { data, error, isLoading } = useResultQuery('retention', {
     websiteId,
     startDate,
@@ -78,7 +79,7 @@ export function Retention({ websiteId, days = DAYS, startDate, endDate }: Retent
                 {days.map(n => (
                   <Column key={n}>
                     <Text weight="bold" align="center" wrap="nowrap">
-                      {formatMessage(labels.day)} {n}
+                      {showDay?.replace('X', n.toString())}
                     </Text>
                   </Column>
                 ))}

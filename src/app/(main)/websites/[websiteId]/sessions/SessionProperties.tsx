@@ -15,7 +15,10 @@ export function SessionProperties({ websiteId }: { websiteId: string }) {
   const { formatMessage, labels } = useMessages();
   const { data, isLoading, isFetching, error } = useSessionDataPropertiesQuery(websiteId);
 
-  const properties: string[] = data?.map(e => e.propertyName);
+  const properties: string[] = useMemo(() => {
+    if (!data || !Array.isArray(data)) return [];
+    return data.map(e => e.property || e.propertyName).filter(Boolean);
+  }, [data]);
 
   return (
     <LoadingPanel
@@ -26,7 +29,7 @@ export function SessionProperties({ websiteId }: { websiteId: string }) {
       minHeight="300px"
     >
       <Column gap="6">
-        {data && (
+        {data && properties && properties.length > 0 && (
           <Grid columns="repeat(auto-fill, minmax(300px, 1fr))" gap>
             <Select
               label={formatMessage(labels.event)}
@@ -34,7 +37,7 @@ export function SessionProperties({ websiteId }: { websiteId: string }) {
               onChange={setPropertyName}
               placeholder=""
             >
-              {properties?.map(p => (
+              {properties.map(p => (
                 <ListItem key={p} id={p}>
                   {p}
                 </ListItem>
