@@ -242,7 +242,7 @@
   "label.compare": [
     {
       "type": 0,
-      "value": "比较"
+      "value": "数据对比"
     }
   ],
   "label.compare-dates": [
@@ -596,7 +596,7 @@
   "label.events": [
     {
       "type": 0,
-      "value": "事件"
+      "value": "用户事件"
     }
   ],
   "label.exists": [
@@ -1122,7 +1122,7 @@
   "label.overview": [
     {
       "type": 0,
-      "value": "概览"
+      "value": "数据概览"
     }
   ],
   "label.owner": [
@@ -1512,7 +1512,7 @@
   "label.sessions": [
     {
       "type": 0,
-      "value": "会话"
+      "value": "会话用户"
     }
   ],
   "label.settings": [
