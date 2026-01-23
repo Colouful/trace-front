@@ -564,7 +564,7 @@ function LoginPage() {
               <div className="size-8 rounded-lg bg-primary-foreground/10 backdrop-blur-sm flex items-center justify-center">
                 <Sparkles className="size-4" />
               </div>
-              <span>无名</span>
+              <span>百观埋点</span>
             </div>
           </div>
 

@@ -29,7 +29,7 @@ export function GoalsPage({ websiteId }: { websiteId: string }) {
           <Button
             variant="zero"
             onPress={() => setViewMode(viewMode === 'card' ? 'list' : 'card')}
-            title={viewMode === 'card' ? '切换到列表视图' : '切换到卡片视图'}
+            // title={viewMode === 'card' ? '切换到列表视图' : '切换到卡片视图'}
             style={{ marginRight: '8px' }}
           >
             <Row gap="2" alignItems="center">
