@@ -37,7 +37,6 @@ export function WorldMap({ websiteId, data, ...props }: WorldMapProps) {
     () => (data || mapData ? percentFilter((data || mapData) as any[]) : []),
     [data, mapData],
   );
-  console.log('mapData', mapData);
 
   const getFillColor = (code: string) => {
     if (code === 'AQ') return;

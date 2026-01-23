@@ -6,6 +6,7 @@ export function SectionHeader({
   description,
   icon,
   children,
+  leftChildren,
   ...props
 }: {
   title?: string;
@@ -14,10 +15,12 @@ export function SectionHeader({
   allowEdit?: boolean;
   className?: string;
   children?: ReactNode;
+  leftChildren?: ReactNode;
 } & RowProps) {
   return (
     <Row {...props} justifyContent="space-between" alignItems="center" height="60px">
       <Row gap="3" alignItems="center">
+        {leftChildren}
         {icon && <Icon size="md">{icon}</Icon>}
         {title && <Heading size="3">{title}</Heading>}
         {description && <Text color="muted">{description}</Text>}
