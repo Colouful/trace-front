@@ -1,11 +1,13 @@
-import { Column, DataColumn, DataTable, Dialog, Icon, Row, Text } from '@umami/react-zen';
-import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { useState } from 'react';
+import { Button, Column, DataColumn, DataTable, Dialog, Icon, Row, Text } from '@umami/react-zen';
 import { useMessages, useResultQuery } from '@/components/hooks';
 import { File, User } from '@/components/icons';
 import { ReportEditButton } from '@/components/input/ReportEditButton';
 import { Lightning } from '@/components/svg';
 import { formatLongNumber } from '@/lib/format';
 import { GoalEditForm } from './GoalEditForm';
+import { GoalUsersModal } from './GoalUsersModal';
+import { getGoalUsers } from './goalUsers';
 import type { GoalData } from './Goal';
 
 interface GoalListProps {
@@ -133,17 +135,26 @@ function GoalValueCell({ goal }: { goal: any }) {
   );
 }
 
+interface ExtendedGoalData extends GoalData {}
+
 function GoalConversionCell({ goal, startDate, endDate }: { goal: any; startDate: Date; endDate: Date }) {
   const { formatMessage, labels } = useMessages();
-  const { data, error, isLoading, isFetching } = useResultQuery<GoalData>(goal.type, {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { data, error, isLoading, isFetching } = useResultQuery<ExtendedGoalData>(goal.type, {
     websiteId: goal.websiteId,
     startDate,
     endDate,
     ...goal.parameters,
   });
 
-  const goalData: GoalData = data || { num: 0, total: 0 };
+  const goalData: ExtendedGoalData = data || { num: 0, total: 0 };
   const conversionRate = goalData.total ? Math.round((+goalData.num / +goalData.total) * 100) : 0;
+
+  const { convertedUsers, allUsers, convertedCount, allCount } = getGoalUsers(goalData);
+
+  const handleClick = () => {
+    setIsModalOpen(true);
+  };
 
   if (isLoading || isFetching) {
     return <Text color="muted">-</Text>;
@@ -154,19 +165,37 @@ function GoalConversionCell({ goal, startDate, endDate }: { goal: any; startDate
   }
 
   return (
-    <Row alignItems="center" gap="3" justifyContent="flex-start">
-      <Row alignItems="center" gap="2">
-        <Icon>
-          <User />
-        </Icon>
-        <Text size="2" color="muted" title={`${goalData.num} / ${goalData.total}`}>
-          {`${formatLongNumber(goalData.num)} / ${formatLongNumber(goalData.total)}`}
-        </Text>
-      </Row>
-      <Text weight="bold" size="3">
-        {conversionRate}%
-      </Text>
-    </Row>
+    <>
+      <Button
+        variant="zero"
+        onPress={handleClick}
+        style={{ padding: 0, width: '100%', justifyContent: 'flex-start' }}
+      >
+        <Row alignItems="center" gap="3" justifyContent="flex-start">
+          <Row alignItems="center" gap="2">
+            <Icon>
+              <User />
+            </Icon>
+            <Text size="2" color="muted" title={`${goalData.num} / ${goalData.total}`}>
+              {`${formatLongNumber(goalData.num)} / ${formatLongNumber(goalData.total)}`}
+            </Text>
+          </Row>
+          <Text weight="bold" size="3">
+            {conversionRate}%
+          </Text>
+        </Row>
+      </Button>
+      <GoalUsersModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        convertedUsers={convertedUsers}
+        allUsers={allUsers}
+        convertedCount={convertedCount}
+        allCount={allCount}
+        goalName={goal.name}
+        websiteId={goal.websiteId}
+      />
+    </>
   );
 }
 
