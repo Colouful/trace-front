@@ -94,12 +94,16 @@ export function WebsiteShareForm({ websiteId, shareId, onSave, onClose }: Websit
             </Column>
           </Row>
         )}
-        <FormButtons justifyContent="flex-end">
+        {
+          currentId && <>
+          <FormButtons justifyContent="flex-end">
           <Row alignItems="center" gap>
             {onClose && <Button onPress={onClose}>{formatMessage(labels.cancel)}</Button>}
             <FormSubmitButton isDisabled={false}>{formatMessage(labels.save)}</FormSubmitButton>
           </Row>
         </FormButtons>
+        </>
+        }
       </Column>
     </Form>
   );

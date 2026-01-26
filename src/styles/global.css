@@ -46,6 +46,18 @@ a:hover {
 
 .textHeight{
   textarea{
-    height: 248px !important;
+    height: 260px !important;
+  }
+}
+
+.textHeightLow{
+  textarea{
+    height: 38px !important;
+  }
+}
+
+.textHeightMid{
+  textarea{
+    height: 164px !important;
   }
 }
