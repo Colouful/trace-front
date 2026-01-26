@@ -37,7 +37,7 @@ export function Journey({ websiteId, steps, startStep, endStep }: JourneyProps) 
   useEscapeKey(() => setSelectedNode(null));
 
   // 确保即使没有数据也显示列结构
-  const journeyData = data || [];
+  const journeyData = Array.isArray(data) ? data : data ? [data] : [];
 
   const columns = useMemo(() => {
     if (!journeyData || journeyData.length === 0) {
@@ -56,8 +56,14 @@ export function Journey({ websiteId, steps, startStep, endStep }: JourneyProps) 
     for (let columnIndex = 0; columnIndex < +steps; columnIndex++) {
       const nodes = {};
 
-      journeyData.forEach(({ items, count }: any, nodeIndex: any) => {
+      journeyData.forEach(({ items, count, pageTitleItems }: any, nodeIndex: any) => {
         const name = items[columnIndex];
+        const pageTitle = pageTitleItems?.[columnIndex];
+        const displayName = name?.includes('/')
+          ? pageTitle
+            ? `${name}->${pageTitle}`
+            : name
+          : name;
 
         if (name) {
           const selected = !!selectedPaths.find(({ items }) => items[columnIndex] === name);
@@ -68,6 +74,7 @@ export function Journey({ websiteId, steps, startStep, endStep }: JourneyProps) 
 
             nodes[name] = {
               name,
+              displayName,
               count,
               totalCount: count,
               nodeIndex,
@@ -81,6 +88,9 @@ export function Journey({ websiteId, steps, startStep, endStep }: JourneyProps) 
             };
           } else {
             nodes[name].totalCount += count;
+            if (nodes[name].displayName === name && displayName && displayName !== name) {
+              nodes[name].displayName = displayName;
+            }
           }
         }
       });
@@ -186,6 +196,7 @@ export function Journey({ websiteId, steps, startStep, endStep }: JourneyProps) 
                   {nodes.map(
                     ({
                       name,
+                      displayName,
                       totalCount,
                       selected,
                       active,
@@ -223,9 +234,14 @@ export function Journey({ websiteId, steps, startStep, endStep }: JourneyProps) 
                             })}
                             onClick={() => handleClick(name, columnIndex, paths)}
                           >
-                            <Row alignItems="center" className={styles.name} title={name} gap>
+                            <Row
+                              alignItems="center"
+                              className={styles.name}
+                              title={displayName || name}
+                              gap
+                            >
                               <Icon>{name.startsWith('/') ? <File /> : <Lightning />}</Icon>
-                              <Text truncate>{name}</Text>
+                              <Text truncate>{displayName || name}</Text>
                             </Row>
                             <div className={styles.count} title={nodeCount}>
                               <TooltipTrigger

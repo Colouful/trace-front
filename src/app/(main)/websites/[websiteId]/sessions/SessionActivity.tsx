@@ -48,11 +48,11 @@ export function SessionActivity({
     <LoadingPanel data={data} isLoading={isLoading} error={error}>
       <Column gap>
         {data?.map(
-          ({ eventId, createdAt, urlPath, eventName, visitId, hasData }) => {
+          ({ eventId, createdAt, urlPath, eventName, visitId, hasData, pageTitle }) => {
             const showHeader =
               !lastDay || !isSameDay(new Date(lastDay), new Date(createdAt));
             lastDay = createdAt;
-
+            const showPageTitle = pageTitle && pageTitle !== '' ? ` -> ${pageTitle}` : ''
             return (
               <Column key={eventId} gap>
                 {showHeader && (
@@ -78,7 +78,7 @@ export function SessionActivity({
                       style={{ maxWidth: isMobile ? "400px" : null }}
                       truncate
                     >
-                      {eventName || urlPath}
+                      {eventName || `${urlPath}${showPageTitle}`}
                     </Text>
                     {hasData > 0 && (
                       <PropertiesButton
