@@ -14,6 +14,7 @@ import { useApi, useUpdateQuery } from "@/components/hooks";
 import { setUser } from "@/store/app";
 import { useQueryClient } from "@tanstack/react-query";
 import { DEFAULT_THEME } from "@/lib/constants";
+import newLogo from "@/assets/new_logo.png";
 
 interface PupilProps {
   size?: number;
@@ -923,6 +924,14 @@ function LoginPage() {
               className="text-center mb-10"
               style={{ marginBottom: "2.5rem" }}
             >
+              <div className="flex items-center justify-center" style={{ marginLeft: -20 }}>
+                <img
+                  src={newLogo}
+                  alt="Logo"
+                  style={{ width: 150, height: 150 }}
+                  className="mx-auto mb-4 h-12 w-12 object-contain "
+                />
+              </div>
               <h1
                 className="text-3xl font-bold tracking-tight mb-2"
                 style={{ color: "#000000", marginBottom: "0.5rem" }}

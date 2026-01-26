@@ -6,6 +6,47 @@ import { Checkbox } from '@/components/ui/checkbox';
 const SCRIPT_NAME = 'script.js';
 const TRACKING_SCRIPT_NAME = 'tracking.js';
 
+const buildInitDiyReportCode = (websiteId: string) =>
+  [
+    'if (window?.umamiTrace) {',
+    '  window.umamiTrace.init({',
+    "    appid: '应用id', //应用id 用于标识应用，例如：person_jdrisk_web",
+    `    websiteId: '${websiteId}', //网站id`,
+    "    store_pre: '存储前缀', //存储前缀；存储重试队列信息，每个项目对应一个存储前缀，例如：pre_person_jdrisk_web_",
+    "    zuid: '设备id', //设备id 用于标识设备，每个设备对应一个设备id，例如：device_1234567890。可以为空",
+    "    appver: '1.0.6', //应用版本 用于标识应用版本，例如：1.0.6",
+    "    ugidName: '用户id的key值', //用户id的key值。例如：ugid。可以为空",
+    "    tokenIdName: '存储在localstorage token的key值', //tokenIdName用来获取用户token的key值。例如：token。可以为空",
+    '    reportFunction: async (url, data, config) => {',
+    '      const reportData = data?.[0];',
+    '      if (!reportData) {',
+    "        console.warn('reportFunc: 没有数据需要上报');",
+    '        return;',
+    '      }',
+    '      try {',
+    "        if (!window?.umami || typeof window?.umami.track !== 'function') {",
+    "          throw new Error('window?.umami.track 不存在或不是函数');",
+    '        }',
+    '        const result = window?.umami.track(reportData.eleId, reportData);',
+    "        if (result && typeof result.then === 'function') {",
+    '          await result;',
+    '        }',
+    '        return result;',
+    '      } catch (error) {',
+    "        console.error('reportFunc 上报失败:', error);",
+    '        throw error;',
+    '      }',
+    '    }, //上报函数',
+    '    success: data => {',
+    "      // console.log('回调成功:数据已上报', 'success');",
+    '    },',
+    '    error: data => {',
+    "      // console.log('回调失败:数据上报失败', 'error');",
+    '    }',
+    '  });',
+    '}',
+  ].join('\n');
+
 export function WebsiteTrackingCode({
   websiteId,
   hostUrl,
@@ -92,50 +133,10 @@ export function WebsiteTrackingCode({
 
   const code = codeLines.join('\n');
 
-  const initDiyReportCodeLines = [
-    'if (window?.umamiTrace) {',
-    '  window.umamiTrace.init({',
-    "    appid: '应用id', //应用id 用于标识应用，例如：person_jdrisk_web",
-    `    websiteId: '${websiteId}', //网站id`,
-    "    store_pre: '存储前缀', //存储前缀；存储重试队列信息，每个项目对应一个存储前缀，例如：pre_person_jdrisk_web_",
-    "    zuid: '设备id', //设备id 用于标识设备，每个设备对应一个设备id，例如：device_1234567890。可以为空",
-    "    appver: '1.0.6', //应用版本 用于标识应用版本，例如：1.0.6",
-    "    ugidName: '用户id的key值', //用户id的key值。例如：ugid。可以为空",
-    "    tokenIdName: '存储在localstorage token的key值', //tokenIdName用来获取用户token的key值。例如：token。可以为空",
-    '    reportFunction: async (url, data, config) => {',
-    '      const reportData = data?.[0];',
-    '      if (!reportData) {',
-    "        console.warn('reportFunc: 没有数据需要上报');",
-    '        return;',
-    '      }',
-    '      try {',
-    "        if (!window?.umami || typeof window?.umami.track !== 'function') {",
-    "          throw new Error('window?.umami.track 不存在或不是函数');",
-    '        }',
-    '        const result = window?.umami.track(reportData.eleId, reportData);',
-    "        if (result && typeof result.then === 'function') {",
-    '          await result;',
-    '        }',
-    '        return result;',
-    '      } catch (error) {',
-    "        console.error('reportFunc 上报失败:', error);",
-    '        throw error;',
-    '      }',
-    '    }, //上报函数',
-    '    success: data => {',
-    "      // console.log('回调成功:数据已上报', 'success');",
-    '    },',
-    '    error: data => {',
-    "      // console.log('回调失败:数据上报失败', 'error');",
-    '    }',
-    '  });',
-    '}',
-  ];
-
   const identifyCode = `window?.umami?.identify(uniqueId, params?={});
   `
 
-  const initDiyReportCode = initDiyReportCodeLines.join('\n');
+  const initDiyReportCode = buildInitDiyReportCode(websiteId);
 
   const manualReportCode = `
   window?.umami?.track(props => ({
@@ -191,4 +192,3 @@ export function WebsiteTrackingCode({
     </Column>
   );
 }
-Text
