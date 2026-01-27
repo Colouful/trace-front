@@ -13,8 +13,9 @@ import {
 } from '@umami/react-zen';
 import { RefreshCcw } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
-import { useConfig, useMessages, useUpdateQuery } from '@/components/hooks';
+import { useConfig, useLoginQuery, useMessages, useUpdateQuery } from '@/components/hooks';
 import { getRandomChars } from '@/lib/generate';
+import { ROLES } from '@/lib/constants';
 
 const generateId = () => getRandomChars(16);
 
@@ -30,6 +31,8 @@ export function WebsiteShareForm({ websiteId, shareId, onSave, onClose }: Websit
   const [currentId, setCurrentId] = useState(shareId);
   const { mutateAsync, error, touch, toast } = useUpdateQuery(`/websites/${websiteId}`);
   const { cloudMode } = useConfig();
+  const { user } = useLoginQuery();
+  const isAdminUser = user?.role === ROLES.admin || user?.isAdmin;
 
   const getUrl = useCallback((shareId: string | null | undefined) => {
     if (!shareId) {
@@ -43,14 +46,23 @@ export function WebsiteShareForm({ websiteId, shareId, onSave, onClose }: Websit
   }, [cloudMode]);
 
   const handleGenerate = () => {
+    if (!isAdminUser) {
+      return;
+    }
     setCurrentId(generateId());
   };
 
   const handleSwitch = () => {
+    if (!isAdminUser) {
+      return;
+    }
     setCurrentId(currentId ? null : generateId());
   };
 
   const handleSave = async () => {
+    if (!isAdminUser) {
+      return;
+    }
     const data = {
       shareId: currentId,
     };
@@ -71,7 +83,7 @@ export function WebsiteShareForm({ websiteId, shareId, onSave, onClose }: Websit
   return (
     <Form onSubmit={handleSave} error={getErrorMessage(error)} values={{ url }}>
       <Column gap>
-        <Switch isSelected={!!currentId} onChange={handleSwitch}>
+        <Switch isSelected={!!currentId} onChange={handleSwitch} isDisabled={!isAdminUser}>
           {formatMessage(labels.enableShareUrl)}
         </Switch>
         {currentId && url && (
@@ -85,7 +97,7 @@ export function WebsiteShareForm({ websiteId, shareId, onSave, onClose }: Websit
                   allowCopy
                   style={{ width: '100%' }}
                 />
-                <Button onPress={handleGenerate} variant="quiet">
+                <Button onPress={handleGenerate} variant="quiet" isDisabled={!isAdminUser}>
                   <Icon>
                     <RefreshCcw />
                   </Icon>
@@ -99,7 +111,7 @@ export function WebsiteShareForm({ websiteId, shareId, onSave, onClose }: Websit
           <FormButtons justifyContent="flex-end">
           <Row alignItems="center" gap>
             {onClose && <Button onPress={onClose}>{formatMessage(labels.cancel)}</Button>}
-            <FormSubmitButton isDisabled={false}>{formatMessage(labels.save)}</FormSubmitButton>
+            <FormSubmitButton isDisabled={!isAdminUser}>{formatMessage(labels.save)}</FormSubmitButton>
           </Row>
         </FormButtons>
         </>

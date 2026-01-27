@@ -64,7 +64,7 @@ const Pupil = ({
     const deltaY = mouseY - pupilCenterY;
     const distance = Math.min(
       Math.sqrt(deltaX ** 2 + deltaY ** 2),
-      maxDistance
+      maxDistance,
     );
 
     const angle = Math.atan2(deltaY, deltaX);
@@ -145,7 +145,7 @@ const EyeBall = ({
     const deltaY = mouseY - eyeCenterY;
     const distance = Math.min(
       Math.sqrt(deltaX ** 2 + deltaY ** 2),
-      maxDistance
+      maxDistance,
     );
 
     const angle = Math.atan2(deltaY, deltaX);
@@ -228,7 +228,6 @@ function LoginPage() {
       try {
         const response = await get("/auth/ticket-login", { ticket });
         const { token, userInfo } = response || {};
-
         if (!token || !userInfo) {
           throw new Error("Invalid response from ticket login");
         }
@@ -257,7 +256,7 @@ function LoginPage() {
         navigate(`/login?${newSearchParams.toString()}`, { replace: true });
       }
     },
-    [get, navigate, searchParams, isTicketLoading]
+    [get, navigate, searchParams, isTicketLoading],
   );
 
   useEffect(() => {
@@ -335,12 +334,15 @@ function LoginPage() {
   useEffect(() => {
     if (password.length > 0 && showPassword) {
       const schedulePeek = () => {
-        const peekInterval = setTimeout(() => {
-          setIsPurplePeeking(true);
-          setTimeout(() => {
-            setIsPurplePeeking(false);
-          }, 800); // Peek for 800ms
-        }, Math.random() * 3000 + 2000); // Random peek every 2-5 seconds
+        const peekInterval = setTimeout(
+          () => {
+            setIsPurplePeeking(true);
+            setTimeout(() => {
+              setIsPurplePeeking(false);
+            }, 800); // Peek for 800ms
+          },
+          Math.random() * 3000 + 2000,
+        ); // Random peek every 2-5 seconds
         return peekInterval;
       };
 
@@ -403,7 +405,7 @@ function LoginPage() {
         setIsLoadingCaptcha(false);
       }
     },
-    [get]
+    [get],
   );
 
   // 组件加载时获取验证码
@@ -473,6 +475,9 @@ function LoginPage() {
       queryClient.clear();
       setUser(null);
       localStorage.setItem("umami.auth", JSON.stringify(token));
+      if (user && typeof user === "object") {
+        setUser(user);
+      }
 
       // 接口请求完成后，重置按钮状态
       setIsLoading(false);
@@ -593,10 +598,10 @@ function LoginPage() {
                     password.length > 0 && showPassword
                       ? `skewX(0deg)`
                       : isTyping || (password.length > 0 && !showPassword)
-                      ? `skewX(${
-                          (purplePos.bodySkew || 0) - 12
-                        }deg) translateX(40px)`
-                      : `skewX(${purplePos.bodySkew || 0}deg)`,
+                        ? `skewX(${
+                            (purplePos.bodySkew || 0) - 12
+                          }deg) translateX(40px)`
+                        : `skewX(${purplePos.bodySkew || 0}deg)`,
                   transformOrigin: "bottom center",
                 }}
               >
@@ -608,14 +613,14 @@ function LoginPage() {
                       password.length > 0 && showPassword
                         ? `${20}px`
                         : isLookingAtEachOther
-                        ? `${55}px`
-                        : `${45 + purplePos.faceX}px`,
+                          ? `${55}px`
+                          : `${45 + purplePos.faceX}px`,
                     top:
                       password.length > 0 && showPassword
                         ? `${35}px`
                         : isLookingAtEachOther
-                        ? `${65}px`
-                        : `${40 + purplePos.faceY}px`,
+                          ? `${65}px`
+                          : `${40 + purplePos.faceY}px`,
                   }}
                 >
                   <EyeBall
@@ -631,8 +636,8 @@ function LoginPage() {
                           ? 4
                           : -4
                         : isLookingAtEachOther
-                        ? 3
-                        : undefined
+                          ? 3
+                          : undefined
                     }
                     forceLookY={
                       password.length > 0 && showPassword
@@ -640,8 +645,8 @@ function LoginPage() {
                           ? 5
                           : -4
                         : isLookingAtEachOther
-                        ? 4
-                        : undefined
+                          ? 4
+                          : undefined
                     }
                   />
                   <EyeBall
@@ -657,8 +662,8 @@ function LoginPage() {
                           ? 4
                           : -4
                         : isLookingAtEachOther
-                        ? 3
-                        : undefined
+                          ? 3
+                          : undefined
                     }
                     forceLookY={
                       password.length > 0 && showPassword
@@ -666,8 +671,8 @@ function LoginPage() {
                           ? 5
                           : -4
                         : isLookingAtEachOther
-                        ? 4
-                        : undefined
+                          ? 4
+                          : undefined
                     }
                   />
                 </div>
@@ -688,12 +693,12 @@ function LoginPage() {
                     password.length > 0 && showPassword
                       ? `skewX(0deg)`
                       : isLookingAtEachOther
-                      ? `skewX(${
-                          (blackPos.bodySkew || 0) * 1.5 + 10
-                        }deg) translateX(20px)`
-                      : isTyping || (password.length > 0 && !showPassword)
-                      ? `skewX(${(blackPos.bodySkew || 0) * 1.5}deg)`
-                      : `skewX(${blackPos.bodySkew || 0}deg)`,
+                        ? `skewX(${
+                            (blackPos.bodySkew || 0) * 1.5 + 10
+                          }deg) translateX(20px)`
+                        : isTyping || (password.length > 0 && !showPassword)
+                          ? `skewX(${(blackPos.bodySkew || 0) * 1.5}deg)`
+                          : `skewX(${blackPos.bodySkew || 0}deg)`,
                   transformOrigin: "bottom center",
                 }}
               >
@@ -705,14 +710,14 @@ function LoginPage() {
                       password.length > 0 && showPassword
                         ? `${10}px`
                         : isLookingAtEachOther
-                        ? `${32}px`
-                        : `${26 + blackPos.faceX}px`,
+                          ? `${32}px`
+                          : `${26 + blackPos.faceX}px`,
                     top:
                       password.length > 0 && showPassword
                         ? `${28}px`
                         : isLookingAtEachOther
-                        ? `${12}px`
-                        : `${32 + blackPos.faceY}px`,
+                          ? `${12}px`
+                          : `${32 + blackPos.faceY}px`,
                   }}
                 >
                   <EyeBall
@@ -726,15 +731,15 @@ function LoginPage() {
                       password.length > 0 && showPassword
                         ? -4
                         : isLookingAtEachOther
-                        ? 0
-                        : undefined
+                          ? 0
+                          : undefined
                     }
                     forceLookY={
                       password.length > 0 && showPassword
                         ? -4
                         : isLookingAtEachOther
-                        ? -4
-                        : undefined
+                          ? -4
+                          : undefined
                     }
                   />
                   <EyeBall
@@ -748,15 +753,15 @@ function LoginPage() {
                       password.length > 0 && showPassword
                         ? -4
                         : isLookingAtEachOther
-                        ? 0
-                        : undefined
+                          ? 0
+                          : undefined
                     }
                     forceLookY={
                       password.length > 0 && showPassword
                         ? -4
                         : isLookingAtEachOther
-                        ? -4
-                        : undefined
+                          ? -4
+                          : undefined
                     }
                   />
                 </div>
@@ -924,7 +929,10 @@ function LoginPage() {
               className="text-center mb-10"
               style={{ marginBottom: "2.5rem" }}
             >
-              <div className="flex items-center justify-center" style={{ marginLeft: -20 }}>
+              <div
+                className="flex items-center justify-center"
+                style={{ marginLeft: -20 }}
+              >
                 <img
                   src={newLogo}
                   alt="Logo"
@@ -964,7 +972,7 @@ function LoginPage() {
                   required
                   className={cn(
                     styles.input,
-                    usernameError && styles.inputError
+                    usernameError && styles.inputError,
                   )}
                 />
                 {usernameError && (
@@ -990,7 +998,7 @@ function LoginPage() {
                     className={cn(
                       styles.input,
                       styles.inputWithIcon,
-                      passwordError && styles.inputError
+                      passwordError && styles.inputError,
                     )}
                   />
                   <button
@@ -1032,7 +1040,7 @@ function LoginPage() {
                     className={cn(
                       styles.input,
                       styles.inputFlex,
-                      captchaError && styles.inputError
+                      captchaError && styles.inputError,
                     )}
                   />
                   <div

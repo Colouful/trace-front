@@ -27,6 +27,7 @@ export function LoginForm() {
     try {
       const response = await mutateAsync(data);
       const { token, user } = response || {};
+      console.log("user", user);
 
       if (!token) {
         console.error("[LoginForm] 没有获取到 token");
