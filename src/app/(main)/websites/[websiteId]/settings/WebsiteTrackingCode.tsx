@@ -17,32 +17,6 @@ const buildInitDiyReportCode = (websiteId: string) =>
     "    appver: '1.0.6', //应用版本 用于标识应用版本，例如：1.0.6",
     "    ugidName: '用户id的key值', //用户id的key值。例如：ugid。可以为空",
     "    tokenIdName: '存储在localstorage token的key值', //tokenIdName用来获取用户token的key值。例如：token。可以为空",
-    "    reportFunction: async (url, data, config) => {",
-    "      const reportData = data?.[0];",
-    "      if (!reportData) {",
-    "        console.warn('reportFunc: 没有数据需要上报');",
-    "        return;",
-    "      }",
-    "      try {",
-    "        if (!window?.umami || typeof window?.umami.track !== 'function') {",
-    "          throw new Error('window?.umami.track 不存在或不是函数');",
-    "        }",
-    "        const result = window?.umami.track(reportData.eleId, reportData);",
-    "        if (result && typeof result.then === 'function') {",
-    "          await result;",
-    "        }",
-    "        return result;",
-    "      } catch (error) {",
-    "        console.error('reportFunc 上报失败:', error);",
-    "        throw error;",
-    "      }",
-    "    }, //上报函数",
-    "    success: data => {",
-    "      // console.log('回调成功:数据已上报', 'success');",
-    "    },",
-    "    error: data => {",
-    "      // console.log('回调失败:数据上报失败', 'error');",
-    "    }",
     "  });",
     "}",
   ].join("\n");
@@ -222,19 +196,6 @@ export function WebsiteTrackingCode({
         resize="none"
         className={"textHeight"}
       />
-      <Label>设置会话用户的唯一标识（可选）</Label>
-      <Text color="muted">
-        用户的登录名称或者用户id等。例如：
-        {`window.umami.identify('Bob', { name: 'Bob', email: 'bob@aol.com' })`}
-      </Text>
-      <TextField
-        value={identifyCode}
-        isReadOnly
-        allowCopy
-        asTextArea
-        resize="none"
-        className={"textHeightLow"}
-      />
 
       {customTrack && (
         <>
@@ -250,6 +211,20 @@ export function WebsiteTrackingCode({
           />
         </>
       )}
+
+      <Label>设置会话用户的唯一标识（可选）</Label>
+      <Text color="muted">
+        用户的登录名称或者用户id等。例如：
+        {`window.umami.identify('Bob', { name: 'Bob', email: 'bob@aol.com' })`}
+      </Text>
+      <TextField
+        value={identifyCode}
+        isReadOnly
+        allowCopy
+        asTextArea
+        resize="none"
+        className={"textHeightLow"}
+      />
     </Column>
   );
 }
