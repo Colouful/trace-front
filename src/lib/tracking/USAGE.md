@@ -157,6 +157,7 @@ pnpm build:tracking
     src="http://localhost:3009/tracking.js" 
     data-website-id="test-website"
     data-report-url="http://localhost:3009/api/tracking"
+    data-open-router="true"
   ></script>
 
   <!-- 输入框示例 -->
@@ -196,6 +197,9 @@ pnpm build:tracking
 1. **元素标识规则**：
    - 输入框：`data-zybd` 属性值需包含 `aci`（如 `aci_username`）
    - 按钮：`data-zybd` 属性值需包含 `acb`（如 `acb_submit`）
+2. **路由上报仅依赖 Umami**：
+   - 仅启用页面路由上报时可不设置 `data-report-url` / `data-host-url`
+   - 此时会自动关闭输入框/按钮监控，避免无效上报
 
 2. **上报URL**：确保上报接口支持 CORS，允许跨域请求
 

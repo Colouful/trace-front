@@ -17,7 +17,7 @@ import type { TrackingConfig } from "./types";
 let searchLevel = 0;
 
 // 已绑定事件的元素集合（防止重复绑定）
-const boundElements = new Set<string>();
+const boundElements = new Map<string, HTMLElement>();
 
 /**
  * 向上查找上报节点
@@ -104,10 +104,11 @@ export function bindInputEvents(
   const elementKey = `${eleId}_${currentTargetNode.tagName}_${
     currentTargetNode.type || ""
   }`;
-  if (boundElements.has(elementKey)) {
+  const existingElement = boundElements.get(elementKey);
+  if (existingElement === currentTargetNode) {
     return;
   }
-  boundElements.add(elementKey);
+  boundElements.set(elementKey, currentTargetNode);
 
   // 绑定 input 事件
   currentTargetNode.addEventListener(
@@ -210,7 +211,6 @@ export function initTracker(postConfig: TrackingConfig): void {
 
     // 处理输入框（仅在开启输入框监听时处理）
     if (config.tracking.enabledInput && isInputElement(target)) {
-      const acquisitionData = getAcquisitionData();
       const targetNode = getNearestParent(target, config.tracking.inputIdType);
 
       if (!targetNode) {
@@ -227,9 +227,9 @@ export function initTracker(postConfig: TrackingConfig): void {
           | HTMLTextAreaElement;
       }
 
-      // 检查是否已绑定过事件
+      // 检查是否已绑定过事件（bindInputEvents 内部做去重）
       const eleId = targetNode.getAttribute("data-zybd");
-      if (eleId && (!acquisitionData || !acquisitionData[eleId])) {
+      if (eleId) {
         bindInputEvents(
           target,
           targetNode,

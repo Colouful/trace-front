@@ -5,6 +5,10 @@
 import { setConfig, getConfig, resetConfig } from "./config";
 import { initTracker, clearBoundElements, removeTracker } from "./tracker";
 import {
+  initPageRouteTracking,
+  destroyPageRouteTracking,
+} from "./pageReportTrack";
+import {
   uploadInputData,
   uploadClickData,
   uploadDataWithBeacon,
@@ -67,6 +71,11 @@ export function init(postConfig: TrackingConfig): void {
 
   // 初始化追踪
   initTracker(postConfig);
+  if (config.tracking?.enabledRoute) {
+    initPageRouteTracking();
+  } else {
+    destroyPageRouteTracking();
+  }
 
   // 注册页面卸载事件，使用 sendBeacon 作为兜底
   if (typeof window !== "undefined") {
@@ -130,6 +139,7 @@ export function destroy(): void {
 
   // 移除事件监听器
   removeTracker();
+  destroyPageRouteTracking();
 
   // 清空配置
   currentPostConfig = null;

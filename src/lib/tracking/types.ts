@@ -66,6 +66,8 @@ export interface ModuleConfig {
     enabledInput?: boolean;
     /** 是否开启按钮监听 */
     enabledButton?: boolean;
+    /** 是否开启页面路由监听 */
+    enabledRoute?: boolean;
     /** 最大向上查找层级 */
     maxParentLevel?: number;
     /** 支持的输入框类型 */

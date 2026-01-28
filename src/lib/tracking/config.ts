@@ -19,6 +19,7 @@ const defaultConfig: Required<ModuleConfig> = {
   tracking: {
     enabledInput: true,
     enabledButton: true,
+    enabledRoute: false,
     maxParentLevel: 8,
     inputTypes: ['text', 'tel', 'password', 'email', 'number', 'search', 'url'],
     inputIdType: 'aci',
