@@ -81,24 +81,10 @@ function initFromScriptTag(
     return;
   }
 
-  let trackingConfig:
-    | {
-        enabledRoute?: boolean;
-        enabledInput?: boolean;
-        enabledButton?: boolean;
-      }
-    | undefined;
+  let trackingConfig: { enabledRoute?: boolean } | undefined;
 
-  if (scriptConfig.openRouter !== undefined || !hasReportUrl) {
-    trackingConfig = {};
-    if (scriptConfig.openRouter !== undefined) {
-      trackingConfig.enabledRoute = scriptConfig.openRouter;
-    }
-    // 未配置上报地址时，禁用输入/按钮监听，避免无效上报
-    if (!hasReportUrl) {
-      trackingConfig.enabledInput = false;
-      trackingConfig.enabledButton = false;
-    }
+  if (scriptConfig.openRouter !== undefined) {
+    trackingConfig = { enabledRoute: scriptConfig.openRouter };
   }
 
   // 设置模块配置
