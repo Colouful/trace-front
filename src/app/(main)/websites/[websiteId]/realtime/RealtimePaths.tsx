@@ -19,11 +19,11 @@ export function RealtimePaths({ data }: { data: any }) {
   };
 
   const pages = percentFilter(
-    Object.keys(urls)
+    Object.keys(urls || {})
       .map(key => {
         return {
           x: key,
-          y: urls[key],
+          y: urls![key],
         };
       })
       .sort(thenby.firstBy('y', -1))

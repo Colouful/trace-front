@@ -19,11 +19,11 @@ export function RealtimeReferrers({ data }: { data: any }) {
   };
 
   const domains = percentFilter(
-    Object.keys(referrers)
+    Object.keys(referrers || {})
       .map(key => {
         return {
           x: key,
-          y: referrers[key],
+          y: referrers![key],
         };
       })
       .sort(thenby.firstBy('y', -1))

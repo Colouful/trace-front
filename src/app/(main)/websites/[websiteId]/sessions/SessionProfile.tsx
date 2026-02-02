@@ -1,7 +1,5 @@
 import {
-  Button,
   Column,
-  Icon,
   Row,
   Tab,
   TabList,
@@ -9,7 +7,6 @@ import {
   Tabs,
   TextField,
 } from '@umami/react-zen';
-import { X } from 'lucide-react';
 import { Avatar } from '@/components/common/Avatar';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { useMessages, useWebsiteSessionQuery } from '@/components/hooks';
@@ -21,11 +18,9 @@ import { SessionStats } from './SessionStats';
 export function SessionProfile({
   websiteId,
   sessionId,
-  onClose,
 }: {
   websiteId: string;
   sessionId: string;
-  onClose?: () => void;
 }) {
   const { data, isLoading, error } = useWebsiteSessionQuery(websiteId, sessionId);
   const { formatMessage, labels } = useMessages();
@@ -39,17 +34,7 @@ export function SessionProfile({
       loadingPlacement="absolute"
     >
       {data && (
-        <Column gap>
-          {onClose && (
-            <Row justifyContent="flex-end">
-              <Button onPress={onClose} variant="quiet">
-                <Icon>
-                  <X />
-                </Icon>
-              </Button>
-            </Row>
-          )}
-          <Column gap="6">
+        <Column gap="6">
             <Row justifyContent="center" alignItems="center" gap="6">
               <Avatar seed={data?.id} size={128} />
               <Column width="360px">
@@ -57,7 +42,7 @@ export function SessionProfile({
               </Column>
             </Row>
             <SessionStats data={data} />
-            <SessionInfo data={data} />
+            <SessionInfo data={data} websiteId={websiteId} sessionId={sessionId} />
 
             <Tabs>
               <TabList>
@@ -76,7 +61,6 @@ export function SessionProfile({
                 <SessionData sessionId={sessionId} websiteId={websiteId} />
               </TabPanel>
             </Tabs>
-          </Column>
         </Column>
       )}
     </LoadingPanel>

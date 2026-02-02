@@ -133,8 +133,26 @@ export function WebsiteTrackingCode({
 
   const code = codeLines.join('\n');
 
-  const identifyCode = `window?.umami?.identify(uniqueId, params?={});
-  `
+  const identifyCode = `// 基础示例：只上报用户名和租户名
+window?.umami?.identify({ 
+  userName: '张三', 
+  tenantName: '某某公司' 
+});
+
+// 完整示例：可以添加任意自定义字段
+window?.umami?.identify({ 
+  userName: '张三',
+  tenantName: '某某公司',
+  userId: '12345',
+  tenantId: 'tenant_001',
+  department: '技术部',        // 部门
+  role: 'admin',              // 角色
+  email: 'user@example.com',  // 邮箱
+  phone: '13800138000',       // 电话
+  region: '北京',             // 地区
+  level: 'VIP',               // 用户等级
+  // ... 可以添加任何业务需要的字段
+});`
 
   const initDiyReportCode = buildInitDiyReportCode(websiteId);
 
@@ -176,9 +194,13 @@ export function WebsiteTrackingCode({
         />
       )}
       <TextField value={code} isReadOnly allowCopy asTextArea resize='none' className={'textHeight'}/>
-      <Label>设置会话用户的唯一标识（可选）</Label>
-      <Text color="muted">用户的登录名称或者用户id等。例如：{`window.umami.identify('Bob', { name: 'Bob', email: 'bob@aol.com' })`}</Text>
-      <TextField value={identifyCode} isReadOnly allowCopy asTextArea resize='none' className={'textHeightLow'} />
+      <Label>设置会话用户信息（可选）</Label>
+      <Text color="muted">
+        用户的业务信息，支持任意自定义字段。所有字段都会被存储到 session_data 表中，可在 Sessions 详情页查看。
+        <br/>
+        建议字段：userName（用户名）、tenantName（租户名）、userId（用户ID）、tenantId（租户ID）、department（部门）、role（角色）等。
+      </Text>
+      <TextField value={identifyCode} isReadOnly allowCopy asTextArea resize='none' className={'textHeight'} />
 
       {
         customTrack && (

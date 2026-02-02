@@ -24,6 +24,8 @@ export interface TrackingConfig {
   ch?: string;
   /** 上报URL（可选，会覆盖全局配置） */
   url?: string;
+  /** 业务用户信息（JSON字符串，包含userId/userName/tenantId） */
+  businessUser?: string | null;
   /** 自定义上报方法 */
   reportFunction?: (url: string, data: TrackingData[], config: TrackingConfig) => Promise<any>;
   /** 成功回调 */

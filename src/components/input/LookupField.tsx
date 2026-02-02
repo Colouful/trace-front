@@ -3,6 +3,7 @@ import { endOfDay, subMonths } from 'date-fns';
 import { type SetStateAction, useMemo, useState } from 'react';
 import { Empty } from '@/components/common/Empty';
 import { useMessages, useWebsiteValuesQuery } from '@/components/hooks';
+import styles from './LookupField.module.css';
 
 export interface LookupFieldProps extends ComboBoxProps {
   websiteId: string;
@@ -54,6 +55,9 @@ export function LookupField({ websiteId, type, value, onChange, ...props }: Look
           <Empty message={formatMessage(messages.noResultsFound)} />
         )
       }
+      popoverProps={{ 
+        className: styles.lookupFieldPopover
+      }}
     >
       {items.map(item => (
         <ListItem key={item} id={item}>
@@ -63,3 +67,4 @@ export function LookupField({ websiteId, type, value, onChange, ...props }: Look
     </ComboBox>
   );
 }
+

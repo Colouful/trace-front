@@ -19,6 +19,13 @@ export function SessionsTable(props: DataTableProps) {
           </Link>
         )}
       </DataColumn>
+      {/* ✅ 添加租户名和用户名列 */}
+      <DataColumn id="tenantName" label="租户名称" width="120px">
+        {(row: any) => row.tenantName || '—'}
+      </DataColumn>
+      <DataColumn id="userName" label="用户名" width="120px">
+        {(row: any) => row.userName || '—'}
+      </DataColumn>
       <DataColumn id="visits" label={formatMessage(labels.visits)} width="80px" />
       <DataColumn id="views" label={formatMessage(labels.views)} width="80px" />
       <DataColumn id="country" label={formatMessage(labels.country)}>

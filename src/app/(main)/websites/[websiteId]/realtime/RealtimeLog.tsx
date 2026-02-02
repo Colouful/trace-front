@@ -147,7 +147,7 @@ export function RealtimeLog({ data }: { data: any }) {
       return [];
     }
 
-    let logs = data.events;
+    let logs = data.events || [];
 
     if (search) {
       logs = logs.filter(({ eventName, urlPath, browser, os, country, device }) => {

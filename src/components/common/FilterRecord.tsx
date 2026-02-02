@@ -4,6 +4,7 @@ import { Empty } from '@/components/common/Empty';
 import { useFilters, useFormat, useWebsiteValuesQuery } from '@/components/hooks';
 import { X } from '@/components/icons';
 import { isSearchOperator } from '@/lib/params';
+import styles from './FilterRecord.module.css';
 
 export interface FilterRecordProps {
   websiteId: string;
@@ -92,6 +93,9 @@ export function FilterRecord({
               onSearch={handleSearch}
               isLoading={isLoading}
               listProps={{ renderEmptyState: () => <Empty /> }}
+              popoverProps={{ 
+                className: styles.filterSelect,
+              }}
               allowSearch
             >
               {items?.map(({ value }) => {

@@ -1,4 +1,5 @@
-import { Column, Dialog, Modal, type ModalProps } from "@umami/react-zen";
+import { Button, Column, Dialog, Icon, Modal, Row, type ModalProps } from "@umami/react-zen";
+import { X } from "lucide-react";
 import { SessionProfile } from "@/app/(main)/websites/[websiteId]/sessions/SessionProfile";
 import { useNavigation } from "@/components/hooks";
 
@@ -34,15 +35,38 @@ export function SessionModal({ websiteId, ...props }: SessionModalProps) {
           margin: "0 auto",
         }}
       >
-        <Dialog variant="sheet" style={{ overflow: "auto", borderRadius: 10 }}>
+        <Dialog variant="sheet" style={{ borderRadius: 10, display: "flex", flexDirection: "column", height: "100%" }}>
           {({ close }) => (
-            <Column padding="6">
-              <SessionProfile
-                websiteId={websiteId}
-                sessionId={session}
-                onClose={() => close()}
-              />
-            </Column>
+            <>
+              <Row
+                justifyContent="flex-end"
+                padding="4"
+                style={{
+                  flexShrink: 0,
+                  backgroundColor: "var(--base1)",
+                  borderBottom: "1px solid var(--base4)",
+                }}
+              >
+                <Button onPress={() => close()} variant="quiet">
+                  <Icon>
+                    <X />
+                  </Icon>
+                </Button>
+              </Row>
+              
+              <Column 
+                padding="6" 
+                style={{ 
+                  flex: 1, 
+                  overflow: "auto" 
+                }}
+              >
+                <SessionProfile
+                  websiteId={websiteId}
+                  sessionId={session}
+                />
+              </Column>
+            </>
           )}
         </Dialog>
       </Column>
