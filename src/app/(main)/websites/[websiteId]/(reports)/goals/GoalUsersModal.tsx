@@ -334,7 +334,6 @@ export function GoalUsersModal({
                 </Column>
               </TabPanel>
             </Tabs>
-            <div>下一页</div>
           </Column>
         )}
       </Dialog>

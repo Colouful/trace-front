@@ -21,6 +21,7 @@ import {
 import { Eye, FileText } from "@/components/icons";
 import { EventData } from "@/components/metrics/EventData";
 import { Lightning } from "@/components/svg";
+import { formatDuration } from "@/app/utils";
 
 export function SessionActivity({
   websiteId,
@@ -39,7 +40,7 @@ export function SessionActivity({
     websiteId,
     sessionId,
     startDate,
-    endDate
+    endDate,
   );
   const { isMobile } = useMobile();
   let lastDay = null;
@@ -48,11 +49,24 @@ export function SessionActivity({
     <LoadingPanel data={data} isLoading={isLoading} error={error}>
       <Column gap>
         {data?.map(
-          ({ eventId, createdAt, urlPath, eventName, visitId, hasData, pageTitle }) => {
+          ({
+            eventId,
+            createdAt,
+            urlPath,
+            eventName,
+            visitId,
+            hasData,
+            pageTitle,
+            duration,
+          }) => {
             const showHeader =
               !lastDay || !isSameDay(new Date(lastDay), new Date(createdAt));
             lastDay = createdAt;
-            const showPageTitle = pageTitle && pageTitle !== '' ? ` -> ${pageTitle}` : ''
+            let showPageTitle =
+              pageTitle && pageTitle !== "" ? ` -> ${pageTitle}` : "";
+            if (showPageTitle && duration) {
+              showPageTitle = ` -> ${pageTitle} （停留时长：${formatDuration(duration)}）`;
+            }
             return (
               <Column key={eventId} gap>
                 {showHeader && (
@@ -90,7 +104,7 @@ export function SessionActivity({
                 </Row>
               </Column>
             );
-          }
+          },
         )}
       </Column>
     </LoadingPanel>
@@ -108,7 +122,7 @@ const PropertiesButton = (props) => {
         </Row>
       </Button>
       <Popover placement="right">
-        <Dialog style={{height: '95vh' }}>
+        <Dialog style={{ height: "95vh" }}>
           <EventData {...props} />
         </Dialog>
       </Popover>
