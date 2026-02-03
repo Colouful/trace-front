@@ -19,6 +19,7 @@ export function WebsiteData({ websiteId, onSave }: { websiteId: string; onSave?:
   const { router, pathname, teamId, renderUrl } = useNavigation();
   const { data: teams } = useUserTeamsQuery(user.id);
   const isAdmin = pathname.startsWith('/admin');
+  const isAdminUser = user?.role === ROLES.admin || user?.isAdmin;
 
   const canTransferWebsite =
     (
@@ -71,7 +72,7 @@ export function WebsiteData({ websiteId, onSave }: { websiteId: string; onSave?:
         description={formatMessage(messages.resetWebsiteWarning)}
       >
         <DialogTrigger>
-          <Button>{formatMessage(labels.reset)}</Button>
+          <Button isDisabled={!isAdminUser}>{formatMessage(labels.reset)}</Button>
           <Modal>
             <Dialog title={formatMessage(labels.resetWebsite)} style={{ width: 400 }}>
               {({ close }) => (
@@ -87,7 +88,7 @@ export function WebsiteData({ websiteId, onSave }: { websiteId: string; onSave?:
         description={formatMessage(messages.deleteWebsiteWarning)}
       >
         <DialogTrigger>
-          <Button data-test="button-delete" variant="danger">
+          <Button data-test="button-delete" variant="danger" isDisabled={!isAdminUser}>
             {formatMessage(labels.delete)}
           </Button>
           <Modal>

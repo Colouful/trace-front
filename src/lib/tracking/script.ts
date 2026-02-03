@@ -12,6 +12,7 @@ function getScriptConfig(): {
   hostUrl?: string;
   reportUrl?: string;
   enabled?: boolean;
+  openRouter?: boolean;
 } {
   if (typeof document === "undefined") {
     return {};
@@ -25,6 +26,7 @@ function getScriptConfig(): {
   const getAttr = (name: string) => script.getAttribute(`data-${name}`);
 
   const hostUrl = getAttr("host-url");
+  const openRouterAttr = getAttr("open-router");
   const reportUrl =
     getAttr("report-url") || (hostUrl ? `${hostUrl}/api/tracking` : undefined);
 
@@ -33,6 +35,7 @@ function getScriptConfig(): {
     hostUrl: hostUrl || undefined,
     reportUrl: reportUrl || undefined,
     enabled: getAttr("enabled") !== "false",
+    openRouter: openRouterAttr === null ? undefined : openRouterAttr === "true",
   };
 }
 
@@ -45,7 +48,11 @@ function autoInit(): void {
   const scriptConfig = getScriptConfig();
 
   // 如果没有配置，不自动初始化
-  if (!scriptConfig.websiteId && !scriptConfig.reportUrl) {
+  if (
+    !scriptConfig.websiteId &&
+    !scriptConfig.reportUrl &&
+    !scriptConfig.openRouter
+  ) {
     return;
   }
 
@@ -61,30 +68,48 @@ function autoInit(): void {
 
 // 从 script 标签配置初始化
 function initFromScriptTag(
-  scriptConfig: ReturnType<typeof getScriptConfig>
+  scriptConfig: ReturnType<typeof getScriptConfig>,
 ): void {
   if (!scriptConfig.enabled) {
     return;
   }
 
   const reportUrl = scriptConfig.reportUrl;
-  if (!reportUrl) {
+  const hasReportUrl = !!reportUrl;
+  const enableRoute = scriptConfig.openRouter === true;
+  if (!hasReportUrl && !enableRoute) {
     return;
   }
 
+  let trackingConfig: { enabledRoute?: boolean } | undefined;
+
+  if (scriptConfig.openRouter !== undefined) {
+    trackingConfig = { enabledRoute: scriptConfig.openRouter };
+  }
+
   // 设置模块配置
-  trackingModule.setConfig({
-    reportUrl: reportUrl,
+  const moduleConfig = {
     enabled: scriptConfig.enabled ?? true,
-  });
+    ...(hasReportUrl ? { reportUrl: reportUrl } : {}),
+    ...(trackingConfig ? { tracking: trackingConfig } : {}),
+  };
+  trackingModule.setConfig(moduleConfig);
 
   // 初始化追踪
-  trackingModule.init({
+  const initConfig: {
+    appid: string;
+    pageId: string;
+    path: string;
+    url?: string;
+  } = {
     appid: scriptConfig.websiteId || "default-app",
     pageId: window.location.pathname,
     path: window.location.pathname,
-    url: reportUrl,
-  });
+  };
+  if (hasReportUrl) {
+    initConfig.url = reportUrl;
+  }
+  trackingModule.init(initConfig);
 }
 
 // 声明全局类型

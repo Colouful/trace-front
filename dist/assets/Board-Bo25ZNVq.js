@@ -1,1 +1,0 @@
-import{j as r}from"./radix-vendor-m2tFDLgY.js";import{C as o,H as n}from"./zen-vendor-B15r1-7D.js";function e({boardId:i}){return r.jsxs(o,{children:[r.jsx(n,{children:"Board title"}),r.jsx("div",{children:i})]})}export{e as Board};

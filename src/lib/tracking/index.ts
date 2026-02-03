@@ -5,6 +5,10 @@
 import { setConfig, getConfig, resetConfig } from "./config";
 import { initTracker, clearBoundElements, removeTracker } from "./tracker";
 import {
+  initPageRouteTracking,
+  destroyPageRouteTracking,
+} from "./pageReportTrack";
+import {
   uploadInputData,
   uploadClickData,
   uploadDataWithBeacon,
@@ -27,10 +31,36 @@ import {
   clearSessionStorageCache,
 } from "./sessionStorageCache";
 import { initBatchReportManager } from "./batchReportManager";
-import type { TrackingConfig, ModuleConfig } from "./types";
+import type { TrackingConfig, ModuleConfig, TrackingData } from "./types";
 
 // 当前上报配置
 let currentPostConfig: TrackingConfig | null = null;
+
+async function defaultReportFunction(
+  url: string,
+  data: TrackingData[],
+  config: TrackingConfig
+): Promise<any> {
+  const reportData = data?.[0];
+  if (!reportData) {
+    console.warn("reportFunc: 没有数据需要上报");
+    return;
+  }
+  try {
+    const umami = typeof window === "undefined" ? null : (window as any).umami;
+    if (!umami || typeof umami.track !== "function") {
+      throw new Error("window.umami.track 不存在或不是函数");
+    }
+    const result = umami.track(reportData.eleId, reportData);
+    if (result && typeof (result as Promise<unknown>).then === "function") {
+      await result;
+    }
+    return result;
+  } catch (error) {
+    console.error("reportFunc 上报失败:", error);
+    throw error;
+  }
+}
 
 /**
  * 初始化埋点监控
@@ -38,6 +68,11 @@ let currentPostConfig: TrackingConfig | null = null;
 export function init(postConfig: TrackingConfig): void {
   if (!postConfig) {
     return;
+  }
+
+  const hasReportUrl = !!(postConfig.url || config.reportUrl);
+  if (!hasReportUrl && !postConfig.reportFunction) {
+    postConfig.reportFunction = defaultReportFunction;
   }
 
   // 保存配置
@@ -67,6 +102,11 @@ export function init(postConfig: TrackingConfig): void {
 
   // 初始化追踪
   initTracker(postConfig);
+  if (config.tracking?.enabledRoute) {
+    initPageRouteTracking();
+  } else {
+    destroyPageRouteTracking();
+  }
 
   // 注册页面卸载事件，使用 sendBeacon 作为兜底
   if (typeof window !== "undefined") {
@@ -130,6 +170,7 @@ export function destroy(): void {
 
   // 移除事件监听器
   removeTracker();
+  destroyPageRouteTracking();
 
   // 清空配置
   currentPostConfig = null;

@@ -39,11 +39,11 @@ pnpm build:tracking
 **script 标签属性说明：**
 - `data-website-id`: 网站ID（可选，用于标识不同的网站）
 - `data-host-url`: 主机URL（可选，如果设置了会自动生成 report-url）
-- `data-report-url`: 上报URL（必需，埋点数据上报的接口地址）
+- `data-report-url`: 上报URL（可选，不设置时使用 reportFunction / Umami 上报）
 - `data-enabled`: 是否启用（可选，默认为 true，设置为 "false" 可禁用）
 
 **自动初始化：**
-- 如果 script 标签配置了 `data-report-url` 或 `data-host-url`，脚本会自动初始化
+- 如果 script 标签配置了 `data-website-id` / `data-report-url` / `data-host-url` / `data-open-router`，脚本会自动初始化
 - 初始化后，会自动开始监控输入框和按钮点击事件
 
 ### 方式2：手动初始化
@@ -157,6 +157,7 @@ pnpm build:tracking
     src="http://localhost:3009/tracking.js" 
     data-website-id="test-website"
     data-report-url="http://localhost:3009/api/tracking"
+    data-open-router="true"
   ></script>
 
   <!-- 输入框示例 -->
@@ -196,6 +197,8 @@ pnpm build:tracking
 1. **元素标识规则**：
    - 输入框：`data-zybd` 属性值需包含 `aci`（如 `aci_username`）
    - 按钮：`data-zybd` 属性值需包含 `acb`（如 `acb_submit`）
+2. **默认上报方式**：
+   - 未设置 `data-report-url` / `data-host-url` 时，默认使用 `reportFunction`（内置为 Umami）
 
 2. **上报URL**：确保上报接口支持 CORS，允许跨域请求
 

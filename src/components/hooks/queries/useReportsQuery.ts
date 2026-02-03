@@ -4,15 +4,15 @@ import { useModified } from '../useModified';
 import { usePagedQuery } from '../usePagedQuery';
 
 export function useReportsQuery(
-  { websiteId, type }: { websiteId: string; type?: string },
+  { websiteId, type, pageSize }: { websiteId: string; type?: string; pageSize?: number },
   options?: ReactQueryOptions,
 ) {
   const { modified } = useModified(`reports:${type}`);
   const { get } = useApi();
 
   return usePagedQuery({
-    queryKey: ['reports', { websiteId, type, modified }],
-    queryFn: async () => get('/reports', { websiteId, type }),
+    queryKey: ['reports', { websiteId, type, pageSize, modified }],
+    queryFn: async (params?: object) => get('/reports', { websiteId, type, pageSize, ...params }),
     enabled: !!websiteId && !!type,
     ...options,
   });

@@ -1,13 +1,18 @@
 import { Form, FormButtons, FormField, FormSubmitButton, TextField } from '@umami/react-zen';
-import { useMessages, useUpdateQuery, useWebsite } from '@/components/hooks';
-import { DOMAIN_REGEX } from '@/lib/constants';
+import { useLoginQuery, useMessages, useUpdateQuery, useWebsite } from '@/components/hooks';
+import { DOMAIN_REGEX, ROLES } from '@/lib/constants';
 
 export function WebsiteEditForm({ websiteId, onSave }: { websiteId: string; onSave?: () => void }) {
   const website = useWebsite();
   const { formatMessage, labels, messages, getErrorMessage } = useMessages();
+  const { user } = useLoginQuery();
+  const isAdminUser = user?.role === ROLES.admin || user?.isAdmin;
   const { mutateAsync, error, touch, toast } = useUpdateQuery(`/websites/${websiteId}`);
 
   const handleSubmit = async (data: any) => {
+    if (!isAdminUser) {
+      return;
+    }
     await mutateAsync(data, {
       onSuccess: async () => {
         toast(formatMessage(messages.saved));
@@ -46,7 +51,11 @@ export function WebsiteEditForm({ websiteId, onSave }: { websiteId: string; onSa
         <TextField />
       </FormField>
       <FormButtons>
-        <FormSubmitButton data-test="button-submit" variant="primary">
+        <FormSubmitButton
+          data-test="button-submit"
+          variant="primary"
+          isDisabled={!isAdminUser}
+        >
           {formatMessage(labels.save)}
         </FormSubmitButton>
       </FormButtons>

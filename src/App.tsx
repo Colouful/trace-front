@@ -6,7 +6,7 @@ import { MobileNav } from "@/app/(main)/MobileNav";
 import { SideNav } from "@/app/(main)/SideNav";
 import { useConfig, useLoginQuery, useNavigation } from "@/components/hooks";
 import { LAST_TEAM_CONFIG } from "@/lib/constants";
-import { removeItem, setItem } from "@/lib/storage";
+import { removeItem, setItem, getItem } from "@/lib/storage";
 import { UpdateNotice } from "@/app/(main)/UpdateNotice";
 import { Providers } from "./Providers";
 import { NewLogin } from "@/app/login/comp/newLogin";
@@ -401,8 +401,7 @@ function MainLayout({ children }) {
 }
 
 function RootRedirect() {
-  const lastTeam = localStorage.getItem(LAST_TEAM_CONFIG);
-
+  const lastTeam = getItem(LAST_TEAM_CONFIG);
   useEffect(() => {
     if (lastTeam) {
       window.location.href = `/teams/${lastTeam}/websites`;
