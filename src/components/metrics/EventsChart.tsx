@@ -5,6 +5,7 @@ import { LoadingPanel } from '@/components/common/LoadingPanel';
 import {
   useDateRange,
   useLocale,
+  useTrackingEventDictQuery,
   useTimezone,
   useWebsiteEventsSeriesQuery,
 } from '@/components/hooks';
@@ -24,7 +25,27 @@ export function EventsChart({ websiteId, focusLabel }: EventsChartProps) {
   } = useDateRange({ timezone: timezone });
   const { locale, dateLocale } = useLocale();
   const { data, isLoading, error } = useWebsiteEventsSeriesQuery(websiteId);
+  const { data: dictData } = useTrackingEventDictQuery(
+    websiteId,
+    { status: 'active' },
+    {
+      staleTime: 5 * 60 * 1000,
+      refetchOnMount: false,
+      refetchOnWindowFocus: false,
+    },
+  );
   const [label, setLabel] = useState<string>(focusLabel);
+
+  const dictMap = useMemo(() => {
+    const map = new Map<string, string>();
+    (dictData || []).forEach(item => {
+      const key = item.event_key || item.eventKey;
+      if (!key) return;
+      const label = item.zh_name || item.zhName || item.en_name || item.enName || key;
+      map.set(key, label);
+    });
+    return map;
+  }, [dictData]);
 
   const chartData: any = useMemo(() => {
     // 即使没有数据也返回空的图表数据结构，确保图表始终显示
@@ -65,7 +86,7 @@ export function EventsChart({ websiteId, focusLabel }: EventsChartProps) {
         datasets: Object.keys(map).map((key, index) => {
           const color = colord(CHART_COLORS[index % CHART_COLORS.length]);
           return {
-            label: key,
+            label: dictMap.get(key) || key,
             data: generateTimeSeries(map[key], startDate, endDate, unit, dateLocale),
             lineTension: 0,
             backgroundColor: color.alpha(0.6).toRgbString(),
@@ -76,7 +97,7 @@ export function EventsChart({ websiteId, focusLabel }: EventsChartProps) {
         focusLabel,
       };
     }
-  }, [data, startDate, endDate, unit, dateLocale, focusLabel]);
+  }, [data, startDate, endDate, unit, dateLocale, focusLabel, dictMap]);
 
   useEffect(() => {
     if (label !== focusLabel) {

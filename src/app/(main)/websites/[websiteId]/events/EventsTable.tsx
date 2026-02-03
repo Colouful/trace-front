@@ -10,23 +10,46 @@ import {
   Popover,
   Row,
   Text,
-} from '@umami/react-zen';
-import { Link } from 'react-router-dom';
-import { Avatar } from '@/components/common/Avatar';
-import { DateDistance } from '@/components/common/DateDistance';
-import { TypeIcon } from '@/components/common/TypeIcon';
-import { useFormat, useMessages, useNavigation } from '@/components/hooks';
-import { Eye, FileText } from '@/components/icons';
-import { EventData } from '@/components/metrics/EventData';
-import { Lightning } from '@/components/svg';
+} from "@umami/react-zen";
+import { useMemo } from "react";
+import { Link } from "react-router-dom";
+import { Avatar } from "@/components/common/Avatar";
+import { DateDistance } from "@/components/common/DateDistance";
+import { TypeIcon } from "@/components/common/TypeIcon";
+import {
+  useFormat,
+  useMessages,
+  useNavigation,
+  useTrackingEventDictQuery,
+} from "@/components/hooks";
+import { Eye, FileText } from "@/components/icons";
+import { EventData } from "@/components/metrics/EventData";
+import { Lightning } from "@/components/svg";
 
-export function EventsTable(props: DataTableProps) {
+type EventsTableProps = Partial<DataTableProps> & { websiteId?: string };
+
+export function EventsTable({ websiteId, ...props }: EventsTableProps) {
   const { formatMessage, labels } = useMessages();
   const { updateParams } = useNavigation();
   const { formatValue } = useFormat();
+  const { data: dictData } = useTrackingEventDictQuery(websiteId || "");
+  const eventNameMap = useMemo(() => {
+    const map = new Map<string, string>();
+
+    (dictData || []).forEach((item) => {
+      const key = item.event_key || item.eventKey;
+      const name = item.zh_name || item.zhName;
+
+      if (key && name) {
+        map.set(key, name);
+      }
+    });
+
+    return map;
+  }, [dictData]);
 
   return (
-    <DataTable {...props}>
+    <DataTable {...(props as DataTableProps)}>
       <DataColumn id="event" label={formatMessage(labels.event)} width="2fr">
         {(row: any) => {
           return (
@@ -34,23 +57,43 @@ export function EventsTable(props: DataTableProps) {
               <Row>
                 <IconLabel
                   icon={row.eventName ? <Lightning /> : <Eye />}
-                  label={formatMessage(row.eventName ? labels.triggeredEvent : labels.viewedPage)}
+                  label={formatMessage(
+                    row.eventName ? labels.triggeredEvent : labels.viewedPage,
+                  )}
                 />
               </Row>
               <Text
                 weight="bold"
-                style={{ maxWidth: '300px' }}
+                style={{ maxWidth: "300px" }}
                 title={row.eventName || row.urlPath}
                 truncate
               >
                 {row.eventName || row.urlPath}
               </Text>
-              {row.hasData > 0 && <PropertiesButton websiteId={row.websiteId} eventId={row.id} />}
+              {row.hasData > 0 && (
+                <PropertiesButton websiteId={row.websiteId} eventId={row.id} />
+              )}
             </Row>
           );
         }}
       </DataColumn>
-      <DataColumn id="session" label={formatMessage(labels.session)} width="80px">
+      <DataColumn id="zhName" label="中文名称" width="1.5fr">
+        {(row: any) => {
+          const eventKey = row.eventName;
+          const zhName = eventKey ? eventNameMap.get(eventKey) : "";
+
+          return (
+            <Text title={zhName || ""} truncate>
+              {zhName || "-"}
+            </Text>
+          );
+        }}
+      </DataColumn>
+      <DataColumn
+        id="session"
+        label={formatMessage(labels.session)}
+        width="80px"
+      >
         {(row: any) => {
           return (
             <Link to={updateParams({ session: row.sessionId })}>
@@ -62,21 +105,30 @@ export function EventsTable(props: DataTableProps) {
       <DataColumn id="location" label={formatMessage(labels.location)}>
         {(row: any) => (
           <TypeIcon type="country" value={row.country}>
-            {row.city ? `${row.city}, ` : ''} {formatValue(row.country, 'country')}
+            {row.city ? `${row.city}, ` : ""}{" "}
+            {formatValue(row.country, "country")}
           </TypeIcon>
         )}
       </DataColumn>
-      <DataColumn id="browser" label={formatMessage(labels.browser)} width="140px">
+      <DataColumn
+        id="browser"
+        label={formatMessage(labels.browser)}
+        width="140px"
+      >
         {(row: any) => (
           <TypeIcon type="browser" value={row.browser}>
-            {formatValue(row.browser, 'browser')}
+            {formatValue(row.browser, "browser")}
           </TypeIcon>
         )}
       </DataColumn>
-      <DataColumn id="device" label={formatMessage(labels.device)} width="120px">
+      <DataColumn
+        id="device"
+        label={formatMessage(labels.device)}
+        width="120px"
+      >
         {(row: any) => (
           <TypeIcon type="device" value={row.device}>
-            {formatValue(row.device, 'device')}
+            {formatValue(row.device, "device")}
           </TypeIcon>
         )}
       </DataColumn>
@@ -87,7 +139,7 @@ export function EventsTable(props: DataTableProps) {
   );
 }
 
-const PropertiesButton = props => {
+const PropertiesButton = (props) => {
   return (
     <DialogTrigger>
       <Button variant="quiet">

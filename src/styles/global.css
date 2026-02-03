@@ -62,4 +62,32 @@ a:hover {
   }
 }
 
+.event-dictionary-table table th:last-child,
+.event-dictionary-table table td:last-child {
+  position: sticky;
+  right: 0;
+  background: var(--base-color-2);
+  z-index: 1;
+}
+
+.event-dictionary-table table th:last-child {
+  z-index: 2;
+  box-shadow: -8px 0 8px -8px rgba(0, 0, 0, 0.35);
+}
+
+.event-dictionary-action-menu {
+  min-width: 96px;
+}
+
+.event-dictionary-action-menu button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.event-dictionary-action-menu button:hover {
+  background-color: var(--base-color-4);
+}
+
 /* Override Toaster z-index */

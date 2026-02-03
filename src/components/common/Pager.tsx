@@ -10,9 +10,10 @@ export interface PagerProps {
   count: string | number;
   onPageChange: (nextPage: number) => void;
   className?: string;
+  alwaysShow?: boolean;
 }
 
-export function Pager({ page, pageSize, count, onPageChange }: PagerProps) {
+export function Pager({ page, pageSize, count, onPageChange, alwaysShow }: PagerProps) {
   const { formatMessage, labels } = useMessages();
   const maxPage = pageSize && count ? Math.ceil(+count / +pageSize) : 0;
   const lastPage = page === maxPage;
@@ -53,7 +54,7 @@ export function Pager({ page, pageSize, count, onPageChange }: PagerProps) {
     }
   };
 
-  if (maxPage === 1) {
+  if (maxPage === 1 && !alwaysShow) {
     return null;
   }
 

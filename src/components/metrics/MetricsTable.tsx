@@ -2,7 +2,12 @@ import { Grid, Icon, Row, Text } from '@umami/react-zen';
 import { useEffect, useMemo } from 'react';
 import { LinkButton } from '@/components/common/LinkButton';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
-import { useMessages, useNavigation, useWebsiteMetricsQuery } from '@/components/hooks';
+import {
+  useMessages,
+  useNavigation,
+  useTrackingEventDictQuery,
+  useWebsiteMetricsQuery,
+} from '@/components/hooks';
 import { Maximize } from '@/components/icons';
 import { MetricLabel } from '@/components/metrics/MetricLabel';
 import { percentFilter } from '@/lib/filters';
@@ -37,6 +42,21 @@ export function MetricsTable({
     limit,
     ...params,
   });
+  const { data: dictData } = useTrackingEventDictQuery(websiteId, { status: 'active' });
+  const dictMap = useMemo(() => {
+    const map = new Map<string, string>();
+
+    (dictData || []).forEach(item => {
+      const key = item.event_key || item.eventKey;
+      const name = item.zh_name || item.zhName;
+
+      if (key && name) {
+        map.set(key, name);
+      }
+    });
+
+    return map;
+  }, [dictData]);
 
   const filteredData = useMemo(() => {
     if (data) {
@@ -54,10 +74,16 @@ export function MetricsTable({
 
       items = percentFilter(items);
 
-      return items.map(({ x, y, z, ...props }) => ({ label: x, count: y, percent: z, ...props }));
+      return items.map(({ x, y, z, ...props }) => ({
+        label: x,
+        zhName: type === 'event' ? dictMap.get(x) : undefined,
+        count: y,
+        percent: z,
+        ...props,
+      }));
     }
     return [];
-  }, [data, dataFilter, limit, type]);
+  }, [data, dataFilter, limit, type, dictMap]);
 
   useEffect(() => {
     if (data) {
@@ -78,7 +104,15 @@ export function MetricsTable({
       minHeight="400px"
     >
       <Grid>
-        {data && <ListTable {...props} data={filteredData} renderLabel={renderLabel} />}
+        {data && (
+          <ListTable
+            {...props}
+            data={filteredData}
+            renderLabel={renderLabel}
+            showZhName={type === 'event'}
+            zhNameLabel="中文名称"
+          />
+        )}
         {showMore && limit && (
           <Row justifyContent="center" alignItems="flex-end">
             <LinkButton href={updateParams({ view: type })} variant="quiet">

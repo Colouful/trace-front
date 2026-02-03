@@ -1,0 +1,1 @@
+import{f as i}from"./index-DvvR8VgE.js";function s(e,t,n){const{get:r,useQuery:u}=i();return u({queryKey:["tracking:dict:events",{websiteId:e,...t}],queryFn:()=>r("/tracking/dict/events",{website_id:e,...t}),enabled:!!e,...n})}export{s as u};

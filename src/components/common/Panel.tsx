@@ -7,10 +7,10 @@ import {
   Row,
   Tooltip,
   TooltipTrigger,
-} from '@umami/react-zen';
-import { useState } from 'react';
-import { useMessages } from '@/components/hooks';
-import { Maximize, X } from '@/components/icons';
+} from "@umami/react-zen";
+import { useState } from "react";
+import { useMessages } from "@/components/hooks";
+import { Maximize, X } from "@/components/icons";
 
 export interface PanelProps extends ColumnProps {
   title?: string;
@@ -18,16 +18,22 @@ export interface PanelProps extends ColumnProps {
 }
 
 const fullscreenStyles = {
-  position: 'fixed',
-  width: '100%',
-  height: '100%',
+  position: "fixed",
+  width: "100%",
+  height: "100%",
   top: 0,
   left: 0,
-  border: 'none',
+  border: "none",
   zIndex: 9999,
 } as any;
 
-export function Panel({ title, allowFullscreen, style, children, ...props }: PanelProps) {
+export function Panel({
+  title,
+  allowFullscreen,
+  style,
+  children,
+  ...props
+}: PanelProps) {
   const { formatMessage, labels } = useMessages();
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -38,7 +44,7 @@ export function Panel({ title, allowFullscreen, style, children, ...props }: Pan
   return (
     <Column
       paddingY="6"
-      paddingX={{ xs: '3', md: '6' }}
+      paddingX={{ xs: "3", md: "6" }}
       border
       borderRadius="3"
       backgroundColor

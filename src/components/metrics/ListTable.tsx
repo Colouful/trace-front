@@ -1,5 +1,12 @@
 import { config, useSpring } from "@react-spring/web";
-import { Column, Grid, Row, Text, Tooltip, TooltipTrigger } from "@umami/react-zen";
+import {
+  Column,
+  Grid,
+  Row,
+  Text,
+  Tooltip,
+  TooltipTrigger,
+} from "@umami/react-zen";
 import type { ReactNode } from "react";
 import { FixedSizeList } from "react-window";
 import { AnimatedDiv } from "@/components/common/AnimatedDiv";
@@ -11,6 +18,7 @@ const ITEM_SIZE = 30;
 
 interface ListData {
   label: string;
+  zhName?: string;
   count: number;
   percent: number;
 }
@@ -27,6 +35,8 @@ export interface ListTableProps {
   showPercentage?: boolean;
   itemCount?: number;
   currency?: string;
+  showZhName?: boolean;
+  zhNameLabel?: string;
 }
 
 export function ListTable({
@@ -40,12 +50,14 @@ export function ListTable({
   showPercentage = true,
   itemCount = 10,
   currency,
+  showZhName = false,
+  zhNameLabel = "中文名称",
 }: ListTableProps) {
   const { formatMessage, labels } = useMessages();
   const { isPhone } = useMobile();
 
   const getRow = (row: ListData, index: number) => {
-    const { label, count, percent } = row;
+    const { label, zhName, count, percent } = row;
 
     return (
       <AnimatedRow
@@ -53,8 +65,9 @@ export function ListTable({
         label={
           renderLabel
             ? renderLabel(row, index)
-            : label ?? formatMessage(labels.unknown)
+            : (label ?? formatMessage(labels.unknown))
         }
+        zhName={zhName}
         value={count}
         percent={percent}
         animate={animate && !virtualize}
@@ -62,6 +75,7 @@ export function ListTable({
         change={renderChange ? renderChange(row, index) : null}
         currency={currency}
         isPhone={isPhone}
+        showZhName={showZhName}
       />
     );
   };
@@ -76,9 +90,10 @@ export function ListTable({
         alignItems="center"
         justifyContent="space-between"
         paddingLeft="2"
-        columns="1fr 100px"
+        columns={showZhName ? "1fr 1fr 100px" : "1fr 100px"}
       >
         <Text weight="bold">{title}</Text>
+        {showZhName && <Text weight="bold">{zhNameLabel}</Text>}
         <Text weight="bold" align="center">
           {metric}
         </Text>
@@ -104,6 +119,7 @@ export function ListTable({
 
 const AnimatedRow = ({
   label,
+  zhName,
   value = 0,
   percent,
   change,
@@ -111,6 +127,7 @@ const AnimatedRow = ({
   showPercentage = true,
   currency,
   isPhone,
+  showZhName = false,
 }) => {
   const props = useSpring({
     width: percent,
@@ -121,7 +138,7 @@ const AnimatedRow = ({
 
   return (
     <Grid
-      columns="1fr 50px 50px"
+      columns={showZhName ? "1fr 1fr 50px 50px" : "1fr 50px 50px"}
       paddingLeft="2"
       alignItems="center"
       hoverBackgroundColor="2"
@@ -130,12 +147,25 @@ const AnimatedRow = ({
     >
       <Row alignItems="center">
         <TooltipTrigger delay={0}>
-          <Text truncate={true} style={{ maxWidth: isPhone ? "200px" : "400px" }}>
+          <Text
+            truncate={true}
+            style={{ maxWidth: isPhone ? "200px" : "400px" }}
+          >
             {label}
           </Text>
-          <Tooltip placement="topLeft">{label}</Tooltip>
+          <Tooltip placement="top left">{label}</Tooltip>
         </TooltipTrigger>
       </Row>
+      {showZhName && (
+        <Row alignItems="center">
+          <TooltipTrigger delay={0}>
+            <Text truncate={true} style={{ maxWidth: isPhone ? "200px" : "300px" }}>
+              {zhName || "-"}
+            </Text>
+            <Tooltip placement="top left">{zhName || "-"}</Tooltip>
+          </TooltipTrigger>
+        </Row>
+      )}
       <Row alignItems="center" height="30px" justifyContent="flex-end">
         {change}
         <Text weight="bold">

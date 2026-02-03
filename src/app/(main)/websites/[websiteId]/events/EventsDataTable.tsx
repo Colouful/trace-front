@@ -1,8 +1,8 @@
-import { type ReactNode, useState } from 'react';
-import { DataGrid } from '@/components/common/DataGrid';
-import { useMessages, useWebsiteEventsQuery } from '@/components/hooks';
-import { FilterButtons } from '@/components/input/FilterButtons';
-import { EventsTable } from './EventsTable';
+import { type ReactNode, useState } from "react";
+import { DataGrid } from "@/components/common/DataGrid";
+import { useMessages, useWebsiteEventsQuery } from "@/components/hooks";
+import { FilterButtons } from "@/components/input/FilterButtons";
+import { EventsTable } from "./EventsTable";
 
 export function EventsDataTable({
   websiteId,
@@ -12,20 +12,20 @@ export function EventsDataTable({
   children?: ReactNode;
 }) {
   const { formatMessage, labels } = useMessages();
-  const [view, setView] = useState('all');
+  const [view, setView] = useState("all");
   const query = useWebsiteEventsQuery(websiteId, { view });
 
   const buttons = [
     {
-      id: 'all',
+      id: "all",
       label: formatMessage(labels.all),
     },
     {
-      id: 'views',
+      id: "views",
       label: formatMessage(labels.views),
     },
     {
-      id: 'events',
+      id: "events",
       label: formatMessage(labels.events),
     },
   ];
@@ -42,7 +42,7 @@ export function EventsDataTable({
       allowPaging={true}
       renderActions={renderActions}
     >
-      {({ data }) => <EventsTable data={data} />}
+      {({ data }) => <EventsTable data={data} websiteId={websiteId} />}
     </DataGrid>
   );
 }
