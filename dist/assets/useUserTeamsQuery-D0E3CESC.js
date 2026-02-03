@@ -1,0 +1,1 @@
+import{f as u,c as a}from"./index-B3I-ZDnX.js";function o(e){const{get:s,useQuery:r}=u(),{modified:t}=a("teams");return r({queryKey:["teams",{userId:e,modified:t}],queryFn:()=>s(`/users/${e}/teams`),enabled:!!e})}export{o as u};
