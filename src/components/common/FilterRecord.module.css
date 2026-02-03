@@ -1,0 +1,6 @@
+
+.filterSelect :global([class*="Select_list"]) {
+  width: fit-content !important;
+  max-width: 500px !important;
+}
+

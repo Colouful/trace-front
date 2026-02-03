@@ -1,0 +1,8 @@
+/* LookupField ComboBox 弹出框样式 */
+
+/* 参照 FilterRecord 的实现，通过 CSS Module 类名精确定位 ComboBox_list */
+.lookupFieldPopover :global([class*="ComboBox_list"]) {
+  width: fit-content !important;
+  min-width: 200px !important;
+  max-width: 500px !important;
+}
