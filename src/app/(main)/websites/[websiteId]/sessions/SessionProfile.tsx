@@ -45,11 +45,7 @@ export function SessionProfile({
             </Column>
           </Row>
           <SessionStats data={data} />
-          <SessionInfo
-            data={data}
-            websiteId={websiteId}
-            sessionId={sessionId}
-          />
+          <SessionInfo data={data} />
 
           <Tabs>
             <TabList>
