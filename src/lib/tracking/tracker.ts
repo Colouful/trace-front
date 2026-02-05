@@ -18,13 +18,82 @@ let searchLevel = 0;
 
 // 已绑定事件的元素集合（防止重复绑定）
 const boundElements = new Map<string, HTMLElement>();
+const TRACKING_KEYS_PREFIX = "TRACKING_KEYS_";
+
+function isEventKeyAllowed(eleId: string, postConfig: TrackingConfig): boolean {
+  const websiteId = postConfig?.websiteId;
+  if (!websiteId) {
+    return true;
+  }
+
+  const keys = localStorage.getItem(`${TRACKING_KEYS_PREFIX}${websiteId}`);
+  if (keys) {
+    let keyGroups: {
+      activeKeys: string[];
+      deprecateKeys: string[];
+      archivedKeys: string[];
+      draftKeys: string[];
+    } | null = null;
+
+    try {
+      const parsed = JSON.parse(keys);
+      if (Array.isArray(parsed)) {
+        keyGroups = {
+          activeKeys: parsed,
+          deprecateKeys: [],
+          archivedKeys: [],
+          draftKeys: [],
+        };
+      } else if (parsed && typeof parsed === "object") {
+        keyGroups = {
+          activeKeys: Array.isArray(parsed.activeKeys) ? parsed.activeKeys : [],
+          deprecateKeys: Array.isArray(parsed.deprecateKeys)
+            ? parsed.deprecateKeys
+            : [],
+          archivedKeys: Array.isArray(parsed.archivedKeys)
+            ? parsed.archivedKeys
+            : [],
+          draftKeys: Array.isArray(parsed.draftKeys) ? parsed.draftKeys : [],
+        };
+      }
+    } catch (error) {
+      console.error("埋点字典解析失败:", error);
+      return true;
+    }
+
+    if (!keyGroups) {
+      return true;
+    }
+
+    if (keyGroups.activeKeys.includes(eleId)) {
+      return true;
+    }
+
+    let statusLabel = "";
+    if (keyGroups.deprecateKeys.includes(eleId)) {
+      statusLabel = "已停用";
+    } else if (keyGroups.archivedKeys.includes(eleId)) {
+      statusLabel = "已删除";
+    } else if (keyGroups.draftKeys.includes(eleId)) {
+      statusLabel = "未上线";
+    }
+
+    const type = eleId.startsWith("aci") ? "输入框" : "按钮";
+    const statusPrefix = statusLabel ? `【${statusLabel}】` : "";
+    console.error(
+      `${statusPrefix}埋点字典中不存在该【${type}】事件, 事件id: 【${eleId}】\n  请联系产品在百观埋点系统进行配置！！！`,
+    );
+    return false;
+  }
+  return true;
+}
 
 /**
  * 向上查找上报节点
  */
 export function getNearestParent(
   node: HTMLElement | null,
-  idType: string
+  idType: string,
 ): HTMLElement | null {
   if (!node) return null;
 
@@ -54,7 +123,7 @@ export function storeInputTracking(
   eleId: string,
   element: HTMLInputElement | HTMLTextAreaElement,
   type: "0" | "1" | "2", // 0:input, 1:focus, 2:blur
-  postConfig: TrackingConfig
+  postConfig: TrackingConfig,
 ): void {
   const acquisitionData = getAcquisitionData();
   let idData = acquisitionData[eleId];
@@ -98,7 +167,7 @@ export function bindInputEvents(
   targetNode: HTMLElement,
   currentTargetNode: HTMLInputElement | HTMLTextAreaElement,
   eleId: string,
-  postConfig: TrackingConfig
+  postConfig: TrackingConfig,
 ): void {
   // 防止重复绑定
   const elementKey = `${eleId}_${currentTargetNode.tagName}_${
@@ -108,6 +177,11 @@ export function bindInputEvents(
   if (existingElement === currentTargetNode) {
     return;
   }
+
+  if (!isEventKeyAllowed(eleId, postConfig)) {
+    return;
+  }
+
   boundElements.set(elementKey, currentTargetNode);
 
   // 绑定 input 事件
@@ -116,7 +190,7 @@ export function bindInputEvents(
     function (this: HTMLInputElement | HTMLTextAreaElement) {
       storeInputTracking(eleId, this, "0", postConfig);
     },
-    { passive: true }
+    { passive: true },
   );
 
   // 绑定 focus 事件
@@ -125,7 +199,7 @@ export function bindInputEvents(
     function (this: HTMLInputElement | HTMLTextAreaElement) {
       storeInputTracking(eleId, this, "1", postConfig);
     },
-    { passive: true }
+    { passive: true },
   );
 
   // 绑定 blur 事件
@@ -134,7 +208,7 @@ export function bindInputEvents(
     function (this: HTMLInputElement | HTMLTextAreaElement) {
       storeInputTracking(eleId, this, "2", postConfig);
     },
-    { passive: true }
+    { passive: true },
   );
 
   // 立即记录 focus 事件
@@ -163,12 +237,18 @@ export function isInputElement(target: HTMLElement): boolean {
  */
 export function storeButtonClick(
   element: HTMLElement,
-  postConfig: TrackingConfig
+  postConfig: TrackingConfig,
 ): void {
   const eleId = element.getAttribute("data-zybd");
 
   if (!eleId || eleId.trim() === "") {
     return;
+  }
+
+  if (eleId) {
+    if (!isEventKeyAllowed(eleId, postConfig)) {
+      return;
+    }
   }
 
   const currentClickData = {
@@ -179,6 +259,7 @@ export function storeButtonClick(
 
   // 保存当前点击数据
   const clickData = getAcquisitionClickData();
+
   clickData.push(currentClickData);
   saveAcquisitionClickData(clickData);
 
@@ -235,7 +316,7 @@ export function initTracker(postConfig: TrackingConfig): void {
           targetNode,
           currentTargetNode,
           eleId,
-          postConfig
+          postConfig,
         );
       }
       return;
@@ -250,7 +331,6 @@ export function initTracker(postConfig: TrackingConfig): void {
         return;
       }
     }
-
   };
 
   // 在 document.body 上绑定点击事件（事件委托）

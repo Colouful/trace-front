@@ -41,7 +41,7 @@ export function DataGrid({
   const { data, error, isLoading, isFetching } = query;
   const { router, updateParams, query: queryParams } = useNavigation();
   const [search, setSearch] = useState(queryParams?.search || data?.search || '');
-  const showPager = allowPaging && data && data.count > data.pageSize;
+  const showPager = allowPaging && data && data.count > 0;
   const { isMobile } = useMobile();
   const displayMode = isMobile ? 'cards' : undefined;
 
@@ -55,6 +55,13 @@ export function DataGrid({
   const handlePageChange = useCallback(
     (page: number) => {
       router.push(updateParams({ search, page }));
+    },
+    [search],
+  );
+
+  const handlePageSizeChange = useCallback(
+    (nextPageSize: number) => {
+      router.push(updateParams({ search, page: 1, pageSize: nextPageSize }));
     },
     [search],
   );
@@ -96,6 +103,7 @@ export function DataGrid({
                   pageSize={data.pageSize}
                   count={data.count}
                   onPageChange={handlePageChange}
+                  onPageSizeChange={handlePageSizeChange}
                 />
               </Row>
             )}

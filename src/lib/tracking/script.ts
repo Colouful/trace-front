@@ -9,6 +9,7 @@ import trackingModule from "./index";
 // 从 script 标签读取配置
 function getScriptConfig(): {
   websiteId?: string;
+  getKeysApi?: string;
   hostUrl?: string;
   reportUrl?: string;
   enabled?: boolean;
@@ -27,11 +28,13 @@ function getScriptConfig(): {
 
   const hostUrl = getAttr("host-url");
   const openRouterAttr = getAttr("open-router");
+  const getKeysApi = getAttr("get-keys-api");
   const reportUrl =
     getAttr("report-url") || (hostUrl ? `${hostUrl}/api/tracking` : undefined);
 
   return {
     websiteId: getAttr("website-id") || undefined,
+    getKeysApi: getKeysApi || undefined,
     hostUrl: hostUrl || undefined,
     reportUrl: reportUrl || undefined,
     enabled: getAttr("enabled") !== "false",
@@ -98,11 +101,15 @@ function initFromScriptTag(
   // 初始化追踪
   const initConfig: {
     appid: string;
+    websiteId?: string;
+    getKeysApi?: string;
     pageId: string;
     path: string;
     url?: string;
   } = {
     appid: scriptConfig.websiteId || "default-app",
+    websiteId: scriptConfig.websiteId,
+    getKeysApi: scriptConfig.getKeysApi,
     pageId: window.location.pathname,
     path: window.location.pathname,
   };

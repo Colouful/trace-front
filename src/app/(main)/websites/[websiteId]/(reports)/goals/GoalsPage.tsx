@@ -5,7 +5,11 @@ import { LoadingPanel } from "@/components/common/LoadingPanel";
 import { Panel } from "@/components/common/Panel";
 import { Pager } from "@/components/common/Pager";
 import { SectionHeader } from "@/components/common/SectionHeader";
-import { useDateRange, useNavigation, useReportsQuery } from "@/components/hooks";
+import {
+  useDateRange,
+  useNavigation,
+  useReportsQuery,
+} from "@/components/hooks";
 import { Grid3x3, List } from "@/components/icons";
 import { Goal } from "./Goal";
 import { GoalAddButton } from "./GoalAddButton";
@@ -14,11 +18,11 @@ import { GoalList } from "./GoalList";
 type ViewMode = "card" | "list";
 
 export function GoalsPage({ websiteId }: { websiteId: string }) {
-  const [viewMode, setViewMode] = useState<ViewMode>("card");
-  const [pageSize] = useState(10);
-  const { router, query } = useNavigation();
+  const [viewMode, setViewMode] = useState<ViewMode>("list");
+  const { router, query, updateParams } = useNavigation();
   const currentPage = parseInt(query.page as string) || 1;
-  
+  const pageSize = parseInt(query.pageSize as string) || 20;
+
   const { data, isLoading, error } = useReportsQuery({
     websiteId,
     type: "goal",
@@ -30,25 +34,29 @@ export function GoalsPage({ websiteId }: { websiteId: string }) {
 
   // 进入页面时隐藏 toaster，离开页面时恢复显示
   useEffect(() => {
-    const toasterElements = document.querySelectorAll('[class*="Toaster_toaster"]');
-    
+    const toasterElements = document.querySelectorAll(
+      '[class*="Toaster_toaster"]',
+    );
+
     // 进入页面时隐藏
     toasterElements.forEach((element) => {
-      (element as HTMLElement).style.display = 'none';
+      (element as HTMLElement).style.display = "none";
     });
 
     // 离开页面时恢复显示
     return () => {
       toasterElements.forEach((element) => {
-        (element as HTMLElement).style.display = 'flex';
+        (element as HTMLElement).style.display = "flex";
       });
     };
   }, []);
 
   const handlePageChange = (nextPage: number) => {
-    const searchParams = new URLSearchParams(window.location.search);
-    searchParams.set('page', nextPage.toString());
-    router.push(`${window.location.pathname}?${searchParams.toString()}`);
+    router.push(updateParams({ page: nextPage }));
+  };
+
+  const handlePageSizeChange = (nextPageSize: number) => {
+    router.push(updateParams({ page: 1, pageSize: nextPageSize }));
   };
 
   return (
@@ -108,6 +116,7 @@ export function GoalsPage({ websiteId }: { websiteId: string }) {
           pageSize={pageSize}
           count={data.count}
           onPageChange={handlePageChange}
+          onPageSizeChange={handlePageSizeChange}
         />
       )}
     </Column>

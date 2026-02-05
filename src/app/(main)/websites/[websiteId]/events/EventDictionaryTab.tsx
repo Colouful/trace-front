@@ -429,6 +429,7 @@ export function EventDictionaryTab({ websiteId }: { websiteId: string }) {
   const { post, put, del, useMutation } = useApi();
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [eventTypeFilter, setEventTypeFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [viewId, setViewId] = useState<string | number | null>(null);
@@ -440,12 +441,12 @@ export function EventDictionaryTab({ websiteId }: { websiteId: string }) {
     () => ({
       website_id: websiteId,
       page,
-      page_size: DEFAULT_PAGE_SIZE,
+      page_size: pageSize,
       keyword: keyword || undefined,
       event_type: eventTypeFilter === "all" ? undefined : eventTypeFilter,
       status: statusFilter === "all" ? undefined : statusFilter,
     }),
-    [eventTypeFilter, keyword, page, statusFilter, websiteId],
+    [eventTypeFilter, keyword, page, pageSize, statusFilter, websiteId],
   );
 
   const { data, isLoading, isFetching, error } = useTrackingEventsQuery(
@@ -480,7 +481,7 @@ export function EventDictionaryTab({ websiteId }: { websiteId: string }) {
   });
 
   const rows: TrackingEventRow[] = data?.data ?? [];
-  const pageSize = data?.pageSize ?? DEFAULT_PAGE_SIZE;
+  const currentPageSize = data?.pageSize ?? pageSize;
   const showPager = !!data && data.count > 0;
 
   const handleSearch = (value: string) => {
@@ -495,6 +496,11 @@ export function EventDictionaryTab({ websiteId }: { websiteId: string }) {
 
   const handleStatusChange = (value: string) => {
     setStatusFilter(value);
+    setPage(1);
+  };
+
+  const handlePageSizeChange = (nextPageSize: number) => {
+    setPageSize(nextPageSize);
     setPage(1);
   };
 
@@ -890,9 +896,10 @@ export function EventDictionaryTab({ websiteId }: { websiteId: string }) {
         <Row marginTop="6">
           <Pager
             page={data?.page ?? page}
-            pageSize={pageSize}
+            pageSize={currentPageSize}
             count={data?.count ?? 0}
             onPageChange={setPage}
+            onPageSizeChange={handlePageSizeChange}
             alwaysShow
           />
         </Row>

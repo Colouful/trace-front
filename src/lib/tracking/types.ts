@@ -8,6 +8,10 @@
 export interface TrackingConfig {
   /** 应用ID */
   appid: string;
+  /** 网站ID */
+  websiteId?: string;
+  /** 获取埋点字典 Key 的接口 */
+  getKeysApi?: string;
   /** 页面ID */
   pageId: string;
   /** 页面路径 */

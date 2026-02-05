@@ -60,8 +60,6 @@ export function initPageRouteTracking() {
     for (var j in extra) {
       if (Object.prototype.hasOwnProperty.call(extra, j)) result[j] = extra[j];
     }
-    console.log("mergeResult", result);
-
     return result;
   }
 

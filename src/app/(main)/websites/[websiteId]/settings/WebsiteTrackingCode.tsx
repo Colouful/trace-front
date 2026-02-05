@@ -80,6 +80,11 @@ export function WebsiteTrackingCode({
     }
   })();
 
+  const origin = window?.location?.origin || "";
+  const getKeysApi = origin?.includes("localhost")
+    ? `http://localhost/api/tracking/dict/keys?website_id=${websiteId}`
+    : `${origin}/api/tracking/dict/keys?website_id=${websiteId}`;
+
   const codeLines = [
     "<script>",
     "  function insertTracker() {",
@@ -101,6 +106,7 @@ export function WebsiteTrackingCode({
           "    t.async = true;",
           `    t.src = '${trackingUrl}';`,
           `    t.setAttribute('data-website-id', '${websiteId}');`,
+          `    t.setAttribute('data-get-keys-api', '${getKeysApi}');`,
           ...(autoTrack
             ? []
             : ["    t.setAttribute('data-open-router', 'true');"]),
@@ -133,7 +139,7 @@ window?.umami?.identify({
   region: '北京',             // 地区
   level: 'VIP',               // 用户等级
   // ... 可以添加任何业务需要的字段
-});`
+});`;
 
   const initDiyReportCode = buildInitDiyReportCode(websiteId);
 
@@ -206,14 +212,29 @@ window?.umami?.identify({
           placeholder="请输入标签名称，例如：umami-eu"
         />
       )}
-      <TextField value={code} isReadOnly allowCopy asTextArea resize='none' className={'textHeight'}/>
+      <TextField
+        value={code}
+        isReadOnly
+        allowCopy
+        asTextArea
+        resize="none"
+        className={"textHeight"}
+      />
       <Label>设置会话用户信息（可选）</Label>
       <Text color="muted">
-        用户的业务信息，支持任意自定义字段。所有字段都会被存储到 session_data 表中，可在 Sessions 详情页查看。
-        <br/>
+        用户的业务信息，支持任意自定义字段。所有字段都会被存储到 session_data
+        表中，可在 Sessions 详情页查看。
+        <br />
         建议字段：userName（用户名）、tenantName（租户名）、userId（用户ID）、tenantId（租户ID）、department（部门）、role（角色）等。
       </Text>
-      <TextField value={identifyCode} isReadOnly allowCopy asTextArea resize='none' className={'textHeight'} />
+      <TextField
+        value={identifyCode}
+        isReadOnly
+        allowCopy
+        asTextArea
+        resize="none"
+        className={"textHeight"}
+      />
 
       {customTrack && (
         <>

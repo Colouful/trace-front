@@ -1,19 +1,31 @@
 import { useState, KeyboardEvent } from "react";
-import { Button, Icon, Row, Text } from "@umami/react-zen";
+import { Button, Icon, ListItem, Row, Select, Text } from "@umami/react-zen";
 import { useMessages } from "@/components/hooks";
 import { ChevronRight } from "@/components/icons";
 import { Input } from "@/components/ui/input";
+
+const DEFAULT_PAGE_SIZE_OPTIONS = [10, 20, 50, 100];
 
 export interface PagerProps {
   page: string | number;
   pageSize: string | number;
   count: string | number;
   onPageChange: (nextPage: number) => void;
+  onPageSizeChange?: (nextPageSize: number) => void;
+  pageSizeOptions?: number[];
   className?: string;
   alwaysShow?: boolean;
 }
 
-export function Pager({ page, pageSize, count, onPageChange, alwaysShow }: PagerProps) {
+export function Pager({
+  page,
+  pageSize,
+  count,
+  onPageChange,
+  onPageSizeChange,
+  pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS,
+  alwaysShow,
+}: PagerProps) {
   const { formatMessage, labels } = useMessages();
   const maxPage = pageSize && count ? Math.ceil(+count / +pageSize) : 0;
   const lastPage = page === maxPage;
@@ -54,7 +66,14 @@ export function Pager({ page, pageSize, count, onPageChange, alwaysShow }: Pager
     }
   };
 
-  if (maxPage === 1 && !alwaysShow) {
+  const handlePageSizeChange = (value: string) => {
+    const nextSize = parseInt(value, 10);
+    if (!Number.isNaN(nextSize) && onPageSizeChange) {
+      onPageSizeChange(nextSize);
+    }
+  };
+
+  if (maxPage === 1 && !alwaysShow && !onPageSizeChange) {
     return null;
   }
 
@@ -116,6 +135,24 @@ export function Pager({ page, pageSize, count, onPageChange, alwaysShow }: Pager
             >
               跳转
             </Button>
+            {onPageSizeChange && (
+              <Row gap="1" alignItems="center">
+                <Text size="2">每页</Text>
+                <Select
+                  value={String(pageSize)}
+                  onChange={handlePageSizeChange}
+                  placeholder=""
+                  style={{ width: 90 }}
+                >
+                  {pageSizeOptions.map((size) => (
+                    <ListItem key={size} id={String(size)}>
+                      {size}
+                    </ListItem>
+                  ))}
+                </Select>
+                <Text size="2">条</Text>
+              </Row>
+            )}
           </Row>
         </Row>
       </Row>

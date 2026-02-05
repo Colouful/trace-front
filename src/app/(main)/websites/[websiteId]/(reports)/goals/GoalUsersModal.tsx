@@ -144,6 +144,16 @@ export function GoalUsersModal({
                         }}
                       </DataColumn>
                       <DataColumn
+                        id="tenantName"
+                        label="租户名称"
+                        width="120px"
+                      >
+                        {(row: any) => row.tenantName || "_"}
+                      </DataColumn>
+                      <DataColumn id="userName" label="用户名" width="120px">
+                        {(row: any) => row.userName || "_"}
+                      </DataColumn>
+                      <DataColumn
                         id="visits"
                         label={formatMessage(labels.visits)}
                         width="100px"
@@ -172,7 +182,7 @@ export function GoalUsersModal({
                       <DataColumn id="city" label={formatMessage(labels.city)}>
                         {(row: any) => row?.city || "-"}
                       </DataColumn>
-                      <DataColumn
+                      {/* <DataColumn
                         id="browser"
                         label={formatMessage(labels.browser)}
                       >
@@ -181,8 +191,8 @@ export function GoalUsersModal({
                             {formatValue(row.browser, "browser") || "-"}
                           </TypeIcon>
                         )}
-                      </DataColumn>
-                      <DataColumn id="os" label={formatMessage(labels.os)}>
+                      </DataColumn> */}
+                      {/* <DataColumn id="os" label={formatMessage(labels.os)}>
                         {(row: any) => (
                           <TypeIcon type="os" value={row.os}>
                             {formatValue(row.os, "os") || "-"}
@@ -198,7 +208,7 @@ export function GoalUsersModal({
                             {formatValue(row.device, "device") || "-"}
                           </TypeIcon>
                         )}
-                      </DataColumn>
+                      </DataColumn> */}
                       <DataColumn
                         id="lastAt"
                         label={formatMessage(labels.lastSeen)}
@@ -253,6 +263,16 @@ export function GoalUsersModal({
                         }}
                       </DataColumn>
                       <DataColumn
+                        id="tenantName"
+                        label="租户名称"
+                        width="120px"
+                      >
+                        {(row: any) => row.tenantName || "_"}
+                      </DataColumn>
+                      <DataColumn id="userName" label="用户名" width="120px">
+                        {(row: any) => row.userName || "_"}
+                      </DataColumn>
+                      <DataColumn
                         id="visits"
                         label={formatMessage(labels.visits)}
                         width="100px"
@@ -281,7 +301,7 @@ export function GoalUsersModal({
                       <DataColumn id="city" label={formatMessage(labels.city)}>
                         {(row: any) => row?.city || "-"}
                       </DataColumn>
-                      <DataColumn
+                      {/* <DataColumn
                         id="browser"
                         label={formatMessage(labels.browser)}
                       >
@@ -290,8 +310,8 @@ export function GoalUsersModal({
                             {formatValue(row.browser, "browser") || "-"}
                           </TypeIcon>
                         )}
-                      </DataColumn>
-                      <DataColumn id="os" label={formatMessage(labels.os)}>
+                      </DataColumn> */}
+                      {/* <DataColumn id="os" label={formatMessage(labels.os)}>
                         {(row: any) => (
                           <TypeIcon type="os" value={row.os}>
                             {formatValue(row.os, "os") || "-"}
@@ -307,7 +327,7 @@ export function GoalUsersModal({
                             {formatValue(row.device, "device") || "-"}
                           </TypeIcon>
                         )}
-                      </DataColumn>
+                      </DataColumn> */}
                       <DataColumn
                         id="lastAt"
                         label={formatMessage(labels.lastSeen)}

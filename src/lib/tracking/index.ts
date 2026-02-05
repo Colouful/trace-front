@@ -35,11 +35,12 @@ import type { TrackingConfig, ModuleConfig, TrackingData } from "./types";
 
 // 当前上报配置
 let currentPostConfig: TrackingConfig | null = null;
+const TRACKING_KEYS_PREFIX = "TRACKING_KEYS_";
 
 async function defaultReportFunction(
   url: string,
   data: TrackingData[],
-  config: TrackingConfig
+  config: TrackingConfig,
 ): Promise<any> {
   const reportData = data?.[0];
   if (!reportData) {
@@ -62,6 +63,37 @@ async function defaultReportFunction(
   }
 }
 
+async function fetchEventDictKeys(postConfig: TrackingConfig): Promise<void> {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  const { getKeysApi, websiteId } = postConfig;
+  if (!getKeysApi || !websiteId) {
+    return;
+  }
+
+  try {
+    const response = await fetch(getKeysApi, { method: "GET" });
+    if (!response.ok) {
+      throw new Error(`getKeysApi 请求失败: ${response.status}`);
+    }
+    const payload = await response.json();
+    const data = payload?.data;
+    const keys = {
+      activeKeys: Array.isArray(data?.activeKeys) ? data.activeKeys : [],
+      deprecateKeys: Array.isArray(data?.deprecateKeys)
+        ? data.deprecateKeys
+        : [],
+      archivedKeys: Array.isArray(data?.archivedKeys) ? data.archivedKeys : [],
+      draftKeys: Array.isArray(data?.draftKeys) ? data.draftKeys : [],
+    };
+    localStorage.setItem(`${TRACKING_KEYS_PREFIX}${websiteId}`, JSON.stringify(keys));
+  } catch (error) {
+    console.error("getKeysApi 请求异常:", error);
+  }
+}
+
 /**
  * 初始化埋点监控
  */
@@ -69,6 +101,11 @@ export function init(postConfig: TrackingConfig): void {
   if (!postConfig) {
     return;
   }
+
+  //调用接口，根据website_id获取当前项目的事件字典
+  //存储在localstorage中
+  //存储key为website_id的key值
+  void fetchEventDictKeys(postConfig);
 
   const hasReportUrl = !!(postConfig.url || config.reportUrl);
   if (!hasReportUrl && !postConfig.reportFunction) {
@@ -128,7 +165,7 @@ export function init(postConfig: TrackingConfig): void {
  */
 export function flush(
   postConfig?: TrackingConfig | null,
-  useBeacon = false
+  useBeacon = false,
 ): void {
   // 先强制保存所有缓存到 Cookie（确保数据不丢失）
   flushAllCacheToCookie();

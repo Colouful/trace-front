@@ -15,7 +15,7 @@ export function SessionsTable(props: DataTableProps) {
   const { data = [], ...tableProps } = props;
   const [sortKey, setSortKey] = useState<"visits" | "views" | null>(null);
   const [sortDirection, setSortDirection] = useState<"asc" | "desc" | null>(
-    null
+    null,
   );
 
   const sortedData = useMemo(() => {
@@ -35,12 +35,12 @@ export function SessionsTable(props: DataTableProps) {
   }, [data, sortDirection, sortKey]);
 
   const toggleSort = useCallback((key: "visits" | "views") => {
-    setSortKey(prevKey => {
+    setSortKey((prevKey) => {
       if (prevKey !== key) {
         setSortDirection("asc");
         return key;
       }
-      setSortDirection(prevDirection => {
+      setSortDirection((prevDirection) => {
         if (prevDirection === "asc") return "desc";
         if (prevDirection === "desc") return null;
         return "asc";
@@ -59,7 +59,7 @@ export function SessionsTable(props: DataTableProps) {
       }
       return { title: "降序", upOpacity: 0.35, downOpacity: 1 };
     },
-    [sortDirection, sortKey]
+    [sortDirection, sortKey],
   );
 
   const renderSortLabel = (key: "visits" | "views", labelText: string) => {
@@ -114,10 +114,10 @@ export function SessionsTable(props: DataTableProps) {
       </DataColumn>
       {/* ✅ 添加租户名和用户名列 */}
       <DataColumn id="tenantName" label="租户名称" width="120px">
-        {(row: any) => row.tenantName || '—'}
+        {(row: any) => row.tenantName || "_"}
       </DataColumn>
       <DataColumn id="userName" label="用户名" width="120px">
-        {(row: any) => row.userName || '—'}
+        {(row: any) => row.userName || "_"}
       </DataColumn>
       <DataColumn
         id="visits"
@@ -137,27 +137,27 @@ export function SessionsTable(props: DataTableProps) {
         )}
       </DataColumn>
       <DataColumn id="city" label={formatMessage(labels.city)} />
-      <DataColumn id="browser" label={formatMessage(labels.browser)}>
+      {/* <DataColumn id="browser" label={formatMessage(labels.browser)}>
         {(row: any) => (
           <TypeIcon type="browser" value={row.browser}>
             {formatValue(row.browser, "browser")}
           </TypeIcon>
         )}
-      </DataColumn>
-      <DataColumn id="os" label={formatMessage(labels.os)}>
+      </DataColumn> */}
+      {/* <DataColumn id="os" label={formatMessage(labels.os)}>
         {(row: any) => (
           <TypeIcon type="os" value={row.os}>
             {formatValue(row.os, "os")}
           </TypeIcon>
         )}
-      </DataColumn>
-      <DataColumn id="device" label={formatMessage(labels.device)}>
+      </DataColumn> */}
+      {/* <DataColumn id="device" label={formatMessage(labels.device)}>
         {(row: any) => (
           <TypeIcon type="device" value={row.device}>
             {formatValue(row.device, "device")}
           </TypeIcon>
         )}
-      </DataColumn>
+      </DataColumn> */}
       <DataColumn id="lastAt" label={formatMessage(labels.lastSeen)}>
         {(row: any) => <DateDistance date={new Date(row.createdAt)} />}
       </DataColumn>
