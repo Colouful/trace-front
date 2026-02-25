@@ -12,6 +12,7 @@ export function WebsiteControls({
   allowMonthFilter,
   allowDownload = false,
   allowCompare = false,
+  includeFields,
 }: {
   websiteId: string;
   allowFilter?: boolean;
@@ -19,6 +20,7 @@ export function WebsiteControls({
   allowMonthFilter?: boolean;
   allowDownload?: boolean;
   allowCompare?: boolean;
+  includeFields?: { name: string; type: string; label: string }[];
 }) {
   return (
     <Column gap>
@@ -26,7 +28,7 @@ export function WebsiteControls({
         <Row alignItems="center" justifyContent="flex-start">
           {allowFilter ? (
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <WebsiteFilterButton websiteId={websiteId} />
+              <WebsiteFilterButton websiteId={websiteId} include={includeFields} />
             </div>
           ) : (
             <div />

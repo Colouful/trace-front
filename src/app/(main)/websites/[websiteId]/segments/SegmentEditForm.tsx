@@ -69,7 +69,13 @@ export function SegmentEditForm({
         <>
           <Label>{formatMessage(labels.filters)}</Label>
           <FormField name="parameters.filters" rules={{ required: formatMessage(labels.required) }}>
-            <FieldFilters websiteId={websiteId} />
+            <FieldFilters
+              websiteId={websiteId}
+              include={[
+                { name: 'userName', type: 'string', label: '用户名' },
+                { name: 'tenantName', type: 'string', label: '租户名称' },
+              ]}
+            />
           </FormField>
         </>
       )}

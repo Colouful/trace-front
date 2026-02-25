@@ -23,6 +23,9 @@ export function useFilterParameters() {
       search,
       segment,
       cohort,
+      // ✅ 添加业务用户信息筛选参数
+      user_name,
+      tenant_name,
     },
   } = useNavigation();
 
@@ -45,6 +48,9 @@ export function useFilterParameters() {
       search,
       segment,
       cohort,
+      // ✅ 添加业务用户信息筛选参数
+      user_name,
+      tenant_name,
     };
   }, [
     path,
@@ -66,5 +72,8 @@ export function useFilterParameters() {
     search,
     segment,
     cohort,
+    // ✅ 添加业务用户信息筛选参数
+    user_name,
+    tenant_name,
   ]);
 }

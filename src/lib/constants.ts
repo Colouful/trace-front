@@ -85,6 +85,9 @@ export const FILTER_COLUMNS = {
   event: "event_name",
   tag: "tag",
   eventType: "event_type",
+  // ✅ 添加业务用户信息筛选字段映射
+  userName: "user_name",
+  tenantName: "tenant_name",
 };
 
 export const COLLECTION_TYPE = {

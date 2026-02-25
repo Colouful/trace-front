@@ -137,7 +137,7 @@ export function SessionsTable(props: DataTableProps) {
         )}
       </DataColumn>
       <DataColumn id="city" label={formatMessage(labels.city)} />
-      <DataColumn id="browser" label={formatMessage(labels.browser)}>
+      {/* <DataColumn id="browser" label={formatMessage(labels.browser)}>
         {(row: any) => (
           <TypeIcon type="browser" value={row.browser}>
             {formatValue(row.browser, "browser")}
@@ -157,7 +157,7 @@ export function SessionsTable(props: DataTableProps) {
             {formatValue(row.device, "device")}
           </TypeIcon>
         )}
-      </DataColumn>
+      </DataColumn> */}
       <DataColumn id="lastAt" label={formatMessage(labels.lastSeen)}>
         {(row: any) => <DateDistance date={new Date(row.createdAt)} />}
       </DataColumn>

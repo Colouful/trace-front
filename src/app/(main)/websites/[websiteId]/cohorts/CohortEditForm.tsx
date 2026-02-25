@@ -115,7 +115,14 @@ export function CohortEditForm({
             <Column>
               <Label>{formatMessage(labels.filters)}</Label>
               <FormField name="parameters.filters">
-                <FieldFilters websiteId={websiteId} exclude={['path', 'event']} />
+                <FieldFilters
+                  websiteId={websiteId}
+                  exclude={['path', 'event']}
+                  include={[
+                    { name: 'userName', type: 'string', label: '用户名' },
+                    { name: 'tenantName', type: 'string', label: '租户名称' },
+                  ]}
+                />
               </FormField>
             </Column>
 
