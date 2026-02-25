@@ -2,6 +2,7 @@ import { Column, Grid, ListItem, SearchField, Select } from '@umami/react-zen';
 import { useState } from 'react';
 import { WebsiteControls } from '@/app/(main)/websites/[websiteId]/WebsiteControls';
 import { Panel } from '@/components/common/Panel';
+import { SESSION_FILTER_FIELDS } from '@/lib/constants';
 import { useDateRange, useMessages } from '@/components/hooks';
 import { Journey } from './Journey';
 
@@ -21,7 +22,7 @@ export function JourneysPage({ websiteId }: { websiteId: string }) {
     <Column gap>
       <span><span style={{ fontWeight: 'bold' }}>用户路径：</span><span>提供分析功能，帮助您优化网站性能并提升用户体验。用户旅程图描绘了访客为实现目标（例如购买商品或订阅新闻简报）所采取的步骤。通过分析这些路径，您可以识别并消除痛点，最终提升客户满意度。</span></span>
       <span><span style={{ fontWeight: 'bold' }}> 一句话：</span>您可以逐一查看每个步骤，了解用户从哪里开始、在哪里流失以及最终到达哪里。</span>
-      <WebsiteControls websiteId={websiteId} />
+      <WebsiteControls websiteId={websiteId} includeFields={SESSION_FILTER_FIELDS} />
       <Grid columns="repeat(3, 1fr)" gap>
         <Select
           items={JOURNEY_STEPS}

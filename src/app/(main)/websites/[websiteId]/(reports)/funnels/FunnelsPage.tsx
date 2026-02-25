@@ -1,6 +1,7 @@
 import { Column, Grid } from '@umami/react-zen';
 import { WebsiteControls } from '@/app/(main)/websites/[websiteId]/WebsiteControls';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { SESSION_FILTER_FIELDS } from '@/lib/constants';
 import { Panel } from '@/components/common/Panel';
 import { SectionHeader } from '@/components/common/SectionHeader';
 import { useDateRange, useReportsQuery } from '@/components/hooks';
@@ -15,7 +16,7 @@ export function FunnelsPage({ websiteId }: { websiteId: string }) {
 
   return (
     <Column gap>
-      <WebsiteControls websiteId={websiteId} />
+      <WebsiteControls websiteId={websiteId} includeFields={SESSION_FILTER_FIELDS} />
       <SectionHeader>
         <FunnelAddButton websiteId={websiteId} />
       </SectionHeader>

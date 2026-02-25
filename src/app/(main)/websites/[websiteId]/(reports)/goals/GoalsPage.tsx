@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Button, Column, Grid, Icon, Row, Text } from "@umami/react-zen";
 import { WebsiteControls } from "@/app/(main)/websites/[websiteId]/WebsiteControls";
 import { LoadingPanel } from "@/components/common/LoadingPanel";
+import { SESSION_FILTER_FIELDS } from "@/lib/constants";
 import { Panel } from "@/components/common/Panel";
 import { Pager } from "@/components/common/Pager";
 import { SectionHeader } from "@/components/common/SectionHeader";
@@ -67,7 +68,7 @@ export function GoalsPage({ websiteId }: { websiteId: string }) {
           选择要跟踪的浏览页面或触发事件。该功能将显示在指定日期范围内，完成该操作的用户占总用户数的转化率。
         </span>
       </span>
-      <WebsiteControls websiteId={websiteId} />
+      <WebsiteControls websiteId={websiteId} includeFields={SESSION_FILTER_FIELDS} />
       <SectionHeader
         title=""
         leftChildren={

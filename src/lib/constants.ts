@@ -90,6 +90,12 @@ export const FILTER_COLUMNS = {
   tenantName: "tenant_name",
 };
 
+/** 筛选器/细分中可选的用户名、租户名字段（数据预览、报表、细分等通用） */
+export const SESSION_FILTER_FIELDS = [
+  { name: "userName", type: "string", label: "用户名" },
+  { name: "tenantName", type: "string", label: "租户名称" },
+];
+
 export const COLLECTION_TYPE = {
   event: "event",
   identify: "identify",

@@ -15,6 +15,7 @@ import { ActionSelect } from '@/components/input/ActionSelect';
 import { DateFilter } from '@/components/input/DateFilter';
 import { FieldFilters } from '@/components/input/FieldFilters';
 import { LookupField } from '@/components/input/LookupField';
+import { SESSION_FILTER_FIELDS } from '@/lib/constants';
 
 export function CohortEditForm({
   cohortId,
@@ -118,10 +119,7 @@ export function CohortEditForm({
                 <FieldFilters
                   websiteId={websiteId}
                   exclude={['path', 'event']}
-                  include={[
-                    { name: 'userName', type: 'string', label: '用户名' },
-                    { name: 'tenantName', type: 'string', label: '租户名称' },
-                  ]}
+                  include={SESSION_FILTER_FIELDS}
                 />
               </FormField>
             </Column>

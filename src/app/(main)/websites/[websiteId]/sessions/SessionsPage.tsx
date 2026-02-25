@@ -5,6 +5,7 @@ import { WebsiteControls } from '@/app/(main)/websites/[websiteId]/WebsiteContro
 import { Panel } from '@/components/common/Panel';
 import { useMessages } from '@/components/hooks';
 import { getItem, setItem } from '@/lib/storage';
+import { SESSION_FILTER_FIELDS } from '@/lib/constants';
 import { SessionProperties } from './SessionProperties';
 import { SessionsDataTable } from './SessionsDataTable';
 
@@ -19,15 +20,9 @@ export function SessionsPage({ websiteId }) {
     setTab(value);
   };
 
-  // ✅ Sessions 页面专属的筛选字段
-  const sessionFields = [
-    { name: 'userName', type: 'string', label: '用户名' },
-    { name: 'tenantName', type: 'string', label: '租户名称' },
-  ];
-
   return (
     <Column gap="3">
-      <WebsiteControls websiteId={websiteId} includeFields={sessionFields} />
+      <WebsiteControls websiteId={websiteId} includeFields={SESSION_FILTER_FIELDS} />
       <Panel>
         <Tabs selectedKey={tab} onSelectionChange={handleSelect}>
           <TabList>

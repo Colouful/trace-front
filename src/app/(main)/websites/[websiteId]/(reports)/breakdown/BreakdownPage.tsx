@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { FieldSelectForm } from '@/app/(main)/websites/[websiteId]/(reports)/breakdown/FieldSelectForm';
 import { WebsiteControls } from '@/app/(main)/websites/[websiteId]/WebsiteControls';
 import { Panel } from '@/components/common/Panel';
+import { SESSION_FILTER_FIELDS } from '@/lib/constants';
 import { useDateRange, useMessages } from '@/components/hooks';
 import { ListCheck } from '@/components/icons';
 import { DialogButton } from '@/components/input/DialogButton';
@@ -15,7 +16,7 @@ export function BreakdownPage({ websiteId }: { websiteId: string }) {
   const [fields, setFields] = useState(['path']);
   return (
     <Column gap>
-      <WebsiteControls websiteId={websiteId} />
+      <WebsiteControls websiteId={websiteId} includeFields={SESSION_FILTER_FIELDS} />
       <Row alignItems="center" justifyContent="flex-start">
         <FieldsButton value={fields} onChange={setFields} />
       </Row>

@@ -10,6 +10,7 @@ import {
 } from '@umami/react-zen';
 import { useMessages, useUpdateQuery, useWebsiteSegmentQuery } from '@/components/hooks';
 import { FieldFilters } from '@/components/input/FieldFilters';
+import { SESSION_FILTER_FIELDS } from '@/lib/constants';
 import { messages } from '@/components/messages';
 
 export function SegmentEditForm({
@@ -69,13 +70,7 @@ export function SegmentEditForm({
         <>
           <Label>{formatMessage(labels.filters)}</Label>
           <FormField name="parameters.filters" rules={{ required: formatMessage(labels.required) }}>
-            <FieldFilters
-              websiteId={websiteId}
-              include={[
-                { name: 'userName', type: 'string', label: '用户名' },
-                { name: 'tenantName', type: 'string', label: '租户名称' },
-              ]}
-            />
+            <FieldFilters websiteId={websiteId} include={SESSION_FILTER_FIELDS} />
           </FormField>
         </>
       )}

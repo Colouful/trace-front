@@ -6,6 +6,7 @@ import { Panel } from "@/components/common/Panel";
 import { useMessages } from "@/components/hooks";
 import { EventsChart } from "@/components/metrics/EventsChart";
 import { MetricsTable } from "@/components/metrics/MetricsTable";
+import { SESSION_FILTER_FIELDS } from "@/lib/constants";
 import { getItem, setItem } from "@/lib/storage";
 import { EventDictionaryTab } from "./EventDictionaryTab";
 import { EventProperties } from "./EventProperties";
@@ -24,7 +25,7 @@ export function EventsPage({ websiteId }) {
 
   return (
     <Column gap="3">
-      <WebsiteControls websiteId={websiteId} />
+      <WebsiteControls websiteId={websiteId} includeFields={SESSION_FILTER_FIELDS} />
       <Panel>
         <Tabs selectedKey={tab} onSelectionChange={(key) => handleSelect(key)}>
           <TabList>
