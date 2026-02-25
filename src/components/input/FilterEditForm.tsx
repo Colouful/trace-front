@@ -6,11 +6,12 @@ import { SegmentFilters } from '@/components/input/SegmentFilters';
 
 export interface FilterEditFormProps {
   websiteId?: string;
+  include?: { name: string; type: string; label: string }[];
   onChange?: (params: { filters: any[]; segment?: string; cohort?: string }) => void;
   onClose?: () => void;
 }
 
-export function FilterEditForm({ websiteId, onChange, onClose }: FilterEditFormProps) {
+export function FilterEditForm({ websiteId, include, onChange, onClose }: FilterEditFormProps) {
   const {
     query: { segment, cohort },
     pathname,
@@ -62,6 +63,7 @@ export function FilterEditForm({ websiteId, onChange, onClose }: FilterEditFormP
               value={currentFilters}
               onChange={setCurrentFilters}
               exclude={excludeFilters ? ['path', 'title', 'hostname', 'tag', 'event'] : []}
+              include={include}
             />
           </TabPanel>
           <TabPanel id="segments">

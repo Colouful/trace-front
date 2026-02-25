@@ -19,9 +19,15 @@ export function SessionsPage({ websiteId }) {
     setTab(value);
   };
 
+  // ✅ Sessions 页面专属的筛选字段
+  const sessionFields = [
+    { name: 'userName', type: 'string', label: '用户名' },
+    { name: 'tenantName', type: 'string', label: '租户名称' },
+  ];
+
   return (
     <Column gap="3">
-      <WebsiteControls websiteId={websiteId} />
+      <WebsiteControls websiteId={websiteId} includeFields={sessionFields} />
       <Panel>
         <Tabs selectedKey={tab} onSelectionChange={handleSelect}>
           <TabList>

@@ -51,6 +51,7 @@ async function handleResponse(res: FetchResponse): Promise<any> {
     // 业务逻辑错误的关键词（这些不应该清除 token）
     const businessLogicErrorKeywords = [
       'invalid metric type',
+      'invalid type',
       'invalid parameter',
       'invalid request',
       'bad request',

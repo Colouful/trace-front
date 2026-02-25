@@ -22,15 +22,19 @@ export interface FieldFiltersProps {
   websiteId: string;
   value?: { name: string; operator: string; value: string }[];
   exclude?: string[];
+  include?: { name: string; type: string; label: string }[];
   onChange?: (data: any) => void;
 }
 
-export function FieldFilters({ websiteId, value, exclude = [], onChange }: FieldFiltersProps) {
+export function FieldFilters({ websiteId, value, exclude = [], include = [], onChange }: FieldFiltersProps) {
   const { formatMessage, messages } = useMessages();
   const { fields } = useFields();
   const startDate = subMonths(endOfDay(new Date()), 6);
   const endDate = endOfDay(new Date());
   const { isMobile } = useMobile();
+  
+  // ✅ 合并基础字段和额外字段
+  const allFields = [...fields, ...include];
 
   const updateFilter = (name: string, props: Record<string, any>) => {
     onChange(value.map(filter => (filter.name === name ? { ...filter, ...props } : filter)));
@@ -66,7 +70,7 @@ export function FieldFilters({ websiteId, value, exclude = [], onChange }: Field
               onAction={handleAdd}
               style={{ maxHeight: 'calc(100vh - 2rem)', overflowY: 'auto' }}
             >
-              {fields
+              {allFields
                 .filter(({ name }) => !exclude.includes(name))
                 .map(field => {
                   const isDisabled = !!value.find(({ name }) => name === field.name);
@@ -82,7 +86,7 @@ export function FieldFilters({ websiteId, value, exclude = [], onChange }: Field
       </Row>
       <Column display={{ xs: 'none', md: 'flex' }} border="right" paddingRight="3" marginRight="6">
         <List onAction={handleAdd}>
-          {fields
+          {allFields
             .filter(({ name }) => !exclude.includes(name))
             .map(field => {
               const isDisabled = !!value.find(({ name }) => name === field.name);

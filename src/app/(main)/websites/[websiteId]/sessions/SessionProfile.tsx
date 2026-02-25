@@ -6,14 +6,14 @@ import {
   TabPanel,
   Tabs,
   TextField,
-} from "@umami/react-zen";
-import { Avatar } from "@/components/common/Avatar";
-import { LoadingPanel } from "@/components/common/LoadingPanel";
-import { useMessages, useWebsiteSessionQuery } from "@/components/hooks";
-import { SessionActivity } from "./SessionActivity";
-import { SessionData } from "./SessionData";
-import { SessionInfo } from "./SessionInfo";
-import { SessionStats } from "./SessionStats";
+} from '@umami/react-zen';
+import { Avatar } from '@/components/common/Avatar';
+import { LoadingPanel } from '@/components/common/LoadingPanel';
+import { useMessages, useWebsiteSessionQuery } from '@/components/hooks';
+import { SessionActivity } from './SessionActivity';
+import { SessionData } from './SessionData';
+import { SessionInfo } from './SessionInfo';
+import { SessionStats } from './SessionStats';
 
 export function SessionProfile({
   websiteId,
@@ -38,14 +38,14 @@ export function SessionProfile({
     >
       {data && (
         <Column gap="6">
-          <Row justifyContent="center" alignItems="center" gap="6">
-            <Avatar seed={data?.id} size={128} />
-            <Column width="360px">
-              <TextField label="会话ID" value={data?.id} allowCopy />
-            </Column>
-          </Row>
-          <SessionStats data={data} />
-          <SessionInfo data={data} />
+            <Row justifyContent="center" alignItems="center" gap="6">
+              <Avatar seed={data?.id} size={128} />
+              <Column width="360px">
+                <TextField label="ID" value={data?.id} allowCopy />
+              </Column>
+            </Row>
+            <SessionStats data={data} />
+            <SessionInfo data={data} />
 
           <Tabs>
             <TabList>

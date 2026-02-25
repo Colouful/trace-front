@@ -6,8 +6,10 @@ import { filtersArrayToObject } from '@/lib/params';
 
 export function WebsiteFilterButton({
   websiteId,
+  include,
 }: {
   websiteId: string;
+  include?: { name: string; type: string; label: string }[];
   position?: 'bottom' | 'top' | 'left' | 'right';
   alignment?: 'end' | 'center' | 'start';
 }) {
@@ -25,7 +27,7 @@ export function WebsiteFilterButton({
   return (
     <DialogButton icon={<ListFilter />} label={formatMessage(labels.filter)} variant="outline">
       {({ close }) => {
-        return <FilterEditForm websiteId={websiteId} onChange={handleChange} onClose={close} />;
+        return <FilterEditForm websiteId={websiteId} include={include} onChange={handleChange} onClose={close} />;
       }}
     </DialogButton>
   );
