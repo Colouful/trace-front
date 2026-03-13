@@ -1,7 +1,7 @@
 {
   "name": "trace-pilot-frontend",
   "version": "0.0.1",
-  "author": "Trace Pilot, Inc. <hello@tracepilot.com>",
+  "author": "百观, Inc. <hello@tracepilot.com>",
   "license": "MIT",
   "type": "module",
   "scripts": {

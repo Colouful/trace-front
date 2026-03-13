@@ -17,6 +17,24 @@ import { SettingsLayout } from "@/app/(main)/settings/SettingsLayout";
 import { AdminLayout } from "@/app/(main)/admin/AdminLayout";
 import { LinkRedirectPage } from "@/app/(main)/q/[slug]/LinkRedirectPage";
 import { PixelTrackPage } from "@/app/(main)/p/[slug]/PixelTrackPage";
+import faviconUrl from "@/assets/login/logo-small.png";
+
+function FaviconInject() {
+  useEffect(() => {
+    const links = document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]');
+    if (links.length > 0) {
+      links.forEach((link) => {
+        link.href = faviconUrl;
+      });
+    } else {
+      const link = document.createElement("link");
+      link.rel = "icon";
+      link.href = faviconUrl;
+      document.head.appendChild(link);
+    }
+  }, []);
+  return null;
+}
 
 // 懒加载页面组件
 const DashboardPage = lazy(() =>
@@ -421,6 +439,7 @@ function TeamRedirect() {
 export default function App() {
   return (
     <Providers>
+      <FaviconInject />
       <Routes>
         <Route path="/login" element={<NewLogin />} />
         {/* <Route path="/newlogin" element={<NewLogin />} /> */}

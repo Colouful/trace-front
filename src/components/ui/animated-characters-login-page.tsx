@@ -14,7 +14,7 @@ import { useApi, useUpdateQuery } from "@/components/hooks";
 import { setUser } from "@/store/app";
 import { useQueryClient } from "@tanstack/react-query";
 import { DEFAULT_THEME } from "@/lib/constants";
-import newLogo from "@/assets/new_logo.png";
+import newLogo from "@/assets/login/logo-big.png";
 
 interface PupilProps {
   size?: number;

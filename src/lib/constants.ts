@@ -1,5 +1,5 @@
 // 应用名称配置
-export const APP_NAME = import.meta.env.VITE_APP_NAME || "Trace Pilot";
+export const APP_NAME = import.meta.env.VITE_APP_NAME || "百观埋点";
 export const APP_HOMEPAGE_URL = import.meta.env.VITE_APP_HOMEPAGE_URL || "#";
 
 export const CURRENT_VERSION = import.meta.env.VITE_CURRENT_VERSION;

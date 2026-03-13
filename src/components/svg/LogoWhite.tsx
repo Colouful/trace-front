@@ -1,9 +1,9 @@
 import type { ImgHTMLAttributes } from 'react';
-import logoWhite from '@/assets/new_logo.png';
+import logoSmall from '@/assets/login/logo-small.png';
 
 const SvgLogoWhite = (props: ImgHTMLAttributes<HTMLImageElement>) => (
   <img
-    src={logoWhite}
+    src={logoSmall}
     alt="Logo"
     width={20}
     height={20}
