@@ -7,6 +7,7 @@ import {
   Clock,
   Eye,
   Sheet,
+  Sparkles,
   Tag,
   User,
   UserPlus,
@@ -116,6 +117,17 @@ export function WebsiteNav({
           label: formatMessage(labels.cohorts),
           icon: <UserPlus />,
           path: renderPath('/cohorts'),
+        },
+      ],
+    },
+    {
+      label: '工具',
+      items: [
+        {
+          id: 'ai-analysis',
+          label: 'AI数据分析',
+          icon: <Sparkles />,
+          path: renderPath('/ai-analysis'),
         },
       ],
     },

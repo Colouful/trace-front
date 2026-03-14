@@ -90,4 +90,7 @@ a:hover {
   background-color: var(--base-color-4);
 }
 
-/* Override Toaster z-index */
+/* Override Toaster z-index so it does not cover AI analysis send button */
+[class*="Toaster_toaster"] {
+  z-index: 100 !important;
+}

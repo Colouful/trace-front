@@ -23,23 +23,23 @@ function buildStatsPlugin() {
       console.log("=".repeat(80));
       console.log(
         `${"文件名".padEnd(50)} ${"大小 (KB)".padEnd(15)} ${"模块数".padEnd(
-          10
-        )}`
+          10,
+        )}`,
       );
       console.log("-".repeat(80));
       chunks.forEach((chunk) => {
         console.log(
           `${chunk.name.padEnd(50)} ${chunk.sizeKB.padEnd(15)} ${chunk.modules
             .toString()
-            .padEnd(10)}`
+            .padEnd(10)}`,
         );
       });
       console.log("=".repeat(80));
       const totalSize = chunks.reduce((sum, chunk) => sum + chunk.size, 0);
       console.log(
         `总计: ${chunks.length} 个 chunks, ${(totalSize / 1024).toFixed(
-          2
-        )} KB\n`
+          2,
+        )} KB\n`,
       );
     },
   };

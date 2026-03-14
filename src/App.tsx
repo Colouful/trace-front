@@ -231,6 +231,11 @@ const UTMPage = lazy(() =>
     (m) => ({ default: m.UTMPage })
   )
 );
+const AIAnalysisPage = lazy(() =>
+  import("@/app/(main)/websites/[websiteId]/ai-analysis/AIAnalysisPage").then(
+    (m) => ({ default: m.AIAnalysisPage })
+  )
+);
 
 // Share
 const SharePage = lazy(() =>
@@ -328,6 +333,7 @@ const JourneysPageWrapper = createWebsiteSubPageWrapper(JourneysPage);
 const FunnelsPageWrapper = createWebsiteSubPageWrapper(FunnelsPage);
 const RevenuePageWrapper = createWebsiteSubPageWrapper(RevenuePage);
 const UTMPageWrapper = createWebsiteSubPageWrapper(UTMPage);
+const AIAnalysisPageWrapper = createWebsiteSubPageWrapper(AIAnalysisPage);
 
 function SharePageWrapper() {
   const { "*": shareId } = useParams();
@@ -548,6 +554,7 @@ export default function App() {
                   <Route path="funnels" element={<FunnelsPageWrapper />} />
                   <Route path="revenue" element={<RevenuePageWrapper />} />
                   <Route path="utm" element={<UTMPageWrapper />} />
+                  <Route path="ai-analysis" element={<AIAnalysisPageWrapper />} />
                 </Route>
 
                 <Route
@@ -604,6 +611,7 @@ export default function App() {
                   <Route path="funnels" element={<FunnelsPageWrapper />} />
                   <Route path="revenue" element={<RevenuePageWrapper />} />
                   <Route path="utm" element={<UTMPageWrapper />} />
+                  <Route path="ai-analysis" element={<AIAnalysisPageWrapper />} />
                 </Route>
 
                 <Route path="*" element={<NotFoundPage />} />
