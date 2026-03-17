@@ -119,21 +119,24 @@ export default defineConfig({
               // 智能代码分割策略
               // 参考：https://cn.rollupjs.org/configuration-options/#output-manualchunks
               manualChunks: (id) => {
-                // 重要：以下库不进行代码分割，确保始终在主 bundle 中
-                // 1. React 核心库：避免多个 React 实例的问题
-                // 2. Chart.js 相关库：模块结构对 Rollup 的 manualChunks 非常敏感，
-                //    保留在主 bundle 中可以避免模块间依赖断裂
+                // 关键：React 必须单独成 chunk 并最先加载，避免循环依赖导致生产环境
+                // "Cannot read properties of undefined (reading '__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE')"
+                // entry → vendor → react(在 entry 中) 会令 vendor 执行时 react 尚未初始化
                 if (
                   id.includes("node_modules/react/") ||
                   id.includes("node_modules/react-dom/") ||
                   id.includes("node_modules/react/jsx-runtime") ||
-                  id.includes("node_modules/react/jsx-dev-runtime") ||
+                  id.includes("node_modules/react/jsx-dev-runtime")
+                ) {
+                  return "react";
+                }
+                // Chart.js 等保留在 entry，避免模块依赖断裂
+                if (
                   id.includes("node_modules/chart.js") ||
                   id.includes("node_modules/chartjs-adapter-date-fns") ||
                   id.includes("node_modules/date-fns") ||
                   id.includes("node_modules/@date-fns")
                 ) {
-                  // 不返回 chunk 名称，让这些库留在主 bundle 中
                   return undefined;
                 }
 

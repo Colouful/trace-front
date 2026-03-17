@@ -1,0 +1,1 @@
+import{j as r}from"./react-DLDFZ53B.js";import{C as o,H as t}from"./zen-vendor-WU5LlK3a.js";import"./vendor-C-FrOSM_.js";function d({boardId:i}){return r.jsxs(o,{children:[r.jsx(t,{children:"Board title"}),r.jsx("div",{children:i})]})}export{d as Board};
