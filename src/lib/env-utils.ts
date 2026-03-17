@@ -9,21 +9,24 @@ const ADHOC_QUERY_SECRET =
 
 /**
  * 获取即席查询API的URL
- * 使用 VITE_API_URL（若设置）或当前主机 + 端口 3007
+ * 使用 VITE_API_URL（若设置）或相对路径，与 useApi 同源请求一致
  */
 export function getAdhocQueryUrl(): string {
-  const base =
-    import.meta.env.VITE_API_URL ||
-    `${window.location.protocol}//${window.location.hostname}:80`;
+  const base = import.meta.env.VITE_API_URL;
+  if (!base) {
+    return "/api/admin/query";
+  }
   const baseUrl = base.replace(/\/$/, "");
   return `${baseUrl}/api/admin/query`;
 }
 
 /**
  * 获取即席查询API的密钥
+ * 优先使用构建时注入的 VITE_ADHOC_QUERY_SECRET，未配置时回退到默认值
  */
 export function getAdhocQueryKey(): string {
-  return ADHOC_QUERY_SECRET;
+  const key = import.meta.env.VITE_ADHOC_QUERY_SECRET;
+  return (key && String(key).trim()) || ADHOC_QUERY_SECRET;
 }
 
 /**
