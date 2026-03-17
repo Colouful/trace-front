@@ -119,14 +119,15 @@ export default defineConfig({
               // 智能代码分割策略
               // 参考：https://cn.rollupjs.org/configuration-options/#output-manualchunks
               manualChunks: (id) => {
-                // 关键：React 必须单独成 chunk 并最先加载，避免循环依赖导致生产环境
-                // "Cannot read properties of undefined (reading '__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE')"
-                // entry → vendor → react(在 entry 中) 会令 vendor 执行时 react 尚未初始化
+                // 关键：React 生态单独成 chunk 且必须无循环依赖，否则生产环境会报：
+                // "Cannot read properties of undefined (reading 'createContext')" / "__CLIENT_INTERNALS_..."
+                // react-dom 依赖 scheduler，若 scheduler 在 vendor 会形成 react↔vendor 循环
                 if (
                   id.includes("node_modules/react/") ||
                   id.includes("node_modules/react-dom/") ||
                   id.includes("node_modules/react/jsx-runtime") ||
-                  id.includes("node_modules/react/jsx-dev-runtime")
+                  id.includes("node_modules/react/jsx-dev-runtime") ||
+                  id.includes("node_modules/scheduler/")
                 ) {
                   return "react";
                 }
@@ -192,12 +193,13 @@ export default defineConfig({
         }),
   },
   optimizeDeps: {
-    // 预构建依赖，确保关键模块正确解析和打包
+    // 预构建依赖，确保关键模块正确解析和打包（scheduler 为 react-dom 依赖，与 react 同 chunk）
     include: [
       "react",
       "react-dom",
       "react/jsx-runtime",
       "react/jsx-dev-runtime",
+      "scheduler",
       // Chart.js 及其适配器需要一起预构建，确保依赖关系正确
       "chart.js/auto",
       "chartjs-adapter-date-fns",

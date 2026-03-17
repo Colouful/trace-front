@@ -1,1 +1,0 @@
-import{j as s}from"./react-DLDFZ53B.js";import{C as e}from"./zen-vendor-WU5LlK3a.js";import{u as o,P as t,a as m}from"./index-B0-HrfvG.js";import"./vendor-C-FrOSM_.js";import"./radix-vendor-BCu3Ahkz.js";function l(){const{formatMessage:a,labels:r}=o();return s.jsx(t,{children:s.jsx(e,{margin:"2",children:s.jsx(m,{title:a(r.dashboard)})})})}export{l as DashboardPage};
