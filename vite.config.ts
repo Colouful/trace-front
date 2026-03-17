@@ -1,8 +1,10 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
 import { visualizer } from "rollup-plugin-visualizer";
+
+const projectRoot = path.resolve(__dirname);
 
 // 自定义插件：输出详细的构建统计信息
 function buildStatsPlugin() {
@@ -46,7 +48,12 @@ function buildStatsPlugin() {
 }
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  // 始终从配置文件所在目录加载 .env / .env.local，避免因运行目录不同导致读不到
+  const env = loadEnv(mode, projectRoot, "");
+
+  return {
+  envDir: projectRoot,
   plugins: [
     react(),
     tailwindcss(),
@@ -210,5 +217,13 @@ export default defineConfig({
   },
   define: {
     "process.env": "import.meta.env",
+    // 显式注入 .env 中的 VITE_ 变量，确保从 envDir 加载的值被客户端读到
+    "import.meta.env.VITE_ADHOC_QUERY_SECRET": JSON.stringify(
+      env.VITE_ADHOC_QUERY_SECRET ?? "",
+    ),
+    "import.meta.env.VITE_DASHSCOPE_API_KEY": JSON.stringify(
+      env.VITE_DASHSCOPE_API_KEY ?? "",
+    ),
   },
+};
 });
