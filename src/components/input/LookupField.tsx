@@ -5,6 +5,17 @@ import { Empty } from '@/components/common/Empty';
 import { useMessages, useWebsiteValuesQuery } from '@/components/hooks';
 import styles from './LookupField.module.css';
 
+/** 与 /values 中 path、query 类型一致，接口会返回 pageTitle 便于下拉展示 */
+const VALUES_TYPES_WITH_PAGE_TITLE = new Set(['path', 'query']);
+
+function optionLabelWithPageTitle(
+  value: string,
+  pageTitle: string | null | undefined,
+): string {
+  const t = pageTitle?.trim();
+  return t ? `${value} · ${t}` : value;
+}
+
 export interface LookupFieldProps extends ComboBoxProps {
   websiteId: string;
   type: string;
@@ -28,8 +39,21 @@ export function LookupField({ websiteId, type, value, onChange, ...props }: Look
   });
 
   const items: string[] = useMemo(() => {
-    return data?.map(({ value }) => value) || [];
+    return data?.map((row: { value: string }) => row.value) || [];
   }, [data]);
+
+  const pageTitleByValue = useMemo((): Map<string, string | null> => {
+    if (!data || !VALUES_TYPES_WITH_PAGE_TITLE.has(type)) {
+      return new Map();
+    }
+    const entries: [string, string | null][] = data.map(
+      (row: { value: string; pageTitle?: string | null }) => [
+        row.value,
+        row.pageTitle ?? null,
+      ],
+    );
+    return new Map(entries);
+  }, [data, type]);
 
   const handleSearch = (value: SetStateAction<string>) => {
     setSearch(value);
@@ -61,7 +85,9 @@ export function LookupField({ websiteId, type, value, onChange, ...props }: Look
     >
       {items.map(item => (
         <ListItem key={item} id={item}>
-          {item}
+          {VALUES_TYPES_WITH_PAGE_TITLE.has(type)
+            ? optionLabelWithPageTitle(item, pageTitleByValue.get(item))
+            : item}
         </ListItem>
       ))}
     </ComboBox>

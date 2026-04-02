@@ -6,6 +6,20 @@ import { X } from '@/components/icons';
 import { isSearchOperator } from '@/lib/params';
 import styles from './FilterRecord.module.css';
 
+const FILTER_TYPES_WITH_PAGE_TITLE = new Set(['path', 'query']);
+
+function filterOptionLabel(
+  value: string,
+  pageTitle: string | null | undefined,
+  type: string,
+): string {
+  if (!FILTER_TYPES_WITH_PAGE_TITLE.has(type)) {
+    return value;
+  }
+  const t = pageTitle?.trim();
+  return t ? `${value} · ${t}` : value;
+}
+
 export interface FilterRecordProps {
   websiteId: string;
   type: string;
@@ -43,7 +57,8 @@ export function FilterRecord({
     endDate,
   });
   const isSearch = isSearchOperator(operator);
-  const items = data?.filter(({ value }) => value) || [];
+  type ValueRow = { value: string; pageTitle?: string | null };
+  const items: ValueRow[] = (data?.filter(row => row.value) || []) as ValueRow[];
 
   const handleSearch = (value: string) => {
     setSearch(value);
@@ -59,6 +74,10 @@ export function FilterRecord({
   };
 
   const renderValue = () => {
+    if (FILTER_TYPES_WITH_PAGE_TITLE.has(type)) {
+      const row = items.find(r => r.value === selected);
+      return filterOptionLabel(selected, row?.pageTitle, type);
+    }
     return formatValue(selected, type);
   };
 
@@ -98,13 +117,11 @@ export function FilterRecord({
               }}
               allowSearch
             >
-              {items?.map(({ value }) => {
-                return (
-                  <ListItem key={value} id={value}>
-                    {formatValue(value, type)}
-                  </ListItem>
-                );
-              })}
+              {items?.map(({ value, pageTitle }) => (
+                <ListItem key={value} id={value}>
+                  {filterOptionLabel(value, pageTitle, type)}
+                </ListItem>
+              ))}
             </Select>
           )}
         </Grid>

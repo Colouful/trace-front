@@ -14,7 +14,8 @@ export function initPageRouteTracking() {
 
   // 2. 内部状态管理
   var state = {
-    currentUrl: location.href,
+    /** 用于与 location.href 对比，判断路由是否变化（不落库） */
+    lastPageUrl: location.href,
     enterTime: Date.now(),
 
     // 【核心】ID 接力系统
@@ -24,9 +25,10 @@ export function initPageRouteTracking() {
     lastReportUrl: "",
     lastReportTime: 0,
 
-    // 定时器引用
+    // 定时器引用（route 防抖与首屏 init 分离，避免 init 的 scheduleReport 清掉 Vue replaceState 的待上报）
     debounceTimer: null,
     retryTimer: null,
+    initTimer: null,
 
     // 状态标记
     initRetryCount: 0,
@@ -37,6 +39,8 @@ export function initPageRouteTracking() {
   var DEBOUNCE_DELAY = 50;
   var DEDUP_INTERVAL = 300;
   var MAX_INIT_RETRIES = 3;
+  /** 首屏 init 延后；init 不走 scheduleReport，避免与 history 防抖共用一个 timer */
+  var INIT_FIRST_REPORT_DELAY_MS = 300;
 
   /** ================== 工具函数 ================== */
 
@@ -58,9 +62,26 @@ export function initPageRouteTracking() {
       if (Object.prototype.hasOwnProperty.call(base, k)) result[k] = base[k];
     }
     for (var j in extra) {
-      if (Object.prototype.hasOwnProperty.call(extra, j)) result[j] = extra[j];
+      if (!Object.prototype.hasOwnProperty.call(extra, j)) continue;
+      // 避免用 undefined 覆盖 Umami 自带的 title/url 等（刷新首屏常见）
+      if (extra[j] !== undefined) result[j] = extra[j];
     }
     return result;
+  }
+
+  /** 去重比较用：忽略 hash，避免同一页因 hash 不同重复记 PV */
+  function normalizeHrefForDedup(href) {
+    try {
+      var u = new URL(href, location.href);
+      return u.origin + u.pathname + u.search;
+    } catch (e) {
+      return href;
+    }
+  }
+
+  /** 与 router 写入的 document.tempTitle 一致；须为 string，否则 mergeProps 会保留 R() 里的 document.title */
+  function routePageTitle() {
+    return String(document.tempTitle ?? "");
   }
 
   /** ================== 核心上报逻辑 ================== */
@@ -71,9 +92,11 @@ export function initPageRouteTracking() {
 
       var now = Date.now();
 
-      // 去重逻辑：短时间内重复上报同一 URL 视为抖动
+      // 去重逻辑：短时间内同一页面（忽略 hash）视为抖动
       if (
-        state.lastReportUrl === to &&
+        state.lastReportUrl &&
+        normalizeHrefForDedup(state.lastReportUrl) ===
+          normalizeHrefForDedup(to) &&
         now - state.lastReportTime < DEDUP_INTERVAL
       ) {
         return;
@@ -107,25 +130,27 @@ export function initPageRouteTracking() {
       state.lastReportTime = now;
       state.hasReportedOnce = true;
 
-      // C. 发送数据
-      window.umami.track(function (props) {
-        return mergeProps(props || {}, {
-          // 核心字段：告诉后端把 duration 填给 pre_duration_id，并创建 next_duration_id
-          pre_duration_id: pre_duration_id,
-          current_duration_id: next_duration_id,
-          duration: duration,
-          // 基础信息
-          referrer: from,
-          currentUrl: to,
-          title: document.tempTitle,
-          routeType: type,
+      // C. 发送数据：setTimeout(0) 放到宏任务，确保晚于 Vue Router 同一轮导航里的 triggerAfterEach（微任务），再读 title
+      setTimeout(function () {
+        if (!window.umami || typeof window.umami.track !== "function") {
+          return;
+        }
+        window.umami.track(function (props) {
+          return mergeProps(props || {}, {
+            pre_duration_id: pre_duration_id,
+            current_duration_id: next_duration_id,
+            duration: duration,
+            referrer: from,
+            url: to,
+            title: routePageTitle(),
+            routeType: type,
+          });
         });
-      });
+      }, 0);
 
       // D. 状态流转
-      // 只有在上报成功发起后，才将当前 ID 更新为新 ID
       state.current_duration_id = next_duration_id;
-      state.enterTime = Date.now(); // 重置计时器
+      state.enterTime = Date.now();
     } catch (e) {
       // 生产环境静默错误
     }
@@ -141,7 +166,7 @@ export function initPageRouteTracking() {
     var snapshotDuration = Math.floor((Date.now() - state.enterTime) / 1000);
 
     // 立即更新状态，防止 Hash/PopState 竞争导致 from 获取错误
-    state.currentUrl = to;
+    state.lastPageUrl = to;
     state.isPaused = false;
 
     // 注意：state.enterTime 和 state.current_duration_id 在这里先不更新
@@ -161,6 +186,12 @@ export function initPageRouteTracking() {
       // 用户离开（切走或关闭）：只上报时长更新，不生成新 ID
       var duration = Math.floor((Date.now() - state.enterTime) / 1000);
 
+      // 刷新/关闭瞬间停留时长为 0 时不必再发 page-leave（与后续新文档里的 PV 叠加会显得「一次刷新三次」）
+      state.isPaused = true;
+      if (duration <= 0) {
+        return;
+      }
+
       if (window.umami && typeof window.umami.track === "function") {
         try {
           window.umami.track(function (props) {
@@ -169,13 +200,12 @@ export function initPageRouteTracking() {
               // 告诉后端：更新当前这个 duration_id 的时长
               pre_duration_id: state.current_duration_id,
               duration: duration,
-              currentUrl: state.currentUrl,
+              url: location.href,
+              title: routePageTitle(),
             });
           });
         } catch (e) {}
       }
-
-      state.isPaused = true;
     } else if (document.visibilityState === "visible") {
       // 用户切回：重置计时起点
       // 避免后台挂机时间被计入
@@ -198,7 +228,8 @@ export function initPageRouteTracking() {
             routeType: "beforeunload",
             pre_duration_id: state.current_duration_id,
             duration: duration,
-            currentUrl: state.currentUrl,
+            url: location.href,
+            title: routePageTitle(),
           });
         });
       } catch (e) {}
@@ -207,7 +238,7 @@ export function initPageRouteTracking() {
 
   function handlePopState() {
     var to = location.href;
-    var from = state.currentUrl;
+    var from = state.lastPageUrl;
     if (from !== to) scheduleReport(from, to, "popstate");
   }
 
@@ -243,9 +274,16 @@ export function initPageRouteTracking() {
     document.addEventListener("visibilitychange", handleVisibilityChange);
     window.addEventListener("beforeunload", handleBeforeUnload);
 
-    // 首次进入：from 为 document.referrer
+    // 首次进入：不走 scheduleReport，避免 clearTimeout 冲掉 Vue 首屏 replaceState 的防抖上报
     var referrer = document.referrer || "";
-    scheduleReport(referrer, state.currentUrl, "init");
+    state.initTimer = setTimeout(function () {
+      state.initTimer = null;
+      if (state.hasReportedOnce) {
+        return;
+      }
+      state.lastPageUrl = location.href;
+      reportRoute(referrer, location.href, "init", undefined);
+    }, INIT_FIRST_REPORT_DELAY_MS);
   }
 
   window.__ROUTE_TRACKING_DESTROY__ = function () {
@@ -264,6 +302,7 @@ export function initPageRouteTracking() {
     // 清理定时器
     clearTimeout(state.debounceTimer);
     clearTimeout(state.retryTimer);
+    clearTimeout(state.initTimer);
 
     // 重置状态
     window.__ROUTE_TRACKING_SDK__ = false;
@@ -272,6 +311,7 @@ export function initPageRouteTracking() {
     state.isPaused = false;
     state.retryTimer = null;
     state.debounceTimer = null;
+    state.initTimer = null;
   };
 
   // 启动
