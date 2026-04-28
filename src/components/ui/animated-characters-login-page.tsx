@@ -102,6 +102,29 @@ interface EyeBallProps {
   forceLookY?: number;
 }
 
+function normalizeRedirectTarget(value: string | null) {
+  if (
+    !value ||
+    value.startsWith("http://") ||
+    value.startsWith("https://") ||
+    value.startsWith("//")
+  ) {
+    return "/";
+  }
+
+  return value.startsWith("/") ? value : `/${value}`;
+}
+
+function withBasePath(path: string) {
+  const basePath = import.meta.env.VITE_BASE_PATH || "";
+
+  if (!basePath || path === basePath || path.startsWith(`${basePath}/`)) {
+    return path;
+  }
+
+  return `${basePath}${path}`;
+}
+
 const EyeBall = ({
   size = 48,
   pupilSize = 16,
@@ -244,9 +267,11 @@ function LoginPage() {
         // 保存用户信息
         setUser(userInfo);
 
-        // 跳转到首页
-        const basePath = import.meta.env.VITE_BASE_PATH || "";
-        window.location.href = `${basePath}/`;
+        // 按来源参数跳转，非法外部地址回到首页
+        const redirectTarget = normalizeRedirectTarget(
+          searchParams.get("url") || searchParams.get("redirect"),
+        );
+        window.location.href = withBasePath(redirectTarget);
       } catch (error) {
         console.error("[LoginPage] Ticket login failed:", error);
         setIsTicketLoading(false);

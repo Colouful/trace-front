@@ -99,12 +99,14 @@ async function handleResponse(res: FetchResponse): Promise<any> {
       setUser(null);
       console.log('[useApi] Token and user cleared');
 
-      // 跳转到登录页（避免在登录页和分享页跳转）
+      // 跳转到登录页（避免在登录页、SSO(单点登录) 页和分享页跳转）
+      const basePath = import.meta.env.VITE_BASE_PATH || "";
+      const ssoPath = `${basePath}/sso`.replace(/\/+/g, "/");
       if (
         !window.location.pathname.includes("/login") &&
+        window.location.pathname !== ssoPath &&
         !window.location.pathname.includes("/share/")
       ) {
-        const basePath = import.meta.env.VITE_BASE_PATH || "";
         const loginUrl = `${basePath}/login`;
         console.warn('[useApi] 🔴 REDIRECTING TO LOGIN from useApi:', loginUrl);
         window.location.href = loginUrl;

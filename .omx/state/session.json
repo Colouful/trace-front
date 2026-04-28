@@ -1,8 +1,8 @@
 {
-  "session_id": "019dd343-fb58-7353-826b-748cc8f6e3e1",
-  "native_session_id": "019dd343-fb58-7353-826b-748cc8f6e3e1",
-  "started_at": "2026-04-28T08:46:11.269Z",
+  "session_id": "019dd39f-7e1c-7053-a345-f532039397ab",
+  "native_session_id": "019dd39f-7e1c-7053-a345-f532039397ab",
+  "started_at": "2026-04-28T10:26:21.041Z",
   "cwd": "/Users/lizhenwei/workspace/vueworkspace/bairong/trace-pilot-front",
-  "pid": 51248,
+  "pid": 57753,
   "platform": "darwin"
 }

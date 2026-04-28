@@ -11,6 +11,7 @@ import { UpdateNotice } from "@/app/(main)/UpdateNotice";
 import { Providers } from "./Providers";
 import { NewLogin } from "@/app/login/comp/newLogin";
 import { LogoutPage } from "@/app/logout/LogoutPage";
+import { SSOPage } from "@/app/sso/SSOPage";
 import NotFoundPage from "@/app/not-found";
 import { WebsiteLayout } from "@/app/(main)/websites/[websiteId]/WebsiteLayout";
 import { SettingsLayout } from "@/app/(main)/settings/SettingsLayout";
@@ -448,6 +449,7 @@ export default function App() {
       <FaviconInject />
       <Routes>
         <Route path="/login" element={<NewLogin />} />
+        <Route path="/sso" element={<SSOPage />} />
         {/* <Route path="/newlogin" element={<NewLogin />} /> */}
         <Route path="/logout" element={<LogoutPage />} />
         <Route path="/q/:slug" element={<LinkRedirectPage />} />
